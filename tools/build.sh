@@ -7,10 +7,9 @@ APP=/mnt/project-files/silbenbau-app
 OUT=${1:?zielordner}
 mkdir -p "$OUT"
 cp -r "$APP/static/fonts" "$APP/static/icons" "$APP/static/manifest.webmanifest" "$APP/static/sync.js" "$OUT/"
-[ -f "$OUT/config.js" ] || cp "$APP/static/config.js" "$OUT/"
 cp -r "$SRC/audio" "$OUT/"
 rm -f "$OUT/icons/icon-1024.png"
-VER=$(cat "$SRC/index.html" "$APP/static/sw.js.tpl" "$APP/static/sync.js" "$OUT/config.js" | sha1sum | sha1sum | cut -c1-10)
+VER=$(cat "$SRC/index.html" "$APP/static/sw.js.tpl" "$APP/static/sync.js" | sha1sum | cut -c1-10)
 sed "s/__VERSION__/$VER/" "$APP/static/sw.js.tpl" > "$OUT/sw.js"
 python3 -I - "$SRC/index.html" "$OUT/index.html" <<'PY'
 import sys,re
@@ -31,7 +30,7 @@ old="const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 assert old in s, 'save() nicht gefunden'
 s=s.replace(old,"const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};window.__sbSync?.saved()};")
 i=s.rindex('</body>')
-s=s[:i]+"<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))</script>\n<script src=config.js></script>\n<script src=sync.js></script>\n"+s[i:]
+s=s[:i]+"<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))</script>\n<script src=sync.js></script>\n"+s[i:]
 open(sys.argv[2],'w',encoding='utf-8').write(s)
 PY
 echo "gebaut: $OUT (Version $VER)"

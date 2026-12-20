@@ -1,0 +1,13 @@
+{
+  // Cloudflare Workers: `npx wrangler deploy` (läuft automatisch bei jedem Push auf main).
+  "name": "silbenbau",
+  "main": "src/index.js",
+  "compatibility_date": "2025-06-01",
+  // App unter https://silbenbau.timofh86.workers.dev
+  "workers_dev": true,
+  // Spielstände: eigene Tabelle silbenbau_state in der bestehenden D1-Datenbank der Boulderapp.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "bouldertrainer", "database_id": "b4e340c8-62fd-4abc-b096-cde24c954d5b" }
+  ],
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true }
+}

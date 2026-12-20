@@ -1,8 +1,8 @@
 /* Silbenbau: Spielstand zwischen Geräten abgleichen (Familien-Code, kein Login).
    Regel: der zuletzt gespeicherte Stand gewinnt. Offline wird lokal weitergespielt und später hochgeladen. */
 (()=>{
-const KEY='silbenbau.v1', META='silbenbau.sync', C=window.SB_CONFIG||{};
-if(!C.url||!C.key)return;
+const KEY='silbenbau.v1', META='silbenbau.sync';
+if(location.protocol!=='https:'&&location.hostname!=='localhost')return;
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
 const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let m=rd(META)||{};
@@ -10,7 +10,7 @@ const fromHash=(location.hash.match(/familie=([A-Za-z0-9-]{12,})/)||[])[1];
 if(fromHash){m={code:fromHash.toUpperCase(),dirty:false,remote:null,adopt:true};wr(META,m);history.replaceState(null,'',location.pathname)}
 if(!m.code){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(12));
   m={code:[...r].map(x=>a[x%a.length]).join('').replace(/(.{4})(?=.)/g,'$1-'),dirty:true,remote:null};wr(META,m)}
-const rpc=(fn,body)=>fetch(C.url.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:Object.assign({apikey:C.key,'Content-Type':'application/json'},C.key.startsWith('sb_')?{}:{Authorization:'Bearer '+C.key}),body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+const rpc=(fn,body)=>fetch('api/state',fn==='get_state'?{headers:{'X-Familie':body.p_code},cache:'no-store'}:{method:'PUT',headers:{'X-Familie':body.p_code,'Content-Type':'application/json'},body:JSON.stringify(body.p_data)}).then(r=>{if(r.status===404)return [];if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>Array.isArray(j)?j:(fn==='get_state'?[j]:j.updated_at));
 let busy=false,timer=null,started=false;
 async function push(){
   if(busy||!navigator.onLine)return; const d=rd(KEY); if(!d)return; busy=true;
