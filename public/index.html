@@ -40,6 +40,15 @@ main{flex:1;position:relative;display:flex;flex-direction:column;align-items:cen
 .dots{display:flex;gap:8px}
 .dots i{width:18px;height:18px;border-radius:5px;background:rgba(255,255,255,.5)}
 .dots i.done{background:var(--accent);box-shadow:0 2px 0 #b8901c}
+.dots .b{width:30px;height:30px;transition:opacity .3s,filter .3s,transform .3s}
+.dots .b.ghost{opacity:.4;filter:grayscale(.6)}
+.dots .b.got{transform:scale(1.12)}
+.wish{display:grid;grid-template-columns:repeat(4,auto);gap:14px;justify-content:center}
+.wish button{background:rgba(255,255,255,.88);border-radius:18px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;font-size:18px;box-shadow:0 5px 0 rgba(0,0,0,.15);min-width:96px}
+.wish button:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.wish button .b{width:64px;height:64px}
+.wish button small{opacity:.65;font-size:14px}
+@media(max-width:600px){.wish{grid-template-columns:repeat(3,auto);gap:10px}.wish button{min-width:84px;padding:8px}.wish button .b{width:52px;height:52px}}
 /* Blöcke */
 .b{display:inline-block;width:40px;height:40px;border-radius:3px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.18);image-rendering:pixelated}
 .b-gras{background:linear-gradient(#5cc23f 0 28%,#3f9a2c 28% 36%,#9a6233 36%);background-size:100% 100%}
@@ -144,6 +153,10 @@ main{flex:1;position:relative;display:flex;flex-direction:column;align-items:cen
     <button class="big" id="go">Los geht's</button>
     <button class="soft" id="goBuild">Zur Baustelle</button>
   </section>
+  <section class="screen" id="sWish">
+    <p class="hint">Was willst du bauen?</p>
+    <div class="wish" id="wishList"></div>
+  </section>
   <section class="screen" id="sPlay">
     <div class="dots" id="dots"></div>
     <p class="hint" id="say"></p>
@@ -178,7 +191,7 @@ const WORDS=[
 // Einzellaute, die eine Sprachausgabe halbwegs dehnen kann
 const LAUT={M:'mmm',N:'nnn',L:'lll',S:'sss',SCH:'schhh',A:'a',O:'o',U:'u',E:'e'};
 
-const DEF={name:'Mateo',letters:['A','S','D','F','H','K','L','B','N','M','E','R','T','U','I','O'],level:1,opts:2,rate:.75,laute:true,caps:false,thumbs:true,drag:true,voice:''};
+const DEF={name:'Mateo',letters:['A','S','D','F','H','K','L','B','N','M','E','R','T','U','I','O'],level:1,opts:2,rate:.75,laute:true,caps:false,thumbs:true,drag:true,voice:'',wish:false};
 let S={set:{...DEF},inv:{},grid:Array(70).fill(null),stats:{},total:0,rounds:0};
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r)S={...S,...r,set:{...DEF,...(r.set||{})}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};window.__sbSync?.saved()};
@@ -291,7 +304,7 @@ function makeRound(){
 
 /* ---------- Belohnung ---------- */
 function reward(type,fromEl){
-  type=type||rnd(BLOCKS);
+  type=type||want||rnd(BLOCKS);
   S.inv[type]=(S.inv[type]||0)+1;S.total++;save();
   const f=$('fly'),r=(fromEl||$('task')).getBoundingClientRect(),t=$('count').getBoundingClientRect();
   f.className='b b-'+type;f.style.transition='none';f.style.display='block';
@@ -305,10 +318,18 @@ const praise=()=>rnd(['Super!','Klasse!','Toll gemacht!','Prima!','Stark!','Gena
 function mark(key,ok){const s=S.stats[key]||(S.stats[key]={ok:0,seen:0,miss:0});s.seen++;if(ok)s.ok++;else s.miss++;save()}
 
 /* ---------- Spielablauf ---------- */
-let round=[],idx=0;
+let round=[],idx=0,want=null;
+// Wunsch-Block: vor jeder Runde wählt er, welchen Block er sammeln will. Jede gelöste Aufgabe gibt genau einen davon, wie vorher.
+const BNAME={gras:'Gras',erde:'Erde',stein:'Stein',holz:'Holz',glas:'Glas',ziegel:'Ziegel',laub:'Laub'};
+function chooseWish(){
+  if(!S.set.wish){want=null;startRound();return}
+  screen('sWish');
+  $('wishList').innerHTML=BLOCKS.map(b=>`<button data-b="${b}" aria-label="${BNAME[b]}"><span class="b b-${b}"></span><small>${BNAME[b]}</small></button>`).join('');
+  $('wishList').querySelectorAll('button').forEach(el=>el.onclick=()=>{want=el.dataset.b;startRound()});
+}
 function screen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id))}
 function startRound(){round=makeRound();idx=0;screen('sPlay');if(!round.length){$('say').textContent='Im Eltern-Bereich Buchstaben auswählen.';$('task').innerHTML='';return}runTask()}
-function dots(){$('dots').innerHTML=round.map((_,i)=>`<i class="${i<idx?'done':''}"></i>`).join('')}
+function dots(){$('dots').innerHTML=want?round.map((_,i)=>`<span class="b b-${want} ${i<idx?'got':'ghost'}"></span>`).join(''):round.map((_,i)=>`<i class="${i<idx?'done':''}"></i>`).join('')}
 async function nextTask(){
   idx++;
   if(idx>=round.length){
@@ -515,6 +536,7 @@ function renderParent(){
   <h3>Optionen</h3>
   ${tog('laute','Einzellaute vorsprechen','Spricht "mmm", "sss" usw. beim Zusammenschieben. Klingt je nach Stimme nicht immer gut, dann ausschalten.')}
   ${tog('drag','Zusammenschieben mit dem Finger ziehen','Er zieht den linken Block zum nächsten und spricht dabei gedehnt mit ("mmmaaa"). Aus: Blöcke nur antippen.')}
+  ${tog('wish','Wunsch-Block wählen','Vor jeder Runde sucht er aus, welchen Block er sammeln will. Jede gelesene Aufgabe gibt einen davon. Aus: Blöcke kommen zufällig.')}
   ${tog('caps','Nur Großbuchstaben','Falls Kleinbuchstaben noch nicht sicher sind.')}
   ${tog('thumbs','Daumen-hoch durch dich','Du bestätigst mit 👍, dass er laut gelesen hat. Erst dann gibt es den Block. Es gibt kein Nein: liest er nicht, wartet das Spiel einfach.')}
   <h3>Stimme</h3>
@@ -547,9 +569,9 @@ function renderParent(){
 
 /* ---------- Start ---------- */
 function greet(){$('hello').textContent=`Hallo ${S.set.name}! Sammle Blöcke und bau dein Haus.`}
-$('go').onclick=async()=>{unlock();await Promise.race([loadSprite(),wait(4000)]);say(`Hallo ${S.set.name}!`);setTimeout(startRound,900)};
+$('go').onclick=async()=>{unlock();await Promise.race([loadSprite(),wait(4000)]);say(`Hallo ${S.set.name}!`);setTimeout(chooseWish,900)};
 $('goBuild').onclick=()=>{say('Baustelle!');openBuild()};
-$('more').onclick=()=>{sel=null;startRound()};
+$('more').onclick=()=>{sel=null;chooseWish()};
 greet();updCount();
 document.addEventListener('gesturestart',e=>e.preventDefault());
 }
