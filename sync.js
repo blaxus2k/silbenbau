@@ -10,7 +10,7 @@ const fromHash=(location.hash.match(/familie=([A-Za-z0-9-]{12,})/)||[])[1];
 if(fromHash){m={code:fromHash.toUpperCase(),dirty:false,remote:null,adopt:true};wr(META,m);history.replaceState(null,'',location.pathname)}
 if(!m.code){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(12));
   m={code:[...r].map(x=>a[x%a.length]).join('').replace(/(.{4})(?=.)/g,'$1-'),dirty:true,remote:null};wr(META,m)}
-const rpc=(fn,body)=>fetch(C.url.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:C.key,Authorization:'Bearer '+C.key,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+const rpc=(fn,body)=>fetch(C.url.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:Object.assign({apikey:C.key,'Content-Type':'application/json'},C.key.startsWith('sb_')?{}:{Authorization:'Bearer '+C.key}),body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
 let busy=false,timer=null,started=false;
 async function push(){
   if(busy||!navigator.onLine)return; const d=rd(KEY); if(!d)return; busy=true;
