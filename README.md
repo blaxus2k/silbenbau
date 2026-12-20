@@ -14,7 +14,7 @@ Eltern-Bereich (Schloss oben rechts 2 s halten) → „Geräte verbinden“. Den
 ## Aufbau
 - `public/` – die App, **gebaut**, nicht von Hand ändern (Spiel, Service Worker, Manifest, Icons, Schrift, `sync.js`)
 - `src/index.js` – Cloudflare Worker: liefert `public/` aus, `/api/state` (GET/PUT, Header `X-Familie`)
-- `wrangler.jsonc` – Worker-Konfiguration; D1-Binding `DB` = bestehende Datenbank `bouldertrainer`, eigene Tabelle `silbenbau_state`
+- `wrangler.jsonc` – Worker-Konfiguration; D1-Binding `DB` = eigene Datenbank `silbenbau` (Tabelle `silbenbau_state`)
 - `tools/build.sh` – baut `public/` aus der Spiel-Datei: `bash tools/build.sh public` (Quelle: `/mnt/project-files/silbenbau/index.html`)
 - `tools/static/` – Vorlagen für Manifest, Service Worker, Sync, Icons, Schrift
 

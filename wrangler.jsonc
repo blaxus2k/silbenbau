@@ -5,9 +5,8 @@
   "compatibility_date": "2025-06-01",
   // App unter https://silbenbau.timofh86.workers.dev
   "workers_dev": true,
-  // Spielstände: eigene Tabelle silbenbau_state in der bestehenden D1-Datenbank der Boulderapp.
-  "d1_databases": [
-    { "binding": "DB", "database_name": "bouldertrainer", "database_id": "b4e340c8-62fd-4abc-b096-cde24c954d5b" }
-  ],
+  // Spielstände: eigene D1-Datenbank "silbenbau" (Tabelle silbenbau_state wird beim ersten Aufruf angelegt).
+  // ID eintragen, sobald die DB im Cloudflare-Dashboard angelegt ist. Ohne Binding läuft die App, nur ohne Sync.
+  // "d1_databases": [{ "binding": "DB", "database_name": "silbenbau", "database_id": "<ID>" }],
   "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true }
 }
