@@ -58,6 +58,7 @@ main{flex:1;position:relative;display:flex;flex-direction:column;align-items:cen
 .b-glas{background:linear-gradient(135deg,rgba(255,255,255,.9) 0 12%,transparent 12% 30%,rgba(255,255,255,.6) 30% 36%,transparent 36%),rgba(170,225,255,.55);box-shadow:inset 0 0 0 3px #e9f7ff}
 .b-ziegel{background:linear-gradient(transparent 46%,#e8d8c8 46% 54%,transparent 54%),linear-gradient(90deg,transparent 46%,#e8d8c8 46% 54%,transparent 54%) 0 0/100% 50% no-repeat,#c0452f}
 .b-laub{background:radial-gradient(circle at 30% 30%,#6cc04d 10%,transparent 11%),radial-gradient(circle at 70% 70%,#2d7a25 12%,transparent 13%),radial-gradient(circle at 75% 25%,#6cc04d 8%,transparent 9%),#3f9a2c}
+.b-wasser{background:radial-gradient(ellipse 30% 12% at 30% 30%,rgba(255,255,255,.55) 60%,transparent 62%),radial-gradient(ellipse 26% 10% at 70% 68%,rgba(255,255,255,.4) 60%,transparent 62%),linear-gradient(#3f8fe0,#1d5fd1)}
 .b-gold{background:linear-gradient(135deg,#fff3b0 0 18%,transparent 18% 40%,#fff3b0 40% 46%,transparent 46%),#f2b821;box-shadow:inset 0 0 0 3px #c98e0a}
 /* Aufgabe */
 #task{display:flex;flex-direction:column;align-items:center;gap:22px;width:100%}
@@ -177,7 +178,7 @@ main{flex:1;position:relative;display:flex;flex-direction:column;align-items:cen
 <script>
 {
 const KEY='silbenbau.v1';
-const BLOCKS=['gras','erde','stein','holz','glas','ziegel','laub'];
+const BLOCKS=['gras','erde','stein','holz','glas','ziegel','laub','wasser'];
 const ALL=['A','E','I','O','U','AU','EI','EU','IE','M','N','L','S','SCH','CH','R','F','W','H','D','B','T','K','G','P','Z','J','V','C'];
 const VOW=['A','E','I','O','U','AU','EI','EU','IE'];
 const NO_ONSET=['C','CH'];
@@ -342,7 +343,7 @@ function mark(key,ok){const s=S.stats[key]||(S.stats[key]={ok:0,seen:0,miss:0});
 /* ---------- Spielablauf ---------- */
 let round=[],idx=0,want=null;
 // Wunsch-Block: vor jeder Runde wählt er, welchen Block er sammeln will. Jede gelöste Aufgabe gibt genau einen davon, wie vorher.
-const BNAME={gras:'Gras',erde:'Erde',stein:'Stein',holz:'Holz',glas:'Glas',ziegel:'Ziegel',laub:'Laub'};
+const BNAME={gras:'Gras',erde:'Erde',stein:'Stein',holz:'Holz',glas:'Glas',ziegel:'Ziegel',laub:'Laub',wasser:'Wasser'};
 function chooseWish(){
   if(!S.set.wish){want=null;startRound();return}
   screen('sWish');
