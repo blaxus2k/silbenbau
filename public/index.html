@@ -203,10 +203,16 @@ const WORDS=[
  ['Schlit|ten','🛷',2],['Helm','⛑️',2],['Ja|cke','🧥',2],['Kleid','👗',2],['Hemd','👔',2],['Schuh','👞',2],['Geld','💰',2],['Brief','✉️',2],['Zei|tung','📰',2],['Bild','🖼️',2],['Kind','🧒',2],['Zau|be|rer','🧙',2],
  ['Pom|mes','🍟',2],['Zi|tro|ne','🍋',2],['Pa|pri|ka','🫑',2],['Gur|ke','🥒',2],['Erd|bee|re','🍓',2],['Trau|be','🍇',2],['Ka|rot|te','🥕',2],['Zwie|bel','🧅',2],['Ma|gnet','🧲',2]
 ];
+// Kleine Wörter (Artikel, Pronomen): ohne Bild, nach dem Lesen erscheint ein Stern. Nur mit Schalter "small" (ab Stufe 2).
+const SMALL=[
+ ['der',1],['die',1],['das',1],['den',1],['dem',1],['ein',1],['ei|ne',1],['ei|nen',1],
+ ['ich',1],['du',1],['er',1],['sie',1],['es',1],['wir',1],['uns',1],['mir',1],['dir',1],['mich',1],['dich',1],['euch',1],
+ ['mein',1],['dein',1],['sein',1],['ihr',2],['ihm',2],['ihn',2],['ih|nen',2]
+].map(([w,lv])=>[w,'⭐',lv,true]);
 // Einzellaute, die eine Sprachausgabe halbwegs dehnen kann
 const LAUT={M:'mmm',N:'nnn',L:'lll',S:'sss',SCH:'schhh',A:'a',O:'o',U:'u',E:'e'};
 
-const DEF={name:'Mateo',letters:['A','S','D','F','H','K','L','B','N','M','E','R','T','U','I','O'],level:1,opts:2,rate:.75,laute:true,caps:false,thumbs:true,drag:true,voice:'',wish:false};
+const DEF={name:'Mateo',letters:['A','S','D','F','H','K','L','B','N','M','E','R','T','U','I','O'],level:1,opts:2,rate:.75,laute:true,caps:false,thumbs:true,drag:true,voice:'',wish:false,small:false};
 let S={set:{...DEF},inv:{},grid:Array(70).fill(null),stats:{},total:0,rounds:0};
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r)S={...S,...r,set:{...DEF,...(r.set||{})}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};window.__sbSync?.saved()};
@@ -298,7 +304,7 @@ function syllables(){
   const k=known(),cs=S.set.letters.filter(l=>!VOW.includes(l)&&!NO_ONSET.includes(l)),vs=S.set.letters.filter(l=>VOW.includes(l));
   const out=[];cs.forEach(c=>vs.forEach(v=>out.push([c,v])));return out;
 }
-function words(maxLv){const k=known();return WORDS.filter(w=>w[2]<=maxLv&&tokens(w[0]).every(t=>k.has(t)))}
+function words(maxLv,list=WORDS){const k=known();return list.filter(w=>w[2]<=maxLv&&tokens(w[0]).every(t=>k.has(t)))}
 const sylText=([c,v])=>cap(c+v);
 function weightPick(list,keyf,avoid){
   let best=null,bs=-1;
@@ -307,13 +313,14 @@ function weightPick(list,keyf,avoid){
 }
 let last=null;
 function makeRound(){
-  const lv=S.set.level,sy=syllables(),ws=words(lv===3?2:1);
-  const kinds=lv===1||ws.length<3?['blend','find','blend','find','find']:lv===2?['wblend','wfind','sfind','wblend','read']:['wblend','wfind','read','wfind','read'];
+  const lv=S.set.level,sy=syllables(),ws=words(lv===3?2:1),fw=S.set.small?words(lv===3?2:1,SMALL):[];
+  const kinds=lv===1||ws.length+fw.length<3?['blend','find','blend','find','find']:lv===2?['wblend','wfind','sfind','wblend','read']:['wblend','wfind','read','wfind','read'];
   if(!sy.length)return [];
   const ks=mute()?kinds.map(k=>k==='find'?'blend':k==='sfind'?'blend':k==='wfind'?'wblend':k):kinds;
   return ks.map(k=>{
     if(k==='blend'||k==='find'||k==='sfind'){const s=weightPick(sy,sylText,last);last=sylText(s);return{k:k==='sfind'?'find':k,s}}
-    const w=weightPick(ws,x=>x[0],last);last=w[0];return{k,w};
+    const pool=fw.length&&(!ws.length||Math.random()<.35)?fw:ws;
+    const w=weightPick(pool,x=>x[0],last);last=w[0];return{k:w[3]&&k==='wfind'?'read':k,w};
   });
 }
 
@@ -544,7 +551,7 @@ function renderParent(){
   <p>Tipp an, was er schon kann. Nur daraus werden Silben und Wörter gebaut. C und Ch stehen nie am Silbenanfang.</p>
   <h3>Stufe</h3>
   <div class="seg" id="plevel">${[[1,'Silben (Ma, Lo)'],[2,'Leichte Wörter'],[3,'Schwerere Wörter']].map(([v,t])=>`<button data-v="${v}" class="${s.level===v?'on':''}">${t}</button>`).join('')}</div>
-  <p>Wörter verfügbar mit diesen Buchstaben: ${words(1).length} leichte, ${words(2).length-words(1).length} schwerere.</p>
+  <p>Wörter verfügbar mit diesen Buchstaben: ${words(1).length} leichte, ${words(2).length-words(1).length} schwerere.${s.small?` Dazu ${words(2,SMALL).length} kleine Wörter (${esc(words(2,SMALL).map(w=>w[0].replace(/\|/g,'')).join(', '))}).`:''}</p>
   <h3>Antwort-Blöcke zur Auswahl</h3>
   <div class="seg" id="popts">${[2,3].map(v=>`<button data-v="${v}" class="${s.opts===v?'on':''}">${v}</button>`).join('')}</div>
   <h3>Sprechtempo</h3><input type="range" id="prate" min="0.5" max="1" step="0.05" value="${s.rate}">
@@ -552,6 +559,7 @@ function renderParent(){
   ${tog('laute','Einzellaute vorsprechen','Spricht "mmm", "sss" usw. beim Zusammenschieben. Klingt je nach Stimme nicht immer gut, dann ausschalten.')}
   ${tog('drag','Zusammenschieben mit dem Finger ziehen','Er zieht den linken Block zum nächsten und spricht dabei gedehnt mit ("mmmaaa"). Aus: Blöcke nur antippen.')}
   ${tog('wish','Wunsch-Block wählen','Vor jeder Runde sucht er aus, welchen Block er sammeln will. Jede gelesene Aufgabe gibt einen davon. Aus: Blöcke kommen zufällig.')}
+  ${tog('small','Kleine Wörter: Artikel und Pronomen','der, die, das, ein, er, sie, es, wir … kommen ab Stufe 2 als Lese-Aufgaben dazu, etwa jede dritte Wort-Aufgabe. Nur aus den gewählten Buchstaben. Kein Bild, nach dem Lesen gibt es einen Stern und wie immer einen Block.')}
   ${tog('caps','Nur Großbuchstaben','Falls Kleinbuchstaben noch nicht sicher sind.')}
   ${tog('thumbs','Daumen-hoch durch dich','Du bestätigst mit 👍, dass er laut gelesen hat. Erst dann gibt es den Block. Es gibt kein Nein: liest er nicht, wartet das Spiel einfach.')}
   <h3>Stimme</h3>
