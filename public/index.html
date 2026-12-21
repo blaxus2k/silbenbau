@@ -326,9 +326,17 @@ function makeRound(){
 }
 
 /* ---------- Belohnung ---------- */
+// Zufall mit Gewicht: Blöcke, die im Vorrat fast leer sind oder lange nicht kamen, kommen öfter.
+function needPick(){
+  const got=S.got||{};
+  const ws=BLOCKS.map(b=>1+3/(1+(S.inv[b]||0))+Math.min(3,(S.total-(got[b]??0))/8));
+  let r=Math.random()*ws.reduce((x,y)=>x+y,0);
+  for(let i=0;i<BLOCKS.length;i++){r-=ws[i];if(r<=0)return BLOCKS[i]}
+  return BLOCKS[BLOCKS.length-1];
+}
 function reward(type,fromEl){
-  type=type||want||rnd(BLOCKS);
-  S.inv[type]=(S.inv[type]||0)+1;S.total++;save();
+  type=type||want||needPick();
+  S.inv[type]=(S.inv[type]||0)+1;S.total++;(S.got||(S.got={}))[type]=S.total;save();
   const f=$('fly'),r=(fromEl||$('task')).getBoundingClientRect(),t=$('count').getBoundingClientRect();
   f.className='b b-'+type;f.style.transition='none';f.style.display='block';
   f.style.left=(r.left+r.width/2-32)+'px';f.style.top=(r.top+r.height/2-32)+'px';f.style.transform='scale(1.4) rotate(0)';
