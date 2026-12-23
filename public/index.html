@@ -88,6 +88,21 @@ main{flex:1;position:relative;display:flex;flex-direction:column;align-items:cen
 #sBuild{overflow-y:auto;justify-content:flex-start;padding-bottom:24px}
 #buildWrap{display:flex;gap:16px;width:100%;flex:1;align-items:stretch;justify-content:center;flex-wrap:wrap}
 #grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;background:rgba(255,255,255,.25);padding:4px;border-radius:10px 10px 4px 4px;border-bottom:18px solid #4caf3a;box-shadow:0 10px 0 #9a6233;width:min(100%,560px,62vh);align-self:center}
+/* Welten */
+.b-sand{background:radial-gradient(circle at 25% 30%,#c9a865 7%,transparent 8%),radial-gradient(circle at 70% 60%,#c9a865 7%,transparent 8%),radial-gradient(circle at 45% 80%,#fff3c4 6%,transparent 7%),#e9cf8f}
+.b-lava{background:radial-gradient(circle at 35% 40%,#ffe066 10%,transparent 22%),radial-gradient(circle at 70% 70%,#ffb020 12%,transparent 24%),linear-gradient(135deg,#ff6a00,#c81d11)}
+.b-stern{background:radial-gradient(circle at 30% 30%,#ffe066 7%,transparent 8%),radial-gradient(circle at 72% 55%,#fff 5%,transparent 6%),radial-gradient(circle at 45% 78%,#ffe066 5%,transparent 6%),#1b2357}
+#worlds{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+#worlds:empty{display:none}
+#worlds button{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.85);font-size:28px;line-height:1;box-shadow:0 4px 0 rgba(0,0,0,.15);position:relative}
+#worlds button.on{box-shadow:0 0 0 4px var(--accent),0 4px 0 rgba(0,0,0,.15)}
+#worlds button.lock{background:rgba(255,255,255,.35);font-size:22px;filter:grayscale(1);opacity:.7}
+#worlds button.fresh{animation:bob 1s ease-in-out infinite}
+#worlds .bar{position:absolute;left:6px;right:6px;bottom:5px;height:5px;border-radius:3px;background:rgba(0,0,0,.15);overflow:hidden}
+#worlds .bar i{display:block;height:100%;background:var(--grass)}
+#grid.w-strand{background:linear-gradient(#bfe9ff,#fff3c4);border-bottom-color:#e9cf8f;box-shadow:0 10px 0 #c9a865}
+#grid.w-vulkan{background:linear-gradient(#3a1d1d,#8a2c10);border-bottom-color:#3a2a2a;box-shadow:0 10px 0 #ff6a00}
+#grid.w-weltall{background:radial-gradient(circle at 20% 20%,#fff 1px,transparent 2px) 0 0/60px 60px,radial-gradient(circle at 70% 60%,#ffe066 1px,transparent 2px) 0 0/90px 90px,linear-gradient(#070a24,#1b2357);border-bottom-color:#8a8fa8;box-shadow:0 10px 0 #5a5f78}
 #grid button{aspect-ratio:1;border-radius:3px;padding:0;width:100%;height:auto}
 #grid button:not(.b){background:rgba(255,255,255,.18)}
 #grid button.b{width:100%;height:auto}
@@ -169,6 +184,7 @@ main{flex:1;position:relative;display:flex;flex-direction:column;align-items:cen
   <section class="screen" id="sBuild">
     <button class="big" id="more">Weiter lesen</button>
     <p class="hint" id="buildHint">Tipp einen Block an, dann tipp auf die Baufläche.</p>
+    <div id="worlds"></div>
     <div id="buildWrap"><div id="grid"></div><div id="inv"></div></div>
   </section>
 </main>
@@ -215,7 +231,7 @@ const SMALL=[
 // Einzellaute, die eine Sprachausgabe halbwegs dehnen kann
 const LAUT={M:'mmm',N:'nnn',L:'lll',S:'sss',SCH:'schhh',A:'a',O:'o',U:'u',E:'e'};
 
-const DEF={name:'Mateo',letters:['A','S','D','F','H','K','L','B','N','M','E','R','T','U','I','O'],level:1,opts:2,rate:.75,laute:true,caps:false,thumbs:true,drag:true,voice:'',wish:false,small:false};
+const DEF={name:'Mateo',letters:['A','S','D','F','H','K','L','B','N','M','E','R','T','U','I','O'],level:1,opts:2,rate:.75,laute:true,caps:false,thumbs:true,drag:true,voice:'',wish:false,small:false,worlds:false};
 let S={set:{...DEF},inv:{},grid:Array(70).fill(null),stats:{},total:0,rounds:0};
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r)S={...S,...r,set:{...DEF,...(r.set||{})}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};window.__sbSync?.saved()};
@@ -331,10 +347,10 @@ function makeRound(){
 // Zufall mit Gewicht: Blöcke, die im Vorrat fast leer sind oder lange nicht kamen, kommen öfter.
 function needPick(){
   const got=S.got||{};
-  const ws=BLOCKS.map(b=>1+3/(1+(S.inv[b]||0))+Math.min(3,(S.total-(got[b]??0))/8));
+  const P=pool(),ws=P.map(b=>1+3/(1+(S.inv[b]||0))+Math.min(3,(S.total-(got[b]??0))/8));
   let r=Math.random()*ws.reduce((x,y)=>x+y,0);
-  for(let i=0;i<BLOCKS.length;i++){r-=ws[i];if(r<=0)return BLOCKS[i]}
-  return BLOCKS[BLOCKS.length-1];
+  for(let i=0;i<P.length;i++){r-=ws[i];if(r<=0)return P[i]}
+  return P[P.length-1];
 }
 function reward(type,fromEl){
   type=type||want||needPick();
@@ -357,7 +373,7 @@ const BNAME={gras:'Gras',erde:'Erde',stein:'Stein',holz:'Holz',glas:'Glas',ziege
 function chooseWish(){
   if(!S.set.wish){want=null;startRound();return}
   screen('sWish');
-  $('wishList').innerHTML=BLOCKS.map(b=>`<button data-b="${b}" aria-label="${BNAME[b]}"><span class="b b-${b}"></span><small>${BNAME[b]}</small></button>`).join('');
+  $('wishList').innerHTML=pool().map(b=>`<button data-b="${b}" aria-label="${BNAME[b]}"><span class="b b-${b}"></span><small>${BNAME[b]}</small></button>`).join('');
   $('wishList').querySelectorAll('button').forEach(el=>el.onclick=()=>{want=el.dataset.b;startRound()});
 }
 function screen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id))}
@@ -376,6 +392,7 @@ async function nextTask(){
 const speaker='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>';
 function runTask(){
   dots();const t=round[idx];$('tools').innerHTML='';
+  curCat=t.w?(t.w[3]?'klein':t.w[2]===2?'schwer':'leicht'):'silben';
   ({blend:taskBlend,find:taskFind,wblend:taskWBlend,wfind:taskWFind,read:taskRead})[t.k](t);
 }
 
@@ -524,12 +541,74 @@ function taskRead({w}){
 
 /* ---------- Bauen ---------- */
 let sel=null;
-function openBuild(){screen('sBuild');renderBuild()}
+/* ---------- Welten ----------
+   Verschiedene gelesene Wörter schalten neue Bauwelten frei. Leichtes Wort = 1 Punkt, schweres = 2.
+   Jede Welt hat eine eigene Baufläche und einen eigenen Spezial-Block. Nur mit Schalter "worlds". */
+// Eine Welt pro Übungsart: Silben, leichte Wörter, schwere Wörter, kleine Wörter.
+// Die Welt geht auf, sobald er NEED verschiedene Aufgaben dieser Art geschafft hat (mit deinem Daumen).
+const WORLDS=[
+ {id:'wiese',name:'Wiese',ico:'🌳',cat:'silben',need:0},
+ {id:'strand',name:'Strand',ico:'🏖️',cat:'leicht',need:3,b:'sand'},
+ {id:'vulkan',name:'Vulkan',ico:'🌋',cat:'schwer',need:3,b:'lava'},
+ {id:'weltall',name:'Weltall',ico:'🚀',cat:'klein',need:3,b:'stern'},
+];
+const WB=WORLDS.filter(w=>w.b).map(w=>w.b);
+Object.assign(BNAME,{sand:'Sand',lava:'Lava',stern:'Stern'});
+let WCAT=null;
+function catOf(k){
+  WCAT=WCAT||new Map([...WORDS.map(w=>[w[0].replace(/\|/g,''),w[2]===2?'schwer':'leicht']),...SMALL.map(w=>[w[0].replace(/\|/g,''),'klein'])]);
+  return WCAT.get(k)||'silben';
+}
+function catCount(){const c={silben:0,leicht:0,schwer:0,klein:0};for(const k in S.stats)if(S.stats[k].ok>0)c[catOf(k)]++;return c}
+const worldsOn=()=>!!S.set.worlds;
+const unlocked=()=>{const c=catCount();return WORLDS.filter(w=>c[w.cat]>=w.need)};
+let curCat='silben';
+// Blöcke, die gerade kommen können. Spezial-Block nur bei Aufgaben der passenden Art.
+function pool(){
+  if(!worldsOn())return BLOCKS;
+  const w=unlocked().find(w=>w.cat===curCat&&w.b);
+  return w?[...BLOCKS,w.b]:BLOCKS;
+}
+function setWorld(id){
+  if(!S.wgrid)S.wgrid={};const cur=S.world||'wiese';if(cur===id)return;
+  S.wgrid[cur]=S.grid;S.grid=S.wgrid[id]||Array(70).fill(null);S.world=id;save();
+}
+// Nach einer Runde: neue Welt feiern, 3 Spezial-Blöcke schenken, hinwechseln.
+// Sonst: zur Welt der eingestellten Stufe wechseln, wenn sie offen ist.
+function checkWorlds(){
+  if(!worldsOn())return null;
+  const open=unlocked(),seen=new Set(S.wseen||['wiese']),fresh=open.filter(w=>!seen.has(w.id));
+  if(fresh.length){
+    fresh.forEach(w=>{seen.add(w.id);if(w.b)S.inv[w.b]=(S.inv[w.b]||0)+3});
+    S.wseen=[...seen];const top=fresh[fresh.length-1];S.wfresh=top.id;setWorld(top.id);save();updCount();return top;
+  }
+  const lvw={1:'wiese',2:'strand',3:'vulkan'}[S.set.level];
+  if(open.some(w=>w.id===lvw))setWorld(lvw);
+  return null;
+}
+function renderWorlds(){
+  const box=$('worlds');
+  if(!worldsOn()){box.innerHTML='';return}
+  const c=catCount(),cur=S.world||'wiese';
+  box.innerHTML=WORLDS.map(w=>{
+    if(c[w.cat]>=w.need)return `<button data-w="${w.id}" class="${w.id===cur?'on':''} ${S.wfresh===w.id?'fresh':''}" aria-label="${w.name}">${w.ico}</button>`;
+    return `<button class="lock" disabled aria-label="${w.name}, noch gesperrt">🔒<span class="bar"><i style="width:${Math.round(100*c[w.cat]/w.need)}%"></i></span></button>`;
+  }).join('');
+  box.querySelectorAll('button[data-w]').forEach(b=>b.onclick=()=>{S.wfresh=null;setWorld(b.dataset.w);sel=null;renderBuild()});
+}
+function openBuild(){
+  screen('sBuild');
+  if(!worldsOn()&&(S.world||'wiese')!=='wiese')setWorld('wiese');
+  const w=checkWorlds();
+  renderBuild();
+  if(w)setTimeout(()=>toast(`Neue Welt: ${w.ico} ${w.name}!`,2600),300);
+}
 function renderBuild(){
   const g=$('grid');
+  renderWorlds();g.className=worldsOn()&&S.world&&S.world!=='wiese'?'w-'+S.world:'';
   g.innerHTML=S.grid.map((c,i)=>`<button data-i="${i}" class="${c?'b b-'+c:''}" aria-label="${c?c:'leer'}"></button>`).join('');
   const inv=$('inv');
-  inv.innerHTML=[...BLOCKS,'gold'].map(b=>`<button data-b="${b}" class="${sel===b?'sel':''}" ${(S.inv[b]||0)>0?'':'disabled'}><span class="b b-${b}"></span>${S.inv[b]||0}</button>`).join('');
+  inv.innerHTML=[...BLOCKS,...WB.filter(b=>S.inv[b]>0||(worldsOn()&&unlocked().some(w=>w.b===b))),'gold'].map(b=>`<button data-b="${b}" class="${sel===b?'sel':''}" ${(S.inv[b]||0)>0?'':'disabled'}><span class="b b-${b}"></span>${S.inv[b]||0}</button>`).join('');
   inv.querySelectorAll('button').forEach(b=>b.onclick=()=>{sel=sel===b.dataset.b?null:b.dataset.b;renderBuild()});
   g.querySelectorAll('button').forEach(c=>c.onclick=()=>{
     const i=+c.dataset.i,cur=S.grid[i];
@@ -538,7 +617,7 @@ function renderBuild(){
     else{$('buildHint').textContent='Erst unten einen Block antippen.';return}
     save();renderBuild();
   });
-  const have=[...BLOCKS,'gold'].some(b=>S.inv[b]>0);
+  const have=[...BLOCKS,...WB,'gold'].some(b=>S.inv[b]>0);
   $('buildHint').textContent=have?'Tipp einen Block an, dann tipp auf die Baufläche. Nochmal tippen holt ihn zurück.':(S.grid.some(Boolean)?'Schön gebaut! Lies weiter für neue Blöcke.':'Lies zuerst, dann bekommst du Blöcke.');
 }
 
@@ -574,6 +653,8 @@ function renderParent(){
   ${tog('drag','Zusammenschieben mit dem Finger ziehen','Er zieht den linken Block zum nächsten und spricht dabei gedehnt mit ("mmmaaa"). Aus: Blöcke nur antippen.')}
   ${tog('wish','Wunsch-Block wählen','Vor jeder Runde sucht er aus, welchen Block er sammeln will. Jede gelesene Aufgabe gibt einen davon. Aus: Blöcke kommen zufällig.')}
   ${tog('small','Kleine Wörter: Artikel und Pronomen','der, die, das, ein, er, sie, es, wir … kommen ab Stufe 2 als Lese-Aufgaben dazu, etwa jede dritte Wort-Aufgabe. Nur aus den gewählten Buchstaben. Kein Bild, nach dem Lesen gibt es einen Stern und wie immer einen Block.')}
+  ${tog('worlds','Welten freischalten','Jede Übungsart hat eine eigene Bauwelt: Silben = Wiese (offen), leichte Wörter = Strand, schwere Wörter = Vulkan, kleine Wörter = Weltall. Eine Welt geht auf, wenn er 3 verschiedene Aufgaben dieser Art geschafft hat. Jede Welt hat eine eigene Baufläche und einen eigenen Block. Die Wiese mit allem Gebauten bleibt.')}
+  ${s.worlds?`<p>Geschafft (verschieden): ${(c=>`${c.silben} Silben, ${c.leicht} leichte, ${c.schwer} schwere, ${c.klein} kleine Wörter`)(catCount())}.</p>`:''}
   ${tog('caps','Nur Großbuchstaben','Falls Kleinbuchstaben noch nicht sicher sind.')}
   ${tog('thumbs','Daumen-hoch durch dich','Du bestätigst mit 👍, dass er laut gelesen hat. Erst dann gibt es den Block. Es gibt kein Nein: liest er nicht, wartet das Spiel einfach.')}
   <h3>Stimme</h3>
