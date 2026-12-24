@@ -89,6 +89,10 @@ main{flex:1;position:relative;display:flex;flex-direction:column;align-items:cen
 #buildWrap{display:flex;gap:16px;width:100%;flex:1;align-items:stretch;justify-content:center;flex-wrap:wrap}
 #grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;background:rgba(255,255,255,.25);padding:4px;border-radius:10px 10px 4px 4px;border-bottom:18px solid #4caf3a;box-shadow:0 10px 0 #9a6233;width:min(100%,560px,62vh);align-self:center}
 /* Welten */
+.b-spitze{background:linear-gradient(to bottom right,transparent 49%,#d6332f 50%) left/50% 100% no-repeat,linear-gradient(to bottom left,transparent 49%,#d6332f 50%) right/50% 100% no-repeat;box-shadow:none}
+.b-metall{background:linear-gradient(transparent 46%,rgba(0,0,0,.12) 46% 52%,transparent 52%),linear-gradient(90deg,#b9c0c8,#ffffff 50%,#b9c0c8)}
+.b-fenster{background:radial-gradient(circle,#7cc7f5 0 28%,#fff 29% 32%,#3a4651 33% 40%,transparent 41%),linear-gradient(90deg,#b9c0c8,#ffffff 50%,#b9c0c8)}
+.b-flamme{background:radial-gradient(ellipse 42% 62% at 50% 28%,#fff3b0 0 25%,#ffcf33 38%,#ff8a00 55%,#e3401a 66%,transparent 70%);box-shadow:none}
 .b-sand{background:radial-gradient(circle at 25% 30%,#c9a865 7%,transparent 8%),radial-gradient(circle at 70% 60%,#c9a865 7%,transparent 8%),radial-gradient(circle at 45% 80%,#fff3c4 6%,transparent 7%),#e9cf8f}
 .b-lava{background:radial-gradient(circle at 35% 40%,#ffe066 10%,transparent 22%),radial-gradient(circle at 70% 70%,#ffb020 12%,transparent 24%),linear-gradient(135deg,#ff6a00,#c81d11)}
 .b-stern{background:radial-gradient(circle at 30% 30%,#ffe066 7%,transparent 8%),radial-gradient(circle at 72% 55%,#fff 5%,transparent 6%),radial-gradient(circle at 45% 78%,#ffe066 5%,transparent 6%),#1b2357}
@@ -106,7 +110,7 @@ main{flex:1;position:relative;display:flex;flex-direction:column;align-items:cen
 #inv{display:flex;flex-wrap:wrap;gap:10px;align-content:center;justify-content:center;max-width:300px}
 #inv button{background:rgba(255,255,255,.85);border-radius:14px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:700;min-width:72px}
 #inv button .b{width:48px;height:48px}
-@media(max-width:600px){#inv{max-width:none}#inv button{min-width:56px;padding:6px}#inv button .b{width:36px;height:36px}}
+@media(max-width:600px){#inv{max-width:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:6px 4px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}#inv button{flex:none}#inv{align-items:flex-start;align-content:flex-start}#inv button{min-width:56px;padding:6px}#inv button .b{width:36px;height:36px}}
 #inv button.sel{box-shadow:0 0 0 5px var(--accent)}
 #inv button[disabled]{opacity:.35}
 /* Eltern */
@@ -228,7 +232,7 @@ const SMALL=[
 // Einzellaute, die eine Sprachausgabe halbwegs dehnen kann
 const LAUT={M:'mmm',N:'nnn',L:'lll',S:'sss',SCH:'schhh',A:'a',O:'o',U:'u',E:'e'};
 
-const DEF={name:'Mateo',letters:['A','S','D','F','H','K','L','B','N','M','E','R','T','U','I','O'],level:1,opts:2,rate:.75,laute:true,caps:false,thumbs:true,drag:true,voice:'',wish:false,small:false,worlds:false};
+const DEF={name:'Mateo',letters:['A','S','D','F','H','K','L','B','N','M','E','R','T','U','I','O'],level:1,opts:2,rate:.75,laute:true,caps:false,thumbs:true,drag:true,voice:'',wish:false,small:false,worlds:false,rocket:false,wneed:3,wopen:[]};
 let S={set:{...DEF},inv:{},grid:Array(70).fill(null),stats:{},total:0,rounds:0};
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r)S={...S,...r,set:{...DEF,...(r.set||{})}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};window.__sbSync?.saved()};
@@ -550,7 +554,9 @@ const WORLDS=[
  {id:'weltall',name:'Weltall',ico:'🚀',cat:'klein',need:3,b:'stern'},
 ];
 const WB=WORLDS.filter(w=>w.b).map(w=>w.b);
-Object.assign(BNAME,{sand:'Sand',lava:'Lava',stern:'Stern'});
+// Raketen-Blöcke: ganz normal erlesbar, nur mit Schalter "rocket"
+const ROCKET=['spitze','metall','fenster','flamme'];
+Object.assign(BNAME,{sand:'Sand',lava:'Lava',stern:'Stern',spitze:'Spitze',metall:'Metall',fenster:'Fenster',flamme:'Flamme'});
 let WCAT=null;
 function catOf(k){
   WCAT=WCAT||new Map([...WORDS.map(w=>[w[0].replace(/\|/g,''),w[2]===2?'schwer':'leicht']),...SMALL.map(w=>[w[0].replace(/\|/g,''),'klein'])]);
@@ -558,13 +564,17 @@ function catOf(k){
 }
 function catCount(){const c={silben:0,leicht:0,schwer:0,klein:0};for(const k in S.stats)if(S.stats[k].ok>0)c[catOf(k)]++;return c}
 const worldsOn=()=>!!S.set.worlds;
-const unlocked=()=>{const c=catCount();return WORLDS.filter(w=>c[w.cat]>=w.need)};
+const wNeed=w=>w.need?(S.set.wneed||3):0;
+// Einmal offen bleibt offen (nichts geht verloren), auch wenn die Schwelle später höher gestellt wird.
+const isOpen=(w,c)=>c[w.cat]>=wNeed(w)||(S.set.wopen||[]).includes(w.id)||(S.wseen||[]).includes(w.id);
+const unlocked=()=>{const c=catCount();return WORLDS.filter(w=>isOpen(w,c))};
 let curCat='silben';
 // Blöcke, die gerade kommen können. Spezial-Block nur bei Aufgaben der passenden Art.
 function pool(){
-  if(!worldsOn())return BLOCKS;
+  const base=S.set.rocket?[...BLOCKS,...ROCKET]:BLOCKS;
+  if(!worldsOn())return base;
   const w=unlocked().find(w=>w.cat===curCat&&w.b);
-  return w?[...BLOCKS,w.b]:BLOCKS;
+  return w?[...base,w.b]:base;
 }
 function setWorld(id){
   if(!S.wgrid)S.wgrid={};const cur=S.world||'wiese';if(cur===id)return;
@@ -588,7 +598,7 @@ function renderWorlds(){
   if(!worldsOn()){box.innerHTML='';return}
   const c=catCount(),cur=S.world||'wiese';
   // Nur offene Welten zeigen (gesperrte frustrieren). Mit nur einer Welt gibt es nichts zu wählen.
-  const open=WORLDS.filter(w=>c[w.cat]>=w.need);
+  const open=WORLDS.filter(w=>isOpen(w,c));
   box.innerHTML=open.length<2?'':open.map(w=>`<button data-w="${w.id}" class="${w.id===cur?'on':''} ${S.wfresh===w.id?'fresh':''}" aria-label="${w.name}">${w.ico}</button>`).join('');
   box.querySelectorAll('button[data-w]').forEach(b=>b.onclick=()=>{S.wfresh=null;setWorld(b.dataset.w);sel=null;renderBuild()});
 }
@@ -604,7 +614,9 @@ function renderBuild(){
   renderWorlds();g.className=worldsOn()&&S.world&&S.world!=='wiese'?'w-'+S.world:'';
   g.innerHTML=S.grid.map((c,i)=>`<button data-i="${i}" class="${c?'b b-'+c:''}" aria-label="${c?c:'leer'}"></button>`).join('');
   const inv=$('inv');
-  inv.innerHTML=[...BLOCKS,...WB.filter(b=>S.inv[b]>0||(worldsOn()&&unlocked().some(w=>w.b===b))),'gold'].map(b=>`<button data-b="${b}" class="${sel===b?'sel':''}" ${(S.inv[b]||0)>0?'':'disabled'}><span class="b b-${b}"></span>${S.inv[b]||0}</button>`).join('');
+  const all=[...BLOCKS,...ROCKET.filter(b=>S.set.rocket||S.inv[b]>0),...WB.filter(b=>S.inv[b]>0||(worldsOn()&&unlocked().some(w=>w.b===b))),'gold'];
+  // Vorhandene Blöcke zuerst, damit sie auf dem Handy ohne Wischen sichtbar sind
+  inv.innerHTML=[...all.filter(b=>S.inv[b]>0),...all.filter(b=>!(S.inv[b]>0))].map(b=>`<button data-b="${b}" class="${sel===b?'sel':''}" ${(S.inv[b]||0)>0?'':'disabled'}><span class="b b-${b}"></span>${S.inv[b]||0}</button>`).join('');
   inv.querySelectorAll('button').forEach(b=>b.onclick=()=>{sel=sel===b.dataset.b?null:b.dataset.b;renderBuild()});
   g.querySelectorAll('button').forEach(c=>c.onclick=()=>{
     const i=+c.dataset.i,cur=S.grid[i];
@@ -613,7 +625,7 @@ function renderBuild(){
     else{$('buildHint').textContent='Erst unten einen Block antippen.';return}
     save();renderBuild();
   });
-  const have=[...BLOCKS,...WB,'gold'].some(b=>S.inv[b]>0);
+  const have=[...BLOCKS,...ROCKET,...WB,'gold'].some(b=>S.inv[b]>0);
   $('buildHint').textContent=have?'Tipp einen Block an, dann tipp auf die Baufläche. Nochmal tippen holt ihn zurück.':(S.grid.some(Boolean)?'Schön gebaut! Lies weiter für neue Blöcke.':'Lies zuerst, dann bekommst du Blöcke.');
 }
 
@@ -650,7 +662,12 @@ function renderParent(){
   ${tog('wish','Wunsch-Block wählen','Vor jeder Runde sucht er aus, welchen Block er sammeln will. Jede gelesene Aufgabe gibt einen davon. Aus: Blöcke kommen zufällig.')}
   ${tog('small','Kleine Wörter: Artikel und Pronomen','der, die, das, ein, er, sie, es, wir … kommen ab Stufe 2 als Lese-Aufgaben dazu, etwa jede dritte Wort-Aufgabe. Nur aus den gewählten Buchstaben. Kein Bild, nach dem Lesen gibt es einen Stern und wie immer einen Block.')}
   ${tog('worlds','Welten freischalten','Jede Übungsart hat eine eigene Bauwelt: Silben = Wiese (offen), leichte Wörter = Strand, schwere Wörter = Vulkan, kleine Wörter = Weltall. Eine Welt geht auf, wenn er 3 verschiedene Aufgaben dieser Art geschafft hat. Er sieht nur offene Welten, gesperrte bleiben unsichtbar. Jede Welt hat eine eigene Baufläche und einen eigenen Block. Die Wiese mit allem Gebauten bleibt.')}
-  ${s.worlds?`<p>Geschafft (verschieden): ${(c=>`${c.silben} Silben, ${c.leicht} leichte, ${c.schwer} schwere, ${c.klein} kleine Wörter`)(catCount())}.</p>`:''}
+  ${s.worlds?`<p>Geschafft (verschieden): ${(c=>`${c.silben} Silben, ${c.leicht} leichte, ${c.schwer} schwere, ${c.klein} kleine Wörter`)(catCount())}.</p>
+  <p><b>Neue Welt nach so vielen verschiedenen Aufgaben:</b></p>
+  <div class="seg" id="pwneed">${[3,5,10,20].map(v=>`<button data-v="${v}" class="${(s.wneed||3)===v?'on':''}">${v}</button>`).join('')}</div>
+  <p><b>Welt sofort freigeben</b> (unabhängig vom Lesen):</p>
+  <div class="chips" id="pwopen">${WORLDS.filter(w=>w.need).map(w=>`<button data-w="${w.id}" class="${(s.wopen||[]).includes(w.id)?'on':''}">${w.ico} ${w.name}</button>`).join('')}</div>`:''}
+  ${tog('rocket','Raketen-Blöcke','Spitze, Metall, Fenster und Flamme kommen als normale Belohnung dazu, in jeder Welt. Damit kann er Raketen bauen.')}
   ${tog('caps','Nur Großbuchstaben','Falls Kleinbuchstaben noch nicht sicher sind.')}
   ${tog('thumbs','Daumen-hoch durch dich','Du bestätigst mit 👍, dass er laut gelesen hat. Erst dann gibt es den Block. Es gibt kein Nein: liest er nicht, wartet das Spiel einfach.')}
   <h3>Stimme</h3>
@@ -671,6 +688,8 @@ function renderParent(){
   P.querySelectorAll('#pletters button').forEach(b=>b.onclick=()=>{const l=b.dataset.l;s.letters=s.letters.includes(l)?s.letters.filter(x=>x!==l):[...s.letters,l];save();renderParent()});
   P.querySelectorAll('#plevel button').forEach(b=>b.onclick=()=>{s.level=+b.dataset.v;save();renderParent()});
   P.querySelectorAll('#popts button').forEach(b=>b.onclick=()=>{s.opts=+b.dataset.v;save();renderParent()});
+P.querySelectorAll('#pwneed button').forEach(b=>b.onclick=()=>{s.wneed=+b.dataset.v;save();renderParent()});
+P.querySelectorAll('#pwopen button').forEach(b=>b.onclick=()=>{const w=b.dataset.w,o=s.wopen||[];s.wopen=o.includes(w)?o.filter(x=>x!==w):[...o,w];save();renderParent()});
   P.querySelectorAll('#pvoice button').forEach(b=>b.onclick=()=>{S.set.voice=b.dataset.u;save();pickVoice();renderParent();loadSprite().then(()=>say('Hallo! Ich lese mit dir.',300,laut('M')||'',laut('A'),300,'Ma'))});
   $('prate').oninput=e=>{s.rate=+e.target.value;save()};
   $('prate').onchange=()=>say('Ma',300,'Nase');
