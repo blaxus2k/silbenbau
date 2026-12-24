@@ -96,10 +96,7 @@ main{flex:1;position:relative;display:flex;flex-direction:column;align-items:cen
 #worlds:empty{display:none}
 #worlds button{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.85);font-size:28px;line-height:1;box-shadow:0 4px 0 rgba(0,0,0,.15);position:relative}
 #worlds button.on{box-shadow:0 0 0 4px var(--accent),0 4px 0 rgba(0,0,0,.15)}
-#worlds button.lock{background:rgba(255,255,255,.35);font-size:22px;filter:grayscale(1);opacity:.7}
 #worlds button.fresh{animation:bob 1s ease-in-out infinite}
-#worlds .bar{position:absolute;left:6px;right:6px;bottom:5px;height:5px;border-radius:3px;background:rgba(0,0,0,.15);overflow:hidden}
-#worlds .bar i{display:block;height:100%;background:var(--grass)}
 #grid.w-strand{background:linear-gradient(#bfe9ff,#fff3c4);border-bottom-color:#e9cf8f;box-shadow:0 10px 0 #c9a865}
 #grid.w-vulkan{background:linear-gradient(#3a1d1d,#8a2c10);border-bottom-color:#3a2a2a;box-shadow:0 10px 0 #ff6a00}
 #grid.w-weltall{background:radial-gradient(circle at 20% 20%,#fff 1px,transparent 2px) 0 0/60px 60px,radial-gradient(circle at 70% 60%,#ffe066 1px,transparent 2px) 0 0/90px 90px,linear-gradient(#070a24,#1b2357);border-bottom-color:#8a8fa8;box-shadow:0 10px 0 #5a5f78}
@@ -590,10 +587,9 @@ function renderWorlds(){
   const box=$('worlds');
   if(!worldsOn()){box.innerHTML='';return}
   const c=catCount(),cur=S.world||'wiese';
-  box.innerHTML=WORLDS.map(w=>{
-    if(c[w.cat]>=w.need)return `<button data-w="${w.id}" class="${w.id===cur?'on':''} ${S.wfresh===w.id?'fresh':''}" aria-label="${w.name}">${w.ico}</button>`;
-    return `<button class="lock" disabled aria-label="${w.name}, noch gesperrt">🔒<span class="bar"><i style="width:${Math.round(100*c[w.cat]/w.need)}%"></i></span></button>`;
-  }).join('');
+  // Nur offene Welten zeigen (gesperrte frustrieren). Mit nur einer Welt gibt es nichts zu wählen.
+  const open=WORLDS.filter(w=>c[w.cat]>=w.need);
+  box.innerHTML=open.length<2?'':open.map(w=>`<button data-w="${w.id}" class="${w.id===cur?'on':''} ${S.wfresh===w.id?'fresh':''}" aria-label="${w.name}">${w.ico}</button>`).join('');
   box.querySelectorAll('button[data-w]').forEach(b=>b.onclick=()=>{S.wfresh=null;setWorld(b.dataset.w);sel=null;renderBuild()});
 }
 function openBuild(){
@@ -653,7 +649,7 @@ function renderParent(){
   ${tog('drag','Zusammenschieben mit dem Finger ziehen','Er zieht den linken Block zum nächsten und spricht dabei gedehnt mit ("mmmaaa"). Aus: Blöcke nur antippen.')}
   ${tog('wish','Wunsch-Block wählen','Vor jeder Runde sucht er aus, welchen Block er sammeln will. Jede gelesene Aufgabe gibt einen davon. Aus: Blöcke kommen zufällig.')}
   ${tog('small','Kleine Wörter: Artikel und Pronomen','der, die, das, ein, er, sie, es, wir … kommen ab Stufe 2 als Lese-Aufgaben dazu, etwa jede dritte Wort-Aufgabe. Nur aus den gewählten Buchstaben. Kein Bild, nach dem Lesen gibt es einen Stern und wie immer einen Block.')}
-  ${tog('worlds','Welten freischalten','Jede Übungsart hat eine eigene Bauwelt: Silben = Wiese (offen), leichte Wörter = Strand, schwere Wörter = Vulkan, kleine Wörter = Weltall. Eine Welt geht auf, wenn er 3 verschiedene Aufgaben dieser Art geschafft hat. Jede Welt hat eine eigene Baufläche und einen eigenen Block. Die Wiese mit allem Gebauten bleibt.')}
+  ${tog('worlds','Welten freischalten','Jede Übungsart hat eine eigene Bauwelt: Silben = Wiese (offen), leichte Wörter = Strand, schwere Wörter = Vulkan, kleine Wörter = Weltall. Eine Welt geht auf, wenn er 3 verschiedene Aufgaben dieser Art geschafft hat. Er sieht nur offene Welten, gesperrte bleiben unsichtbar. Jede Welt hat eine eigene Baufläche und einen eigenen Block. Die Wiese mit allem Gebauten bleibt.')}
   ${s.worlds?`<p>Geschafft (verschieden): ${(c=>`${c.silben} Silben, ${c.leicht} leichte, ${c.schwer} schwere, ${c.klein} kleine Wörter`)(catCount())}.</p>`:''}
   ${tog('caps','Nur Großbuchstaben','Falls Kleinbuchstaben noch nicht sicher sind.')}
   ${tog('thumbs','Daumen-hoch durch dich','Du bestätigst mit 👍, dass er laut gelesen hat. Erst dann gibt es den Block. Es gibt kein Nein: liest er nicht, wartet das Spiel einfach.')}
