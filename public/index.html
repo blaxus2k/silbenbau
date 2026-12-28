@@ -265,6 +265,7 @@ let actx=null;const sprites={};
 const pname=()=>S.set.voice&&S.set.voice.startsWith('piper:')?S.set.voice.slice(6):null;
 if(!S.set.v3||(pname()&&!PIPER[pname()])){S.set.voice='piper:de_DE-kerstin-medium';S.set.v3=1;save()}
 if(!S.set.v4){S.set.voice='off';S.set.v4=1;save()}
+if(S.set.level===2){S.set.level=13;save()} // alte Stufe "leichte Wörter" -> 3 Buchstaben
 if(!S.set.v5){S.set.letters=DEF.letters.slice();S.set.v5=1;save()} // Stand 20.12.
 const mute=()=>S.set.voice==='off';
 function unlock(){
@@ -326,6 +327,9 @@ function syllables(){
 }
 // Leichte Wörter mit mehr als S.set.maxlen Buchstaben zählen als schwer (Sch = 3 Buchstaben). 0 = keine Grenze.
 const lvOf=w=>w[2]===1&&S.set.maxlen&&w[0].replace(/\|/g,'').length>S.set.maxlen?2:w[2];
+// Stufen: 1 Silben, 13-16 Wörter mit genau 3/4/5/6 Buchstaben (Sch = 3), 3 schwerere Wörter (alle).
+const LEN={13:3,14:4,15:5,16:6};
+function stageWords(list=WORDS,lv=S.set.level){if(LEN[lv])return words(2,list).filter(w=>w[0].replace(/\|/g,'').length===LEN[lv]);return words(lv===3?2:1,list)}
 function words(maxLv,list=WORDS){const k=known();return list.filter(w=>lvOf(w)<=maxLv&&tokens(w[0]).every(t=>k.has(t)))}
 const sylText=([c,v])=>cap(c+v);
 function weightPick(list,keyf,avoid){
@@ -335,8 +339,8 @@ function weightPick(list,keyf,avoid){
 }
 let last=null;
 function makeRound(){
-  const lv=S.set.level,sy=syllables(),ws=words(lv===3?2:1),fw=S.set.small?words(lv===3?2:1,SMALL):[];
-  const kinds=lv===1||ws.length+fw.length<3?['blend','find','blend','find','find']:lv===2?['wblend','wfind','sfind','wblend','read']:['wblend','wfind','read','wfind','read'];
+  const lv=S.set.level,sy=syllables(),ws=stageWords(),fw=S.set.small?stageWords(SMALL):[];
+  const kinds=lv===1||ws.length+fw.length<3?['blend','find','blend','find','find']:LEN[lv]?['wblend','wfind','sfind','wblend','read']:['wblend','wfind','read','wfind','read'];
   if(!sy.length)return [];
   const ks=mute()?kinds.map(k=>k==='find'?'blend':k==='sfind'?'blend':k==='wfind'?'wblend':k):kinds;
   return ks.map(k=>{
@@ -525,7 +529,7 @@ function taskFind({s}){
 }
 const sylHTML=w=>w.split('|').map((p,i)=>`<span class="${i%2?'c2':'c1'}">${esc(show(p))}</span>`).join('');
 function taskWFind({w}){
-  const pool=words(S.set.level===3?2:1).filter(x=>x[0]!==w[0]);
+  let pool=stageWords().filter(x=>x[0]!==w[0]);if(pool.length<2)pool=words(2).filter(x=>x[0]!==w[0]);
   const opts=shuffle([w,...shuffle(pool).slice(0,S.set.opts-1)]).map(x=>x[0]);
   findUI(w[0],opts,sylHTML,w[0].replace(/\|/g,''),w[1]);
 }
@@ -591,7 +595,7 @@ function checkWorlds(){
     fresh.forEach(w=>{seen.add(w.id);if(w.b)S.inv[w.b]=(S.inv[w.b]||0)+3});
     S.wseen=[...seen];const top=fresh[fresh.length-1];S.wfresh=top.id;setWorld(top.id);save();updCount();return top;
   }
-  const lvw={1:'wiese',2:'strand',3:'vulkan'}[S.set.level];
+  const lvw=S.set.level===1?'wiese':S.set.level===3?'vulkan':'strand';
   if(open.some(w=>w.id===lvw))setWorld(lvw);
   return null;
 }
@@ -653,9 +657,8 @@ function renderParent(){
   <div class="chips" id="pletters">${ALL.map(l=>`<button data-l="${l}" class="${s.letters.includes(l)?'on':''}">${l.length>1?cap(l):l}</button>`).join('')}</div>
   <p>Tipp an, was er schon kann. Nur daraus werden Silben und Wörter gebaut. C und Ch stehen nie am Silbenanfang.</p>
   <h3>Stufe</h3>
-  <div class="seg" id="plevel">${[[1,'Silben (Ma, Lo)'],[2,'Leichte Wörter'],[3,'Schwerere Wörter']].map(([v,t])=>`<button data-v="${v}" class="${s.level===v?'on':''}">${t}</button>`).join('')}</div>
-  <p><b>Leichte Wörter höchstens so lang</b> (längere zählen als schwer):</p>
-  <div class="seg" id="pmaxlen">${[[4,'4'],[5,'5'],[6,'6'],[7,'7'],[0,'egal']].map(([v,t])=>`<button data-v="${v}" class="${(s.maxlen||0)===v?'on':''}">${t}</button>`).join('')}</div>
+  <div class="seg" id="plevel">${[[1,'Silben (Ma, Lo)'],[13,'3 Buchstaben'],[14,'4 Buchstaben'],[15,'5 Buchstaben'],[16,'6 Buchstaben'],[3,'Schwerere Wörter (alle)']].map(([v,t])=>`<button data-v="${v}" class="${s.level===v?'on':''}">${t}${LEN[v]?` <small>(${stageWords(WORDS,v).length})</small>`:''}</button>`).join('')}</div>
+  <p>Die Zahl in Klammern: so viele Wörter gibt es mit diesen Buchstaben. Unter 3 kommen stattdessen Silben.</p>
   <p>Wörter verfügbar mit diesen Buchstaben: ${words(1).length} leichte, ${words(2).length-words(1).length} schwerere.${s.small?` Dazu ${words(2,SMALL).length} kleine Wörter (${esc(words(2,SMALL).map(w=>w[0].replace(/\|/g,'')).join(', '))}).`:''}</p>
   <h3>Antwort-Blöcke zur Auswahl</h3>
   <div class="seg" id="popts">${[2,3].map(v=>`<button data-v="${v}" class="${s.opts===v?'on':''}">${v}</button>`).join('')}</div>
@@ -692,7 +695,6 @@ function renderParent(){
   P.querySelectorAll('#pletters button').forEach(b=>b.onclick=()=>{const l=b.dataset.l;s.letters=s.letters.includes(l)?s.letters.filter(x=>x!==l):[...s.letters,l];save();renderParent()});
   P.querySelectorAll('#plevel button').forEach(b=>b.onclick=()=>{s.level=+b.dataset.v;save();renderParent()});
   P.querySelectorAll('#popts button').forEach(b=>b.onclick=()=>{s.opts=+b.dataset.v;save();renderParent()});
-P.querySelectorAll('#pmaxlen button').forEach(b=>b.onclick=()=>{s.maxlen=+b.dataset.v;save();renderParent()});
 P.querySelectorAll('#pwneed button').forEach(b=>b.onclick=()=>{s.wneed=+b.dataset.v;save();renderParent()});
 P.querySelectorAll('#pwopen button').forEach(b=>b.onclick=()=>{const w=b.dataset.w,o=s.wopen||[];s.wopen=o.includes(w)?o.filter(x=>x!==w):[...o,w];save();renderParent()});
   P.querySelectorAll('#pvoice button').forEach(b=>b.onclick=()=>{S.set.voice=b.dataset.u;save();pickVoice();renderParent();loadSprite().then(()=>say('Hallo! Ich lese mit dir.',300,laut('M')||'',laut('A'),300,'Ma'))});
