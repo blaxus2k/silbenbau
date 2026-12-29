@@ -96,6 +96,9 @@ main{flex:1;position:relative;display:flex;flex-direction:column;align-items:cen
 .b-sand{background:radial-gradient(circle at 25% 30%,#c9a865 7%,transparent 8%),radial-gradient(circle at 70% 60%,#c9a865 7%,transparent 8%),radial-gradient(circle at 45% 80%,#fff3c4 6%,transparent 7%),#e9cf8f}
 .b-lava{background:radial-gradient(circle at 35% 40%,#ffe066 10%,transparent 22%),radial-gradient(circle at 70% 70%,#ffb020 12%,transparent 24%),linear-gradient(135deg,#ff6a00,#c81d11)}
 .b-stern{background:radial-gradient(circle at 30% 30%,#ffe066 7%,transparent 8%),radial-gradient(circle at 72% 55%,#fff 5%,transparent 6%),radial-gradient(circle at 45% 78%,#ffe066 5%,transparent 6%),#1b2357}
+.pics{display:flex;gap:clamp(12px,4vw,28px);justify-content:center;margin-top:26px}
+.pics button{width:clamp(88px,26vw,150px);aspect-ratio:1;border-radius:22px;background:var(--panel);box-shadow:0 7px 0 rgba(0,0,0,.18);font-size:clamp(50px,15vw,88px);line-height:1;display:flex;align-items:center;justify-content:center;padding:0}
+.pics button.hit{box-shadow:0 0 0 6px var(--grass),0 7px 0 rgba(0,0,0,.18)}
 #worlds{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
 #worlds:empty{display:none}
 #worlds button{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.85);font-size:28px;line-height:1;box-shadow:0 4px 0 rgba(0,0,0,.15);position:relative}
@@ -221,7 +224,8 @@ const WORDS=[
  ['E|le|fant','🐘',2],['Del|fin','🐬',2],['Kro|ko|dil','🐊',2],['Schlan|ge','🐍',2],['Ech|se','🦎',2],['Hams|ter','🐹',2],['Ka|nin|chen','🐇',2],['Trak|tor','🚜',2],['Kran','🏗️',2],['Flug|zeug','✈️',2],['Schiff','🚢',2],['Hub|schrau|ber','🚁',2],
  ['Am|pel','🚦',2],['Mo|tor|rad','🏍️',2],['Pin|sel','🖌️',2],['Ham|mer','🔨',2],['Ker|ze','🕯️',2],['Bril|le','👓',2],['Bett','🛏️',2],['Korb','🧺',2],['Gi|tar|re','🎸',2],['Trom|mel','🥁',2],['Glo|cke','🔔',2],['Ge|schenk','🎁',2],
  ['Schlit|ten','🛷',2],['Helm','⛑️',2],['Ja|cke','🧥',2],['Kleid','👗',2],['Hemd','👔',2],['Schuh','👞',2],['Geld','💰',2],['Brief','✉️',2],['Zei|tung','📰',2],['Bild','🖼️',2],['Kind','🧒',2],['Zau|be|rer','🧙',2],
- ['Pom|mes','🍟',2],['Zi|tro|ne','🍋',2],['Pa|pri|ka','🫑',2],['Gur|ke','🥒',2],['Erd|bee|re','🍓',2],['Trau|be','🍇',2],['Ka|rot|te','🥕',2],['Zwie|bel','🧅',2],['Ma|gnet','🧲',2]
+ ['Pom|mes','🍟',2],['Zi|tro|ne','🍋',2],['Pa|pri|ka','🫑',2],['Gur|ke','🥒',2],['Erd|bee|re','🍓',2],['Trau|be','🍇',2],['Ka|rot|te','🥕',2],['Zwie|bel','🧅',2],['Ma|gnet','🧲',2],
+ ['U|hu','🦉',1],['Fo|to','📸',1]
 ];
 // Kleine Wörter (Artikel, Pronomen): ohne Bild, nach dem Lesen erscheint ein Stern. Nur mit Schalter "small" (ab Stufe 2).
 const SMALL=[
@@ -232,7 +236,7 @@ const SMALL=[
 // Einzellaute, die eine Sprachausgabe halbwegs dehnen kann
 const LAUT={M:'mmm',N:'nnn',L:'lll',S:'sss',SCH:'schhh',A:'a',O:'o',U:'u',E:'e'};
 
-const DEF={name:'Mateo',letters:['A','S','D','F','H','K','L','B','N','M','E','R','T','U','I','O'],level:1,opts:2,rate:.75,laute:true,caps:false,thumbs:true,drag:true,voice:'',wish:false,small:false,worlds:false,rocket:false,wneed:3,wopen:[],maxlen:6};
+const DEF={name:'Mateo',letters:['A','S','D','F','H','K','L','B','N','M','E','R','T','U','I','O'],level:1,opts:2,rate:.75,laute:true,caps:false,thumbs:true,drag:true,voice:'',wish:false,small:false,worlds:false,rocket:false,wneed:3,wopen:[],maxlen:6,sword:false};
 let S={set:{...DEF},inv:{},grid:Array(70).fill(null),stats:{},total:0,rounds:0};
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r)S={...S,...r,set:{...DEF,...(r.set||{})}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};window.__sbSync?.saved()};
@@ -339,7 +343,7 @@ function weightPick(list,keyf,avoid){
 }
 let last=null;
 function makeRound(){
-  const lv=S.set.level,sy=syllables(),ws=stageWords(),fw=S.set.small?stageWords(SMALL):[];
+  const lv=S.set.level,sy=syllables(),ws=stageWords(),fw=S.set.small?stageWords(SMALL):[],sw=S.set.sword?swordWords():[];
   const kinds=lv===1||ws.length+fw.length<3?['blend','find','blend','find','find']:LEN[lv]?['wblend','wfind','sfind','wblend','read']:['wblend','wfind','read','wfind','read'];
   if(!sy.length)return [];
   const ks=mute()?kinds.map(k=>k==='find'?'blend':k==='sfind'?'blend':k==='wfind'?'wblend':k):kinds;
@@ -347,7 +351,51 @@ function makeRound(){
     if(k==='blend'||k==='find'||k==='sfind'){const s=weightPick(sy,sylText,last);last=sylText(s);return{k:k==='sfind'?'find':k,s}}
     const pool=fw.length&&(!ws.length||Math.random()<.35)?fw:ws;
     const w=weightPick(pool,x=>x[0],last);last=w[0];return{k:w[3]&&k==='wfind'?'read':k,w};
+  }).map((t,i)=>{
+    if(!sw.length||(i!==1&&i!==3))return t;
+    const w=weightPick(sw,plain,swLast);swLast=plain(w);return{k:'sword',w};
   });
+}
+/* ---------- Aus Silben ein Wort ----------
+   Silben lesen, zusammenschieben, das Wort schnell sagen, 👍. Erst danach kommen 3 Bilder.
+   Nur Wörter aus zwei einfachen offenen Silben (Ho|se, O|ma), unabhängig von der Stufe. */
+let swLast=null;
+const plain=w=>w[0].replace(/\|/g,'');
+const openSyl=p=>{const t=tokens(p);return t.length<=2&&/^[AEIOU]$/.test(t[t.length-1])&&(t.length===1||!VOW.includes(t[0]))};
+const swordWords=()=>words(2).filter(w=>{const p=w[0].split('|');return p.length===2&&p.every(openSyl)});
+// Bilder, die man verwechseln kann, nie zusammen zeigen
+const ALIKE=[['Oma','Mama'],['Opa','Papa'],['Rose','Blume','Tulpe'],['Uhu','Eule','Adler','Rabe','Taube'],['Foto','Kamera'],['Hase','Kaninchen'],['Kanu','Boot','Schiff'],['Limo','Saft','Tee'],['Dino','Echse','Krokodil','Drachen'],['Lama','Kamel']];
+function editDist(a,b){
+  const d=[...Array(b.length+1).keys()];
+  for(let i=1;i<=a.length;i++){let prev=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=t}}
+  return d[b.length];
+}
+// Falsche Bilder: möglichst ähnlich klingende Wörter. Sie dienen nur als Bild, seine Buchstaben sind dafür egal.
+function soundAlikes(w,n){
+  const me=plain(w).toLowerCase(),out=[];
+  const near=shuffle(WORDS).filter(x=>x!==w).map(x=>[editDist(me,plain(x).toLowerCase()),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  const clash=(a,b)=>a[1]===b[1]||ALIKE.some(g=>g.includes(plain(a))&&g.includes(plain(b)));
+  for(const x of near){if(out.length===n)break;if(![w,...out].some(y=>clash(x,y)))out.push(x)}
+  return out;
+}
+function taskSword({w}){
+  const parts=w[0].split('|'),whole=plain(w),T=$('task');
+  slideUI(parts,['',''],whole,whole,'',async()=>{
+    $('say').textContent='Und jetzt schnell!';
+    $('tools').innerHTML=`<button class="big" id="ok" aria-label="Schnell gesagt">${S.set.thumbs?'👍':'Weiter'}</button>`;
+    await new Promise(r=>$('ok').onclick=r);
+    $('tools').innerHTML='';$('say').textContent='Welches Bild passt?';
+    T.insertAdjacentHTML('beforeend',`<div class="pics">${shuffle([w,...soundAlikes(w,2)]).map(x=>`<button data-k="${esc(plain(x))}" aria-label="Bild">${x[1]}</button>`).join('')}</div>`);
+    let first=true,done=false;
+    T.querySelectorAll('.pics button').forEach(b=>b.onclick=async()=>{
+      if(done)return;
+      if(b.dataset.k!==whole){first=false;return} // daneben: es passiert einfach nichts
+      done=true;b.classList.add('hit');
+      S.swlog=[...(S.swlog||[]),first?1:0].slice(-10);
+      mark(whole,first);toast(praise());reward(null,b);await wait(900);nextTask();
+    });
+  });
+  $('say').textContent='Lies beide Blöcke und schieb sie zusammen!';$('tools').innerHTML='';
 }
 
 /* ---------- Belohnung ---------- */
@@ -400,7 +448,7 @@ const speaker='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 function runTask(){
   dots();const t=round[idx];$('tools').innerHTML='';
   curCat=t.w?(t.w[3]?'klein':lvOf(t.w)===2?'schwer':'leicht'):'silben';
-  ({blend:taskBlend,find:taskFind,wblend:taskWBlend,wfind:taskWFind,read:taskRead})[t.k](t);
+  ({blend:taskBlend,find:taskFind,wblend:taskWBlend,wfind:taskWFind,read:taskRead,sword:taskSword})[t.k](t);
 }
 
 // Zusammenschieben: Teile nacheinander antippen, sie rutschen zusammen
@@ -432,7 +480,7 @@ function blendUI(parts,spoken,whole,key,pic){
 // Klinger (m, n, l, s, sch, Vokale) hinterlassen eine Spur "m m m" als Zeichen fürs Dehnen.
 // Kein Fehler möglich: loslassen = zurückgleiten, antippen = rutscht von allein.
 const STRETCH=new Set(['M','N','L','S','SCH','A','E','O','U']);
-function slideUI(parts,spoken,whole,key,pic){
+function slideUI(parts,spoken,whole,key,pic,after){
   $('say').textContent='Zieh den Block rüber und sprich laut mit!';
   const T=$('task');let j=1,busy=false,helped=false;
   const tileH=(p,i)=>`<div class="tile ${i%2?'c2':'c1'}">${esc(show(p))}</div>`;
@@ -455,6 +503,7 @@ function slideUI(parts,spoken,whole,key,pic){
     const hint=()=>{if(sounded)return;sounded=true;const snd=spoken[j-1];if(j===1&&snd)say(snd);else if(j>1)say(parts.slice(0,j).join(''))};
     const join=async()=>{busy=true;g.classList.remove('go');set(dist);await wait(120);j++;helped=true;render();$('grp').classList.add('pop');
       if(j<n){busy=false;return}
+      if(after){after();return}
       $('pic')?.classList.add('show');
       await wait(900); // Zeit, es selbst zu sagen
       if(mute()&&S.set.thumbs){ // Elternteil bestätigt still, dass er es laut gesagt hat
@@ -675,6 +724,8 @@ function renderParent(){
   <p><b>Welt sofort freigeben</b> (unabhängig vom Lesen):</p>
   <div class="chips" id="pwopen">${WORLDS.filter(w=>w.need).map(w=>`<button data-w="${w.id}" class="${(s.wopen||[]).includes(w.id)?'on':''}">${w.ico} ${w.name}</button>`).join('')}</div>`:''}
   ${tog('rocket','Raketen-Blöcke','Spitze, Metall, Fenster und Flamme kommen als normale Belohnung dazu, in jeder Welt. Damit kann er Raketen bauen.')}
+  ${tog('sword','Aus Silben ein Wort','Zwei von fünf Aufgaben, egal auf welcher Stufe: Er liest zwei Silben (Ho, se), schiebt sie zusammen und sagt das Wort schnell. Nach deinem 👍 kommen 3 Bilder. Sag das Wort nicht vor, genau dieser Schritt wird geübt. Tippt er daneben, passiert nichts.')}
+  ${s.sword?`<p>${swordWords().length} passende Wörter mit diesen Buchstaben.${(S.swlog||[]).length?` Zuletzt gleich das richtige Bild: ${S.swlog.reduce((a,b)=>a+b,0)} von ${S.swlog.length}.`:''}</p>`:''}
   ${tog('caps','Nur Großbuchstaben','Falls Kleinbuchstaben noch nicht sicher sind.')}
   ${tog('thumbs','Daumen-hoch durch dich','Du bestätigst mit 👍, dass er laut gelesen hat. Erst dann gibt es den Block. Es gibt kein Nein: liest er nicht, wartet das Spiel einfach.')}
   <h3>Stimme</h3>
