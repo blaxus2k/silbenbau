@@ -99,6 +99,28 @@ main{flex:1;position:relative;display:flex;flex-direction:column;align-items:cen
 .pics{display:flex;gap:clamp(12px,4vw,28px);justify-content:center;margin-top:26px}
 .pics button{width:clamp(88px,26vw,150px);aspect-ratio:1;border-radius:22px;background:var(--panel);box-shadow:0 7px 0 rgba(0,0,0,.18);font-size:clamp(50px,15vw,88px);line-height:1;display:flex;align-items:center;justify-content:center;padding:0}
 .pics button.hit{box-shadow:0 0 0 6px var(--grass),0 7px 0 rgba(0,0,0,.18)}
+/* Raketen-Werkstatt */
+[hidden]{display:none!important}
+#rview{flex:0 1 46vh;min-height:0;display:flex;justify-content:center}
+#rview svg{height:100%;max-width:90vw}
+#rtools{display:flex;flex-direction:column;align-items:center;gap:20px}
+.rpick{display:flex;gap:clamp(10px,3vw,24px)}
+.rpick button{width:clamp(92px,27vw,140px);aspect-ratio:1;border-radius:22px;background:var(--panel);box-shadow:0 7px 0 rgba(0,0,0,.18);padding:10px}
+.rpick button.sel{box-shadow:0 0 0 6px var(--accent),0 7px 0 rgba(0,0,0,.18)}
+.rpick svg{width:100%;height:100%;display:block}
+#rok:disabled{opacity:.35}
+@media(max-height:520px){#sRocket{gap:8px}.rpick button{width:92px}#rtools{flex-direction:row}#rtools .tile{padding:10px 20px;font-size:52px}}
+#garage{flex:1 1 0;min-height:0;width:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px;align-content:start;padding:8px}
+#garage button{background:rgba(255,255,255,.55);border-radius:18px;padding:10px 6px;height:150px}
+#garage button.fresh{background:var(--panel);box-shadow:0 0 0 5px var(--accent)}
+#garage svg{width:100%;height:100%;display:block}
+#sGarage .row{gap:12px}
+#flight{position:fixed;inset:0;z-index:40;display:none;overflow:hidden}
+#flight.on{display:block}
+#fsky{position:absolute;inset:0;width:100%;height:100%}
+#frocket{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
+#frocket svg{position:absolute;left:-100px;top:-125px;width:200px;height:250px;overflow:visible}
+#fcount{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:min(40vw,240px);font-weight:700;color:#fff;text-shadow:0 8px 0 rgba(0,0,0,.2);padding-bottom:30vh}
 #worlds{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
 #worlds:empty{display:none}
 #worlds button{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.85);font-size:28px;line-height:1;box-shadow:0 4px 0 rgba(0,0,0,.15);position:relative}
@@ -173,11 +195,22 @@ main{flex:1;position:relative;display:flex;flex-direction:column;align-items:cen
     <div class="row"><span class="b b-gras" style="width:70px;height:70px"></span><span class="b b-holz" style="width:70px;height:70px"></span><span class="b b-ziegel" style="width:70px;height:70px"></span><span class="b b-gold" style="width:70px;height:70px"></span></div>
     <p class="hint" id="hello">Hallo! Sammle Blöcke und bau dein Haus.</p>
     <button class="big" id="go">Los geht's</button>
+    <button class="soft" id="goGarage" hidden>Zur Garage</button>
     <button class="soft" id="goBuild">Zur Baustelle</button>
   </section>
   <section class="screen" id="sWish">
     <p class="hint">Was willst du bauen?</p>
     <div class="wish" id="wishList"></div>
+  </section>
+  <section class="screen" id="sRocket">
+    <p class="hint" id="rsay"></p>
+    <div id="rview"></div>
+    <div id="rtools"></div>
+  </section>
+  <section class="screen" id="sGarage">
+    <div class="row"><button class="big" id="gnew">Neue Rakete</button><button class="soft" id="gbuild">Baustelle</button></div>
+    <p class="hint" id="gsay"></p>
+    <div id="garage"></div>
   </section>
   <section class="screen" id="sPlay">
     <div class="dots" id="dots"></div>
@@ -195,6 +228,7 @@ main{flex:1;position:relative;display:flex;flex-direction:column;align-items:cen
 </div>
 <div id="fly" class="b"></div>
 <div id="toast"></div>
+<div id="flight"><canvas id="fsky"></canvas><div id="frocket"></div><div id="fcount"></div></div>
 <div id="parent"><div class="card" id="pcard"></div></div>
 
 <script>
@@ -239,7 +273,7 @@ const KURZ=['und','ist','hat','bin','bis','nur','rot','alt','mit','man','mal','a
 // Einzellaute, die eine Sprachausgabe halbwegs dehnen kann
 const LAUT={M:'mmm',N:'nnn',L:'lll',S:'sss',SCH:'schhh',A:'a',O:'o',U:'u',E:'e'};
 
-const DEF={name:'Mateo',letters:['A','S','D','F','H','K','L','B','N','M','E','R','T','U','I','O'],level:1,opts:2,rate:.75,laute:true,caps:false,thumbs:true,drag:true,voice:'',wish:false,small:false,worlds:false,rocket:false,wneed:3,wopen:[],maxlen:6,sword:false};
+const DEF={name:'Mateo',letters:['A','S','D','F','H','K','L','B','N','M','E','R','T','U','I','O'],level:1,opts:2,rate:.75,laute:true,caps:false,thumbs:true,drag:true,voice:'',wish:false,small:false,worlds:false,rocket:false,wneed:3,wopen:[],maxlen:6,sword:false,shop:false};
 let S={set:{...DEF},inv:{},grid:Array(70).fill(null),stats:{},total:0,rounds:0};
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r)S={...S,...r,set:{...DEF,...(r.set||{})}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};window.__sbSync?.saved()};
@@ -413,6 +447,7 @@ function needPick(){
   return P[P.length-1];
 }
 function reward(type,fromEl){
+  if(shopRound){rk().due=1;save();return} // Werkstatt: Raketenteil statt Block, ausgesucht wird in nextShop
   type=type||want||needPick();
   S.inv[type]=(S.inv[type]||0)+1;S.total++;(S.got||(S.got={}))[type]=S.total;save();
   const f=$('fly'),r=(fromEl||$('task')).getBoundingClientRect(),t=$('count').getBoundingClientRect();
@@ -431,6 +466,8 @@ let round=[],idx=0,want=null;
 // Wunsch-Block: vor jeder Runde wählt er, welchen Block er sammeln will. Jede gelöste Aufgabe gibt genau einen davon, wie vorher.
 const BNAME={gras:'Gras',erde:'Erde',stein:'Stein',holz:'Holz',glas:'Glas',ziegel:'Ziegel',laub:'Laub',wasser:'Wasser'};
 function chooseWish(){
+  if(S.set.shop){startShop();return}
+  shopRound=false;
   if(!S.set.wish){want=null;startRound();return}
   screen('sWish');
   $('wishList').innerHTML=pool().map(b=>`<button data-b="${b}" aria-label="${BNAME[b]}"><span class="b b-${b}"></span><small>${BNAME[b]}</small></button>`).join('');
@@ -438,8 +475,9 @@ function chooseWish(){
 }
 function screen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id))}
 function startRound(){round=makeRound();idx=0;screen('sPlay');if(!round.length){$('say').textContent='Im Eltern-Bereich Buchstaben auswählen.';$('task').innerHTML='';return}runTask()}
-function dots(){$('dots').innerHTML=want?round.map((_,i)=>`<span class="b b-${want} ${i<idx?'got':'ghost'}"></span>`).join(''):round.map((_,i)=>`<i class="${i<idx?'done':''}"></i>`).join('')}
+function dots(){if(shopRound){$('dots').innerHTML=RPARTS.map((_,i)=>`<i class="${i<rk().cur.length?'done':''}"></i>`).join('');return}$('dots').innerHTML=want?round.map((_,i)=>`<span class="b b-${want} ${i<idx?'got':'ghost'}"></span>`).join(''):round.map((_,i)=>`<i class="${i<idx?'done':''}"></i>`).join('')}
 async function nextTask(){
+  if(shopRound)return nextShop();
   idx++;
   if(idx>=round.length){
     S.rounds++;save();dots();
@@ -602,6 +640,153 @@ function taskRead({w}){
 
 /* ---------- Bauen ---------- */
 let sel=null;
+/* ---------- Raketen-Werkstatt ----------
+   Nur mit Schalter "shop". Jede gelesene Aufgabe bringt statt eines Blocks ein Raketenteil, er sucht die Variante aus.
+   Nach 5 Teilen liest er ein Startwort, dann fliegt sie. Spitze, Flügel und Antrieb bestimmen, wie sie fliegt.
+   S.rk = { cur: gewählte Varianten der angefangenen Rakete, due: Teil verdient, aber noch nicht gewählt, garage: fertige Raketen als '01201' } */
+const RPARTS=[
+ {id:'body',vb:'55 75 90 150',v:[
+  '<rect x="65" y="85" width="70" height="130" rx="8" fill="#e4e9ee"/><rect x="117" y="85" width="18" height="130" rx="8" fill="#b9c3cc"/><path d="M65 150H135M65 200H135" stroke="#9aa5b0" stroke-width="3"/><g fill="#7d8894"><circle cx="75" cy="142" r="3"/><circle cx="125" cy="142" r="3"/><circle cx="75" cy="207" r="3"/><circle cx="125" cy="207" r="3"/></g>',
+  '<rect x="65" y="85" width="70" height="130" rx="8" fill="#fff"/><path d="M65 90h70v12H65zM65 146h70v18H65zM65 184h70v18H65z" fill="#d6332f"/><rect x="121" y="85" width="14" height="130" rx="7" fill="#000" opacity=".12"/>',
+  '<rect x="65" y="85" width="70" height="130" rx="8" fill="#2b6fe0"/><rect x="119" y="85" width="16" height="130" rx="8" fill="#1a4fae"/><path d="M107 148L84 182H98L91 210L118 172H103Z" fill="#ffcf33"/>']},
+ {id:'nose',vb:'55 0 90 95',v:[
+  '<path d="M65 87Q68 45 100 12Q132 45 135 87Z" fill="#d6332f"/><path d="M116 32Q132 55 135 87H121Q122 55 116 32Z" fill="#a8221f"/>',
+  '<path d="M100 48V20" stroke="#5a6672" stroke-width="5"/><circle cx="100" cy="16" r="8" fill="#ff6fa5"/><path d="M65 87A35 42 0 0 1 135 87Z" fill="#ffcf33"/><path d="M78 74A24 28 0 0 1 92 53" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".8"/>',
+  '<path d="M65 87L100 8L135 87Z" fill="#9aa5b0"/><path d="M69 78L131 66L125 52L76 63ZM82 49L118 38L112 25L90 32Z" fill="#ff8a00"/>']},
+ {id:'window',vb:'66 88 68 60',v:[
+  '<circle cx="100" cy="120" r="24" fill="#3a4651"/><circle cx="100" cy="120" r="18" fill="#bfe6ff"/><ellipse cx="100" cy="124" rx="11" ry="13" fill="#5fd36b"/><circle cx="95" cy="120" r="4" fill="#fff"/><circle cx="105" cy="120" r="4" fill="#fff"/><circle cx="95" cy="120" r="2" fill="#1d2a33"/><circle cx="105" cy="120" r="2" fill="#1d2a33"/><path d="M95 129Q100 133 105 129" stroke="#1d2a33" stroke-width="2" fill="none"/>',
+  '<g stroke="#3a4651" stroke-width="4"><circle cx="79" cy="120" r="9" fill="#ff5b5b"/><circle cx="100" cy="120" r="9" fill="#ffe14d"/><circle cx="121" cy="120" r="9" fill="#5fd36b"/></g>',
+  '<rect x="76" y="99" width="48" height="42" rx="8" fill="#3a4651"/><rect x="81" y="104" width="38" height="32" rx="4" fill="#ffe9a8"/><path d="M87 136V113L93 118H107L113 113V136Z" fill="#8a5a2b"/><circle cx="95" cy="125" r="2.5" fill="#1d2a33"/><circle cx="105" cy="125" r="2.5" fill="#1d2a33"/><path d="M97 130L100 133L103 130Z" fill="#ff8fa3"/>']},
+ {id:'fins',vb:'0 120 200 125',v:[
+  '<path d="M66 165L36 226L66 214ZM134 165L164 226L134 214Z" fill="#ff8a00"/>',
+  '<path d="M66 128L4 212V230L66 200ZM134 128L196 212V230L134 200Z" fill="#4caf3a"/><path d="M4 212V230L66 200V190ZM196 212V230L134 200V190Z" fill="#2f7a22"/>',
+  '<path d="M66 145L34 164L48 176L20 198L42 206L26 236L66 212ZM134 145L166 164L152 176L180 198L158 206L174 236L134 212Z" fill="#8a5cff"/>']},
+ {id:'engine',vb:'55 205 90 50',v:[
+  '<path d="M82 213H118L132 246H68Z" fill="#4a5560"/><path d="M72 236H128L132 246H68Z" fill="#2b333b"/>',
+  '<path d="M72 213H92L98 244H66ZM108 213H128L134 244H102Z" fill="#c98e0a"/><path d="M68 236H96L98 244H66ZM104 236H132L134 244H102Z" fill="#8a6207"/>',
+  '<rect x="74" y="213" width="52" height="8" fill="#4a5560"/><path d="M70 221H130V227H70Z" fill="#ff5b5b"/><path d="M70 227H130V233H70Z" fill="#ffe14d"/><path d="M70 233H130V239H70Z" fill="#5fd36b"/><path d="M70 239H130V246H70Z" fill="#4aa8ff"/>']},
+];
+const RORDER=['fins','engine','body','nose','window']; // Zeichenreihenfolge von hinten nach vorn
+function rocketSVG(parts){
+  return `<svg viewBox="0 0 200 250" aria-hidden="true">${RORDER.map(id=>{const i=RPARTS.findIndex(p=>p.id===id),v=RPARTS[i].v[parts[i]];return v?`<g class="r-${id}">${v}</g>`:''}).join('')}</svg>`;
+}
+const rk=()=>S.rk||(S.rk={cur:[],due:0,garage:[]});
+let shopRound=false;
+async function startShop(){
+  shopRound=true;want=null;const r=rk();
+  if(r.due)await choosePart();
+  if(r.cur.length>=RPARTS.length)return launchPad();
+  round=makeRound().slice(r.cur.length);idx=0;screen('sPlay');
+  if(!round.length){$('dots').innerHTML='';$('say').textContent='Im Eltern-Bereich Buchstaben auswählen.';$('task').innerHTML='';$('tools').innerHTML='';return}
+  runTask();
+}
+async function nextShop(){
+  const r=rk();if(r.due)await choosePart();
+  if(r.cur.length>=RPARTS.length)return launchPad();
+  if(++idx>=round.length)return startShop();
+  screen('sPlay');runTask();
+}
+// Teil aussuchen: antippen probiert es an der Rakete aus, der Haken baut es fest ein
+function choosePart(){
+  const r=rk(),i=r.cur.length,p=RPARTS[i];let pick=null;
+  screen('sRocket');$('toast').classList.remove('on');$('rsay').textContent='Such dir ein Teil aus!';
+  const draw=()=>{$('rview').innerHTML=rocketSVG(pick===null?r.cur:[...r.cur,pick])};draw();
+  $('rtools').innerHTML=`<div class="rpick">${p.v.map((v,n)=>`<button data-n="${n}" aria-label="Teil ${n+1}"><svg viewBox="${p.vb}" aria-hidden="true">${v}</svg></button>`).join('')}</div><button class="big" id="rok" aria-label="Einbauen" disabled>✓</button>`;
+  return new Promise(res=>{
+    $('rtools').querySelectorAll('.rpick button').forEach(b=>b.onclick=()=>{
+      pick=+b.dataset.n;$('rtools').querySelectorAll('.rpick button').forEach(x=>x.classList.toggle('sel',x===b));$('rok').disabled=false;draw();
+    });
+    $('rok').onclick=()=>{r.cur.push(pick);r.due=0;save();$('rtools').innerHTML='';res()};
+  });
+}
+// Startwort lesen, 👍, abheben
+async function launchPad(){
+  const r=rk(),ws=S.set.level===1?[]:stageWords();
+  let html,key;
+  if(ws.length){const w=weightPick(ws,plain,null);key=plain(w);html=sylHTML(w[0])}
+  else{const s=weightPick(syllables(),sylText,null);if(s){key=sylText(s);html=sylHTML(key)}}
+  screen('sRocket');$('toast').classList.remove('on');$('rview').innerHTML=rocketSVG(r.cur);
+  $('rsay').textContent=key?'Lies das Startwort, dann fliegt sie los!':'Fertig zum Start!';
+  $('rtools').innerHTML=`${key?`<div class="tile">${html}</div>`:''}<button class="big" id="rok" aria-label="Start">${S.set.thumbs?'👍':'Start'}</button>`;
+  await new Promise(res=>$('rok').onclick=res);
+  if(key)mark(key,true);
+  const done=r.cur.join('');r.garage.push(done);r.cur=[];r.due=0;S.rounds++;save(); // erst sichern, dann fliegen
+  await fly(done);openGarage(true);
+}
+function openGarage(fresh){
+  const r=rk(),n=r.garage.length;screen('sGarage');
+  $('gsay').textContent=n?'Tipp eine Rakete an, dann fliegt sie noch mal.':'Hier stehen bald deine Raketen.';
+  $('gnew').textContent=r.cur.length||r.due?'Weiter bauen':'Neue Rakete';
+  $('garage').innerHTML=r.garage.map((p,i)=>`<button data-i="${i}" class="${fresh&&i===n-1?'fresh':''}" aria-label="Rakete ${i+1}">${rocketSVG([...p].map(Number))}</button>`).reverse().join('');
+  $('garage').querySelectorAll('button').forEach(b=>b.onclick=async()=>{await fly(r.garage[+b.dataset.i]);openGarage()});
+}
+/* Flug. Flügel = Flugbahn (gerade, Looping, Zickzack), Spitze = Art (Turbo, hüpft, dreht sich), Antrieb = Spur (Feuer, Funken, Regenbogen) */
+let flying=false;
+function flightPose(t,[,nose,,fins],W,H,calm){ // t 0..1 -> Position der Raketenmitte, Drehung, Streckung
+  const ease=x=>x<0?0:x>1?1:x*x*(3-2*x),size=Math.min(H*.3,W*.62);
+  let x=W/2,y=H-size*.55-(H*.45-size*.55+0)*ease(t/.22),rot=0,sx=1,sy=1;
+  const m=(t-.22)/.56,on=m>0&&m<1;
+  if(on&&!calm){
+    if(fins===1){const a=ease(m)*Math.PI*4,R=Math.min(W*.2,H*.16);x+=R*(1-Math.cos(a))-R*ease(Math.min(1,m*5))*ease(Math.min(1,(1-m)*5));y-=R*Math.sin(a);rot=a}
+    if(fins===2){const env=Math.min(1,m*6,(1-m)*6);x+=Math.sin(m*Math.PI*6)*W*.24*env;rot=Math.cos(m*Math.PI*6)*.5*env}
+    if(nose===1){const h=Math.abs(Math.sin(m*Math.PI*7));y-=h*H*.09;sy=.88+h*.2;sx=1.12-h*.2}
+    if(nose===2)sx=Math.cos(m*Math.PI*14);
+  }
+  if(t>.78)y-=(H*.6+size)*Math.pow((t-.78)/.22,2);
+  return{x,y,rot,sx,sy,size};
+}
+async function fly(str){
+  if(flying)return;flying=true;
+  const parts=[...str].map(Number),[,nose,,,engine]=parts,F=$('flight'),R=$('frocket'),C=$('fsky'),cd=$('fcount');
+  const W=innerWidth,H=innerHeight,q=Math.min(2,devicePixelRatio||1),g=C.getContext('2d');
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  C.width=W*q;C.height=H*q;g.setTransform(q,0,0,q,0,0);F.classList.add('on');R.innerHTML=rocketSVG(parts);
+  const mix=(a,b,k)=>`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*k)).join(',')})`;
+  const stars=[...Array(70)].map(()=>[Math.random()*W,Math.random()*H,1+Math.random()*2]),clouds=[...Array(6)].map((_,i)=>[Math.random()*W,-i*H*.28+H*.2,40+Math.random()*40]);
+  const HUE=['#ff5b5b','#ffa23a','#ffe14d','#5fd36b','#4aa8ff','#9b6bff'],speed=nose===0?2.2:1;
+  let bits=[],trail=[],scroll=0,last=0;
+  const frame=(t,dt)=>{
+    const p=flightPose(t,parts,W,H,calm),up=Math.min(1,t/.2)*(t>0?1:0),v=H*.9*speed*up*dt;scroll+=v;
+    const space=Math.min(1,Math.max(0,(t-.25)/.35));
+    const sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,mix([124,199,245],[7,10,36],space));sky.addColorStop(1,mix([191,230,255],[27,35,87],space));
+    g.fillStyle=sky;g.fillRect(0,0,W,H);
+    g.fillStyle='#fff';g.globalAlpha=space;for(const s of stars){const y=(s[1]+scroll*.25)%H;g.fillRect(s[0],y,s[2],nose===0&&t>.3?s[2]*9:s[2])}
+    g.globalAlpha=.85*(1-space);for(const c of clouds){const y=c[1]+scroll*.7;g.beginPath();g.arc(c[0],y,c[2]*.6,0,7);g.arc(c[0]+c[2]*.6,y+6,c[2]*.45,0,7);g.arc(c[0]-c[2]*.6,y+6,c[2]*.45,0,7);g.fill()}
+    g.globalAlpha=1;
+    const ground=H-10+scroll;if(ground<H){g.fillStyle='#4caf3a';g.fillRect(0,ground,W,H)}
+    const s=p.size/250,tail=p.size*.47,tx=p.x-Math.sin(p.rot)*tail,ty=p.y+Math.cos(p.rot)*tail;
+    if(t>0){
+      if(engine===2){
+        trail.forEach(o=>o[1]+=v*.6+60*dt);trail.push([tx,ty,p.rot]);if(trail.length>70)trail.shift();
+        g.lineWidth=p.size*.045;g.lineJoin='round';
+        HUE.forEach((c,i)=>{g.strokeStyle=c;g.beginPath();trail.forEach((o,k)=>{const d=(i-2.5)*g.lineWidth,x=o[0]+Math.cos(o[2])*d,y=o[1]+Math.sin(o[2])*d;k?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()});
+      }else{
+        for(let i=0;i<4;i++){
+          const side=engine===1?(i%2?1:-1)*p.size*.075:0,a=p.rot+(Math.random()-.5)*(engine===1?1.5:.45),sp=p.size*(engine===1?1.6:1.2)*(.6+Math.random()*.6);
+          bits.push([tx+Math.cos(p.rot)*side,ty+Math.sin(p.rot)*side,-Math.sin(a)*sp,Math.cos(a)*sp,1]);
+        }
+        bits=bits.filter(b=>(b[4]-=dt*(engine===1?1.1:2))>0);
+        for(const b of bits){
+          b[0]+=b[2]*dt;b[1]+=b[3]*dt;g.globalAlpha=b[4];
+          if(engine===1){b[3]+=H*.5*dt;const z=p.size*.03*(.5+b[4]);g.fillStyle=b[4]>.6?'#fff':'#ffe14d';g.beginPath();g.moveTo(b[0],b[1]-z*1.6);g.lineTo(b[0]+z*.5,b[1]);g.lineTo(b[0],b[1]+z*1.6);g.lineTo(b[0]-z*.5,b[1]);g.fill()}
+          else{g.fillStyle=b[4]>.75?'#fff3b0':b[4]>.45?'#ffb020':'#e3401a';g.beginPath();g.arc(b[0],b[1],p.size*.055*(.4+b[4]),0,7);g.fill()}
+        }
+        g.globalAlpha=1;
+      }
+    }
+    R.style.transform=`translate3d(${p.x}px,${p.y}px,0) rotate(${p.rot}rad) scale(${s*p.sx},${s*p.sy})`;
+  };
+  frame(0,0);
+  for(const n of [3,2,1]){cd.textContent=n;await wait(650)}
+  cd.textContent='';
+  await new Promise(res=>{
+    const D=6500;let t0=null;
+    const tick=now=>{if(t0===null){t0=now;last=now}const t=Math.min(1,(now-t0)/D);frame(t,Math.min(.05,(now-last)/1000));last=now;t<1?requestAnimationFrame(tick):res()};
+    requestAnimationFrame(tick);
+  });
+  F.classList.remove('on');R.innerHTML='';flying=false;
+}
+
 /* ---------- Welten ----------
    Verschiedene gelesene Wörter schalten neue Bauwelten frei. Leichtes Wort = 1 Punkt, schweres = 2.
    Jede Welt hat eine eigene Baufläche und einen eigenen Spezial-Block. Nur mit Schalter "worlds". */
@@ -729,6 +914,8 @@ function renderParent(){
   <p><b>Welt sofort freigeben</b> (unabhängig vom Lesen):</p>
   <div class="chips" id="pwopen">${WORLDS.filter(w=>w.need).map(w=>`<button data-w="${w.id}" class="${(s.wopen||[]).includes(w.id)?'on':''}">${w.ico} ${w.name}</button>`).join('')}</div>`:''}
   ${tog('rocket','Raketen-Blöcke','Spitze, Metall, Fenster und Flamme kommen als normale Belohnung dazu, in jeder Welt. Damit kann er Raketen bauen.')}
+  ${tog('shop','Raketen-Werkstatt','Jede gelesene Aufgabe bringt ein Raketenteil statt eines Blocks. Er sucht das Teil aus, nach 5 Teilen liest er ein Startwort und sie fliegt. Flügel, Spitze und Antrieb bestimmen, wie sie fliegt. Fertige Raketen stehen in der Garage. Blöcke, Bauwerke und Welten bleiben erhalten.')}
+  ${s.shop?`<p>${(n=>n===1?'1 Rakete':n+' Raketen')(rk().garage.length)} gebaut.</p>`:''}
   ${tog('sword','Aus Silben ein Wort','Zwei von fünf Aufgaben, egal auf welcher Stufe: Er liest zwei Silben (Ho, se), schiebt sie zusammen und sagt das Wort schnell. Nach deinem 👍 kommen 3 Bilder. Sag das Wort nicht vor, genau dieser Schritt wird geübt. Tippt er daneben, passiert nichts.')}
   ${s.sword?`<p>${swordWords().length} passende Wörter mit diesen Buchstaben.${(S.swlog||[]).length?` Zuletzt gleich das richtige Bild: ${S.swlog.reduce((a,b)=>a+b,0)} von ${S.swlog.length}.`:''}</p>`:''}
   ${tog('caps','Nur Großbuchstaben','Falls Kleinbuchstaben noch nicht sicher sind.')}
@@ -760,13 +947,15 @@ P.querySelectorAll('#pwopen button').forEach(b=>b.onclick=()=>{const w=b.dataset
   P.querySelectorAll('#ptest button').forEach(b=>b.onclick=()=>{const l=b.dataset.l,v=VOW.includes(l);say(...(laut(l)?[laut(l),400]:[]),v?'L'+l.toLowerCase():cap(l+'a'))});
   $('pclear').onclick=()=>{S.grid.forEach((c,i)=>{if(c){S.inv[c]=(S.inv[c]||0)+1;S.grid[i]=null}});save();toast('Baustelle ist leer');renderParent()};
   $('preset').onclick=()=>{if(!confirmReset){confirmReset=true;renderParent();return}S={set:S.set,inv:{},grid:Array(70).fill(null),stats:{},total:0,rounds:0};save();updCount();confirmReset=false;renderParent()};
-  $('pclose').onclick=()=>{$('parent').classList.remove('on');if($('sBuild').classList.contains('on'))renderBuild()};
+  $('pclose').onclick=()=>{$('parent').classList.remove('on');greet();if($('sBuild').classList.contains('on'))renderBuild()};
 }
 
 /* ---------- Start ---------- */
-function greet(){$('hello').textContent=`Hallo ${S.set.name}! Sammle Blöcke und bau dein Haus.`}
+function greet(){$('hello').textContent=`Hallo ${S.set.name}! ${S.set.shop?'Lies und bau deine Rakete.':'Sammle Blöcke und bau dein Haus.'}`;$('goGarage').hidden=!S.set.shop}
 $('go').onclick=async()=>{unlock();await Promise.race([loadSprite(),wait(4000)]);say(`Hallo ${S.set.name}!`);setTimeout(chooseWish,900)};
-$('goBuild').onclick=()=>{say('Baustelle!');openBuild()};
+$('goBuild').onclick=$('gbuild').onclick=()=>{say('Baustelle!');openBuild()};
+$('goGarage').onclick=()=>openGarage();
+$('gnew').onclick=()=>chooseWish();
 $('more').onclick=()=>{sel=null;chooseWish()};
 greet();updCount();
 document.addEventListener('gesturestart',e=>e.preventDefault());
