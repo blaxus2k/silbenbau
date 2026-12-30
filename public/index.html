@@ -87,15 +87,27 @@ main{flex:1;position:relative;display:flex;flex-direction:column;align-items:cen
 /* Bauen */
 #sBuild{overflow-y:auto;justify-content:flex-start;padding-bottom:24px}
 #buildWrap{display:flex;gap:16px;width:100%;flex:1;align-items:stretch;justify-content:center;flex-wrap:wrap}
-#grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;background:rgba(255,255,255,.25);padding:4px;border-radius:10px 10px 4px 4px;border-bottom:18px solid #4caf3a;box-shadow:0 10px 0 #9a6233;width:min(100%,560px,62vh);align-self:center}
+#grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;background:rgba(255,255,255,.25);padding:4px;border-radius:10px 10px 4px 4px;border-bottom:18px solid #4caf3a;box-shadow:0 10px 0 #9a6233;width:min(100%,560px,max(270px,100vh - 340px));align-self:center}
+@media(max-width:600px){#grid{width:min(100%,max(270px,100vh - 410px))}#sBuild{gap:10px;padding-bottom:10px}#sBuild #more{padding:10px 26px;font-size:22px}}
 /* Welten */
 .b-spitze{background:linear-gradient(to bottom right,transparent 49%,#d6332f 50%) left/50% 100% no-repeat,linear-gradient(to bottom left,transparent 49%,#d6332f 50%) right/50% 100% no-repeat;box-shadow:none}
 .b-metall{background:linear-gradient(transparent 46%,rgba(0,0,0,.12) 46% 52%,transparent 52%),linear-gradient(90deg,#b9c0c8,#ffffff 50%,#b9c0c8)}
 .b-fenster{background:radial-gradient(circle,#7cc7f5 0 28%,#fff 29% 32%,#3a4651 33% 40%,transparent 41%),linear-gradient(90deg,#b9c0c8,#ffffff 50%,#b9c0c8)}
 .b-flamme{background:radial-gradient(ellipse 42% 62% at 50% 28%,#fff3b0 0 25%,#ffcf33 38%,#ff8a00 55%,#e3401a 66%,transparent 70%);box-shadow:none}
+.b-planet{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%2213%22 fill=%22%23e8a04c%22/%3E%3Cpath d=%22M12 20q12 5 24 0M11.500 27q12 5 25 0%22 stroke=%22%23b86f28%22 stroke-width=%223%22 fill=%22none%22/%3E%3Cpath d=%22M12.500 28C1 35 4 39 17 34 31 30 46 19 44 14c-1-3-6-2-10 0%22 fill=%22none%22 stroke=%22%23ffe3a8%22 stroke-width=%223.500%22 stroke-linecap=%22round%22/%3E%3C/svg%3E") center/92% no-repeat;box-shadow:none}
+.b-erdball{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%2219%22 fill=%22%232f86e0%22/%3E%3Cpath d=%22M12 12c6-5 12-3 13 1s-6 4-5 9-6 6-10 2-3-8 2-12zM28 22c5-3 12-1 13 3s-5 13-9 13-3-6-5-8-2-6 1-8z%22 fill=%22%2355bf45%22/%3E%3Cpath d=%22M14 8a19 19 0 0 1 10-3%22 stroke=%22%23fff%22 stroke-width=%223%22 stroke-linecap=%22round%22 fill=%22none%22 opacity=%22.6%22/%3E%3C/svg%3E") center/92% no-repeat;box-shadow:none}
+.b-mond{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%2219%22 fill=%22%23cfd3da%22/%3E%3Cg fill=%22%23a4aab5%22%3E%3Ccircle cx=%2217%22 cy=%2217%22 r=%225%22/%3E%3Ccircle cx=%2231%22 cy=%2221%22 r=%223.500%22/%3E%3Ccircle cx=%2221%22 cy=%2232%22 r=%224%22/%3E%3Ccircle cx=%2233%22 cy=%2232%22 r=%222.500%22/%3E%3C/g%3E%3C/svg%3E") center/92% no-repeat;box-shadow:none}
+.b-sonne{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Cpath d=%22M24 1l5 8 8-5 1 10 9 2-5 8 5 8-9 2-1 10-8-5-5 8-5-8-8 5-1-10-9-2 5-8-5-8 9-2 1-10 8 5z%22 fill=%22%23ff9d1c%22/%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%2213%22 fill=%22%23ffd83d%22/%3E%3C/svg%3E") center/92% no-repeat;box-shadow:none}
+.b-komet{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Cpath d=%22M3 3l24 14-9 9z%22 fill=%22%23ff8a00%22/%3E%3Cpath d=%22M12 3l19 14-6 6zM3 13l15 15 4-6z%22 fill=%22%23ffd23d%22/%3E%3Ccircle cx=%2231%22 cy=%2231%22 r=%2213%22 fill=%22%238d7768%22/%3E%3Cg fill=%22%2367554a%22%3E%3Ccircle cx=%2227%22 cy=%2228%22 r=%223.500%22/%3E%3Ccircle cx=%2236%22 cy=%2233%22 r=%223%22/%3E%3Ccircle cx=%2229%22 cy=%2238%22 r=%222%22/%3E%3C/g%3E%3C/svg%3E") center/92% no-repeat;box-shadow:none}
+.b-astronaut{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Crect x=%2210%22 y=%2226%22 width=%2228%22 height=%2213%22 rx=%225%22 fill=%22%239aa5b5%22/%3E%3Cpath d=%22M14 27h20v14a4 4 0 0 1-4 4h-3v-5h-6v5h-3a4 4 0 0 1-4-4z%22 fill=%22%23f4f6fa%22/%3E%3Ccircle cx=%2224%22 cy=%2216%22 r=%2214%22 fill=%22%23f4f6fa%22/%3E%3Crect x=%2214%22 y=%229%22 width=%2220%22 height=%2214%22 rx=%227%22 fill=%22%2322355c%22/%3E%3Cpath d=%22M18 13h6%22 stroke=%22%238fd0ff%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Crect x=%2220%22 y=%2232%22 width=%228%22 height=%225%22 rx=%221%22 fill=%22%23e3401a%22/%3E%3C/svg%3E") center/92% no-repeat;box-shadow:none}
+.b-ufo{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Cpath d=%22M17 33h14l7 14H10z%22 fill=%22%23d6ff6b%22 opacity=%22.55%22/%3E%3Cpath d=%22M12 24a12 13 0 0 1 24 0z%22 fill=%22%239fe3ff%22/%3E%3Ccircle cx=%2224%22 cy=%2219%22 r=%226%22 fill=%22%235ed34a%22/%3E%3Ccircle cx=%2221.500%22 cy=%2218%22 r=%221.600%22 fill=%22%23123%22/%3E%3Ccircle cx=%2226.500%22 cy=%2218%22 r=%221.600%22 fill=%22%23123%22/%3E%3Cellipse cx=%2224%22 cy=%2228%22 rx=%2222%22 ry=%228%22 fill=%22%238b6cf0%22/%3E%3Cg fill=%22%23ffe066%22%3E%3Ccircle cx=%2210%22 cy=%2228%22 r=%222.300%22/%3E%3Ccircle cx=%2219%22 cy=%2231%22 r=%222.300%22/%3E%3Ccircle cx=%2229%22 cy=%2231%22 r=%222.300%22/%3E%3Ccircle cx=%2238%22 cy=%2228%22 r=%222.300%22/%3E%3C/g%3E%3C/svg%3E") center/92% no-repeat;box-shadow:none}
+#wishList{max-height:100%;overflow-y:auto;padding:8px}#sWish{min-height:0}
+.bgs{display:grid;gap:8px}.bgs button{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:#eef1f4;color:#1d2a33;font:inherit;text-align:left;box-shadow:inset 0 0 0 2px #d5dbe1}
+.bgs button.on{background:#e2f5dc;box-shadow:inset 0 0 0 3px #3f9a2c}.bgs button b{flex:0 0 96px}.bgs button.on b::before{content:"✓ "}.bgs .b{width:26px;height:26px}
+.cargo{display:flex;gap:10px;justify-content:center}.cargo .b{width:48px;height:48px;animation:bob 1.2s ease-in-out 3}
 .b-sand{background:radial-gradient(circle at 25% 30%,#c9a865 7%,transparent 8%),radial-gradient(circle at 70% 60%,#c9a865 7%,transparent 8%),radial-gradient(circle at 45% 80%,#fff3c4 6%,transparent 7%),#e9cf8f}
 .b-lava{background:radial-gradient(circle at 35% 40%,#ffe066 10%,transparent 22%),radial-gradient(circle at 70% 70%,#ffb020 12%,transparent 24%),linear-gradient(135deg,#ff6a00,#c81d11)}
-.b-stern{background:radial-gradient(circle at 30% 30%,#ffe066 7%,transparent 8%),radial-gradient(circle at 72% 55%,#fff 5%,transparent 6%),radial-gradient(circle at 45% 78%,#ffe066 5%,transparent 6%),#1b2357}
+.b-stern{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Cpath d=%22M24 3l6 14 15 1-11 10 4 15-14-8-14 8 4-15L3 18l15-1z%22 fill=%22%23ffd83d%22 stroke=%22%23f0a500%22 stroke-width=%222%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") center/92% no-repeat;box-shadow:none}
 .pics{display:flex;gap:clamp(12px,4vw,28px);justify-content:center;margin-top:26px}
 .pics button{width:clamp(88px,26vw,150px);aspect-ratio:1;border-radius:22px;background:var(--panel);box-shadow:0 7px 0 rgba(0,0,0,.18);font-size:clamp(50px,15vw,88px);line-height:1;display:flex;align-items:center;justify-content:center;padding:0}
 .pics button.hit{box-shadow:0 0 0 6px var(--grass),0 7px 0 rgba(0,0,0,.18)}
@@ -132,10 +144,12 @@ main{flex:1;position:relative;display:flex;flex-direction:column;align-items:cen
 #grid button{aspect-ratio:1;border-radius:3px;padding:0;width:100%;height:auto}
 #grid button:not(.b){background:rgba(255,255,255,.18)}
 #grid button.b{width:100%;height:auto}
+#grid .b-planet,#grid .b-erdball,#grid .b-mond,#grid .b-sonne,#grid .b-komet,#grid .b-astronaut,#grid .b-ufo,#grid .b-stern{background-color:rgba(255,255,255,.18)}
 #inv{display:flex;flex-wrap:wrap;gap:10px;align-content:center;justify-content:center;max-width:300px}
 #inv button{background:rgba(255,255,255,.85);border-radius:14px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:700;min-width:72px}
 #inv button .b{width:48px;height:48px}
 @media(max-width:600px){#inv{max-width:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:6px 4px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}#inv button{flex:none}#inv{align-items:flex-start;align-content:flex-start}#inv button{min-width:56px;padding:6px}#inv button .b{width:36px;height:36px}}
+@media(orientation:portrait) and (min-width:601px){#inv{max-width:100%}#inv button{min-width:64px}}
 #inv button.sel{box-shadow:0 0 0 5px var(--accent)}
 #inv button[disabled]{opacity:.35}
 /* Eltern */
@@ -210,6 +224,7 @@ main{flex:1;position:relative;display:flex;flex-direction:column;align-items:cen
   <section class="screen" id="sGarage">
     <div class="row"><button class="big" id="gnew">Neue Rakete</button><button class="soft" id="gbuild">Baustelle</button></div>
     <p class="hint" id="gsay"></p>
+    <div class="cargo" id="gcargo" hidden></div>
     <div id="garage"></div>
   </section>
   <section class="screen" id="sPlay">
@@ -234,7 +249,10 @@ main{flex:1;position:relative;display:flex;flex-direction:column;align-items:cen
 <script>
 {
 const KEY='silbenbau.v1';
-const BLOCKS=['gras','erde','stein','holz','glas','ziegel','laub','wasser'];
+// Block-Arten: im Eltern-Bereich wählbar (S.set.bg), welche als Belohnung kommen. Gesammeltes bleibt immer.
+const GROUPS={natur:['gras','erde','laub','wasser'],haus:['stein','holz','glas','ziegel'],rakete:['spitze','metall','fenster','flamme'],weltall:['planet','erdball','mond','sonne','komet','astronaut','ufo','stern']};
+const GNAME={natur:'Natur',haus:'Haus',rakete:'Rakete',weltall:'Weltall'};
+const SPACE=GROUPS.weltall;
 const ALL=['A','E','I','O','U','AU','EI','EU','IE','M','N','L','S','SCH','CH','R','F','W','H','D','B','T','K','G','P','Z','J','V','C'];
 const VOW=['A','E','I','O','U','AU','EI','EU','IE'];
 const NO_ONSET=['C','CH'];
@@ -273,11 +291,34 @@ const KURZ=['und','ist','hat','bin','bis','nur','rot','alt','mit','man','mal','a
 // Einzellaute, die eine Sprachausgabe halbwegs dehnen kann
 const LAUT={M:'mmm',N:'nnn',L:'lll',S:'sss',SCH:'schhh',A:'a',O:'o',U:'u',E:'e'};
 
-const DEF={name:'Mateo',letters:['A','S','D','F','H','K','L','B','N','M','E','R','T','U','I','O'],level:1,opts:2,rate:.75,laute:true,caps:false,thumbs:true,drag:true,voice:'',wish:false,small:false,worlds:false,rocket:false,wneed:3,wopen:[],maxlen:6,sword:false,shop:false};
-let S={set:{...DEF},inv:{},grid:Array(70).fill(null),stats:{},total:0,rounds:0};
+const DEF={name:'Mateo',letters:['A','S','D','F','H','K','L','B','N','M','E','R','T','U','I','O'],level:1,opts:2,rate:.75,laute:true,caps:false,thumbs:true,drag:true,voice:'',wish:false,small:false,worlds:false,rocket:false,wneed:3,wopen:[],maxlen:6,sword:false,shop:false,gsize:10};
+let S={set:{...DEF},inv:{},grid:Array(100).fill(null),gw:10,stats:{},total:0,rounds:0};
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r)S={...S,...r,set:{...DEF,...(r.set||{})}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};window.__sbSync?.saved()};
 window.claude?.hot?.snapshot?.(()=>S);
+S.set.bg=(S.set.bg||['natur','haus',...(S.set.rocket?['rakete']:[])]).filter(g=>GROUPS[g]);if(!S.set.bg.length)S.set.bg=['natur','haus'];
+const hasSpace=()=>S.set.bg.includes('weltall');
+const groupBlocks=()=>Object.keys(GROUPS).filter(g=>S.set.bg.includes(g)).flatMap(g=>GROUPS[g]);
+/* Baufläche: quadratisch, S.set.gsize Felder breit. S.gw = Breite, in der S.grid und S.wgrid gerade gespeichert sind
+   (alte Stände: 10 breit, 7 hoch). Bauwerke bleiben unten stehen, es wird nie ein Block abgeschnitten. */
+const GSIZES=[8,10,12,14];
+const emptyGrid=()=>Array(S.set.gsize**2).fill(null);
+function resizeGrid(g,ow,n){          // null = Bauwerk passt nicht
+  const oh=Math.ceil(g.length/ow),out=Array(n*n).fill(null);let l=ow,r=-1,t=oh;
+  g.forEach((c,i)=>{if(c){const x=i%ow,y=Math.floor(i/ow);l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y)}});
+  if(r<0)return out;
+  if(r-l+1>n||oh-t>n)return null;
+  const dx=Math.min(n-1-r,Math.max(-l,Math.floor((n-ow)/2))),dy=n-oh;
+  g.forEach((c,i)=>{if(c)out[(Math.floor(i/ow)+dy)*n+i%ow+dx]=c});
+  return out;
+}
+const allGrids=n=>{const w=S.gw||10,a=[S.grid,...Object.values(S.wgrid||{})].map(g=>resizeGrid(g,w,n));return a.includes(null)?null:a};
+function setGridSize(n){
+  const a=allGrids(n);if(!a)return false;
+  S.grid=a[0];Object.keys(S.wgrid||{}).forEach((k,i)=>S.wgrid[k]=a[i+1]);S.gw=S.set.gsize=n;return true;
+}
+// Beim Start nur im Speicher umstellen, nicht sichern: sonst gälte der alte Stand als neu und überschriebe beim Abgleich das andere Gerät.
+for(let n=S.set.gsize;!setGridSize(n);n++);
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -439,9 +480,9 @@ function taskSword({w}){
 
 /* ---------- Belohnung ---------- */
 // Zufall mit Gewicht: Blöcke, die im Vorrat fast leer sind oder lange nicht kamen, kommen öfter.
-function needPick(){
+function needPick(P=pool()){
   const got=S.got||{};
-  const P=pool(),ws=P.map(b=>1+3/(1+(S.inv[b]||0))+Math.min(3,(S.total-(got[b]??0))/8));
+  const ws=P.map(b=>1+3/(1+(S.inv[b]||0))+Math.min(3,(S.total-(got[b]??0))/8));
   let r=Math.random()*ws.reduce((x,y)=>x+y,0);
   for(let i=0;i<P.length;i++){r-=ws[i];if(r<=0)return P[i]}
   return P[P.length-1];
@@ -710,12 +751,14 @@ async function launchPad(){
   $('rtools').innerHTML=`${key?`<div class="tile">${html}</div>`:''}<button class="big" id="rok" aria-label="Start">${S.set.thumbs?'👍':'Start'}</button>`;
   await new Promise(res=>$('rok').onclick=res);
   if(key)mark(key,true);
+  const cargo=hasSpace()?RPARTS.map(()=>{const b=needPick(SPACE);S.inv[b]=(S.inv[b]||0)+1;S.total++;(S.got||(S.got={}))[b]=S.total;return b}):[];
   const done=r.cur.join('');r.garage.push(done);r.cur=[];r.due=0;S.rounds++;save(); // erst sichern, dann fliegen
-  await fly(done);openGarage(true);
+  await fly(done);updCount();openGarage(true,cargo);
 }
-function openGarage(fresh){
+function openGarage(fresh,cargo=[]){
   const r=rk(),n=r.garage.length;screen('sGarage');
-  $('gsay').textContent=n?'Tipp eine Rakete an, dann fliegt sie noch mal.':'Hier stehen bald deine Raketen.';
+  $('gcargo').innerHTML=cargo.map(b=>`<span class="b b-${b}"></span>`).join('');$('gcargo').hidden=!cargo.length;
+  $('gsay').textContent=cargo.length?'Das hat deine Rakete aus dem Weltall mitgebracht!':n?'Tipp eine Rakete an, dann fliegt sie noch mal.':'Hier stehen bald deine Raketen.';
   $('gnew').textContent=r.cur.length||r.due?'Weiter bauen':'Neue Rakete';
   $('garage').innerHTML=r.garage.map((p,i)=>`<button data-i="${i}" class="${fresh&&i===n-1?'fresh':''}" aria-label="Rakete ${i+1}">${rocketSVG([...p].map(Number))}</button>`).reverse().join('');
   $('garage').querySelectorAll('button').forEach(b=>b.onclick=async()=>{await fly(r.garage[+b.dataset.i]);openGarage()});
@@ -799,31 +842,30 @@ const WORLDS=[
  {id:'weltall',name:'Weltall',ico:'🚀',cat:'klein',need:3,b:'stern'},
 ];
 const WB=WORLDS.filter(w=>w.b).map(w=>w.b);
-// Raketen-Blöcke: ganz normal erlesbar, nur mit Schalter "rocket"
-const ROCKET=['spitze','metall','fenster','flamme'];
-Object.assign(BNAME,{sand:'Sand',lava:'Lava',stern:'Stern',spitze:'Spitze',metall:'Metall',fenster:'Fenster',flamme:'Flamme'});
+Object.assign(BNAME,{sand:'Sand',lava:'Lava',stern:'Stern',spitze:'Spitze',metall:'Metall',fenster:'Fenster',flamme:'Flamme',planet:'Planet',erdball:'Erdkugel',mond:'Mond',sonne:'Sonne',komet:'Komet',astronaut:'Astronaut',ufo:'Ufo'});
 let WCAT=null;
 function catOf(k){
   WCAT=WCAT||new Map([...WORDS.map(w=>[w[0].replace(/\|/g,''),w]),...[...SMALL,...KURZ].map(w=>[w[0].replace(/\|/g,''),w])]);
   const w=WCAT.get(k);return !w?'silben':w[3]===true?'klein':lvOf(w)===2?'schwer':'leicht';
 }
 function catCount(){const c={silben:0,leicht:0,schwer:0,klein:0};for(const k in S.stats)if(S.stats[k].ok>0)c[catOf(k)]++;return c}
-const worldsOn=()=>!!S.set.worlds;
+// Mit Weltall-Blöcken gibt es das Weltall als Baufläche auch ohne den Welten-Schalter
+const worldsOn=()=>!!S.set.worlds||hasSpace();
 const wNeed=w=>w.need?(S.set.wneed||3):0;
 // Einmal offen bleibt offen (nichts geht verloren), auch wenn die Schwelle später höher gestellt wird.
-const isOpen=(w,c)=>c[w.cat]>=wNeed(w)||(S.set.wopen||[]).includes(w.id)||(S.wseen||[]).includes(w.id);
+const isOpen=(w,c)=>w.id==='wiese'||(w.id==='weltall'&&hasSpace())||!!S.set.worlds&&(c[w.cat]>=wNeed(w)||(S.set.wopen||[]).includes(w.id)||(S.wseen||[]).includes(w.id));
 const unlocked=()=>{const c=catCount();return WORLDS.filter(w=>isOpen(w,c))};
 let curCat='silben';
 // Blöcke, die gerade kommen können. Spezial-Block nur bei Aufgaben der passenden Art.
 function pool(){
-  const base=S.set.rocket?[...BLOCKS,...ROCKET]:BLOCKS;
+  const base=groupBlocks();
   if(!worldsOn())return base;
   const w=unlocked().find(w=>w.cat===curCat&&w.b);
-  return w?[...base,w.b]:base;
+  return w&&!base.includes(w.b)?[...base,w.b]:base;
 }
 function setWorld(id){
   if(!S.wgrid)S.wgrid={};const cur=S.world||'wiese';if(cur===id)return;
-  S.wgrid[cur]=S.grid;S.grid=S.wgrid[id]||Array(70).fill(null);S.world=id;save();
+  S.wgrid[cur]=S.grid;S.grid=S.wgrid[id]||emptyGrid();S.world=id;save();
 }
 // Nach einer Runde: neue Welt feiern, 3 Spezial-Blöcke schenken, hinwechseln.
 // Sonst: zur Welt der eingestellten Stufe wechseln, wenn sie offen ist.
@@ -831,9 +873,10 @@ function checkWorlds(){
   if(!worldsOn())return null;
   const open=unlocked(),seen=new Set(S.wseen||['wiese']),fresh=open.filter(w=>!seen.has(w.id));
   if(fresh.length){
-    fresh.forEach(w=>{seen.add(w.id);if(w.b)S.inv[w.b]=(S.inv[w.b]||0)+3});
+    fresh.forEach(w=>{seen.add(w.id);if(w.id==='weltall'&&hasSpace())SPACE.forEach(b=>{if(b!=='stern')S.inv[b]=(S.inv[b]||0)+1});if(w.b)S.inv[w.b]=(S.inv[w.b]||0)+3});
     S.wseen=[...seen];const top=fresh[fresh.length-1];S.wfresh=top.id;setWorld(top.id);save();updCount();return top;
   }
+  if(!S.set.worlds||(S.world==='weltall'&&hasSpace()))return null; // wer am Weltall baut, bleibt dort
   const lvw=S.set.level===1?'wiese':S.set.level===3?'vulkan':'strand';
   if(open.some(w=>w.id===lvw))setWorld(lvw);
   return null;
@@ -849,7 +892,7 @@ function renderWorlds(){
 }
 function openBuild(){
   screen('sBuild');
-  if(!worldsOn()&&(S.world||'wiese')!=='wiese')setWorld('wiese');
+  if(!unlocked().some(w=>w.id===(S.world||'wiese')))setWorld('wiese');
   const w=checkWorlds();
   renderBuild();
   if(w)setTimeout(()=>toast(`Neue Welt: ${w.ico} ${w.name}!`,2600),300);
@@ -857,9 +900,10 @@ function openBuild(){
 function renderBuild(){
   const g=$('grid');
   renderWorlds();g.className=worldsOn()&&S.world&&S.world!=='wiese'?'w-'+S.world:'';
+  g.style.gridTemplateColumns=`repeat(${S.set.gsize},minmax(0,1fr))`;
   g.innerHTML=S.grid.map((c,i)=>`<button data-i="${i}" class="${c?'b b-'+c:''}" aria-label="${c?c:'leer'}"></button>`).join('');
   const inv=$('inv');
-  const all=[...BLOCKS,...ROCKET.filter(b=>S.set.rocket||S.inv[b]>0),...WB.filter(b=>S.inv[b]>0||(worldsOn()&&unlocked().some(w=>w.b===b))),'gold'];
+  const on=groupBlocks(),all=[...new Set([...Object.values(GROUPS).flat().filter(b=>on.includes(b)||S.inv[b]>0),...WB.filter(b=>S.inv[b]>0||unlocked().some(w=>w.b===b)),'gold'])];
   // Vorhandene Blöcke zuerst, damit sie auf dem Handy ohne Wischen sichtbar sind
   inv.innerHTML=[...all.filter(b=>S.inv[b]>0),...all.filter(b=>!(S.inv[b]>0))].map(b=>`<button data-b="${b}" class="${sel===b?'sel':''}" ${(S.inv[b]||0)>0?'':'disabled'}><span class="b b-${b}"></span>${S.inv[b]||0}</button>`).join('');
   inv.querySelectorAll('button').forEach(b=>b.onclick=()=>{sel=sel===b.dataset.b?null:b.dataset.b;renderBuild()});
@@ -870,8 +914,8 @@ function renderBuild(){
     else{$('buildHint').textContent='Erst unten einen Block antippen.';return}
     save();renderBuild();
   });
-  const have=[...BLOCKS,...ROCKET,...WB,'gold'].some(b=>S.inv[b]>0);
-  $('buildHint').textContent=have?'Tipp einen Block an, dann tipp auf die Baufläche. Nochmal tippen holt ihn zurück.':(S.grid.some(Boolean)?'Schön gebaut! Lies weiter für neue Blöcke.':'Lies zuerst, dann bekommst du Blöcke.');
+  const have=Object.values(S.inv).some(n=>n>0);
+  $('buildHint').textContent=have?'Block antippen, dann auf die Baufläche tippen.':(S.grid.some(Boolean)?'Schön gebaut! Lies weiter für neue Blöcke.':'Lies zuerst, dann bekommst du Blöcke.');
 }
 
 /* ---------- Eltern-Bereich ---------- */
@@ -907,14 +951,20 @@ function renderParent(){
   ${tog('drag','Zusammenschieben mit dem Finger ziehen','Er zieht den linken Block zum nächsten und spricht dabei gedehnt mit ("mmmaaa"). Aus: Blöcke nur antippen.')}
   ${tog('wish','Wunsch-Block wählen','Vor jeder Runde sucht er aus, welchen Block er sammeln will. Jede gelesene Aufgabe gibt einen davon. Aus: Blöcke kommen zufällig.')}
   ${tog('small','Kleine Wörter: Artikel und Pronomen','der, die, das, ein, er, sie, es, wir … kommen auf den Wort-Stufen als Lese-Aufgaben dazu, etwa jede dritte Wort-Aufgabe. Auf der Stufe „3 Buchstaben“ sind die kurzen immer dabei, auch ohne diesen Schalter. Nur aus den gewählten Buchstaben. Kein Bild, nach dem Lesen gibt es einen Stern und wie immer einen Block.')}
+  <h3>Bauen</h3>
+  <p><b>Welche Blöcke er bekommt</b> (mindestens eine Art). Schon gesammelte und verbaute bleiben auch beim Abwählen.</p>
+  <div class="bgs" id="pbg">${Object.entries(GROUPS).map(([g,bs])=>`<button data-g="${g}" class="${s.bg.includes(g)?'on':''}" aria-pressed="${s.bg.includes(g)}"><b>${GNAME[g]}</b>${bs.map(b=>`<span class="b b-${b}"></span>`).join('')}</button>`).join('')}</div>
+  ${s.bg.includes('weltall')?`<p>Dazu gehört die Baufläche Weltall mit Sternenhimmel. Er wechselt über der Baufläche zwischen 🌳 und 🚀.${s.shop?' Weil die Raketen-Werkstatt an ist, bringt jede fertige Rakete 5 Weltall-Blöcke mit.':''}</p>`:s.shop?'<p>Die Raketen-Werkstatt ist an: Er bekommt gerade Raketenteile statt Blöcke.</p>':''}
+  <p><b>Größe der Baufläche</b> (gilt für alle Welten, Bauwerke bleiben stehen):</p>
+  <div class="seg" id="pgsize">${GSIZES.map(v=>`<button data-v="${v}" class="${s.gsize===v?'on':''}" ${allGrids(v)?'':'disabled style="opacity:.35"'}>${v} × ${v}</button>`).join('')}</div>
+  ${GSIZES.every(allGrids)?'':'<p>Blasse Größen gehen nicht, weil dort ein Bauwerk nicht mehr ganz draufpasst.</p>'}
   ${tog('worlds','Welten freischalten','Jede Übungsart hat eine eigene Bauwelt: Silben = Wiese (offen), leichte Wörter = Strand, schwere Wörter = Vulkan, kleine Wörter = Weltall. Eine Welt geht auf, wenn er 3 verschiedene Aufgaben dieser Art geschafft hat. Er sieht nur offene Welten, gesperrte bleiben unsichtbar. Jede Welt hat eine eigene Baufläche und einen eigenen Block. Die Wiese mit allem Gebauten bleibt.')}
   ${s.worlds?`<p>Geschafft (verschieden): ${(c=>`${c.silben} Silben, ${c.leicht} leichte, ${c.schwer} schwere, ${c.klein} kleine Wörter`)(catCount())}.</p>
   <p><b>Neue Welt nach so vielen verschiedenen Aufgaben:</b></p>
   <div class="seg" id="pwneed">${[3,5,10,20].map(v=>`<button data-v="${v}" class="${(s.wneed||3)===v?'on':''}">${v}</button>`).join('')}</div>
   <p><b>Welt sofort freigeben</b> (unabhängig vom Lesen):</p>
   <div class="chips" id="pwopen">${WORLDS.filter(w=>w.need).map(w=>`<button data-w="${w.id}" class="${(s.wopen||[]).includes(w.id)?'on':''}">${w.ico} ${w.name}</button>`).join('')}</div>`:''}
-  ${tog('rocket','Raketen-Blöcke','Spitze, Metall, Fenster und Flamme kommen als normale Belohnung dazu, in jeder Welt. Damit kann er Raketen bauen.')}
-  ${tog('shop','Raketen-Werkstatt','Jede gelesene Aufgabe bringt ein Raketenteil statt eines Blocks. Er sucht das Teil aus, nach 5 Teilen liest er ein Startwort und sie fliegt. Flügel, Spitze und Antrieb bestimmen, wie sie fliegt. Fertige Raketen stehen in der Garage. Blöcke, Bauwerke und Welten bleiben erhalten.')}
+  ${tog('shop','Raketen-Werkstatt','Jede gelesene Aufgabe bringt ein Raketenteil statt eines Blocks. Mit Weltall-Blöcken bringt jede fertige Rakete 5 davon mit. Er sucht das Teil aus, nach 5 Teilen liest er ein Startwort und sie fliegt. Flügel, Spitze und Antrieb bestimmen, wie sie fliegt. Fertige Raketen stehen in der Garage. Blöcke, Bauwerke und Welten bleiben erhalten.')}
   ${s.shop?`<p>${(n=>n===1?'1 Rakete':n+' Raketen')(rk().garage.length)} gebaut.</p>`:''}
   ${tog('sword','Aus Silben ein Wort','Zwei von fünf Aufgaben, egal auf welcher Stufe: Er liest zwei Silben (Ho, se), schiebt sie zusammen und sagt das Wort schnell. Nach deinem 👍 kommen 3 Bilder. Sag das Wort nicht vor, genau dieser Schritt wird geübt. Tippt er daneben, passiert nichts.')}
   ${s.sword?`<p>${swordWords().length} passende Wörter mit diesen Buchstaben.${(S.swlog||[]).length?` Zuletzt gleich das richtige Bild: ${S.swlog.reduce((a,b)=>a+b,0)} von ${S.swlog.length}.`:''}</p>`:''}
@@ -938,6 +988,10 @@ function renderParent(){
   P.querySelectorAll('#pletters button').forEach(b=>b.onclick=()=>{const l=b.dataset.l;s.letters=s.letters.includes(l)?s.letters.filter(x=>x!==l):[...s.letters,l];save();renderParent()});
   P.querySelectorAll('#plevel button').forEach(b=>b.onclick=()=>{s.level=+b.dataset.v;save();renderParent()});
   P.querySelectorAll('#popts button').forEach(b=>b.onclick=()=>{s.opts=+b.dataset.v;save();renderParent()});
+  P.querySelectorAll('#pbg button').forEach(b=>b.onclick=()=>{const g=b.dataset.g,on=s.bg.includes(g);
+    if(on&&s.bg.length===1){toast('Eine Art muss an bleiben');return}
+    s.bg=on?s.bg.filter(x=>x!==g):[...s.bg,g];if(g==='weltall'&&!on)setWorld('weltall');save();renderParent()});
+  P.querySelectorAll('#pgsize button').forEach(b=>b.onclick=()=>{if(setGridSize(+b.dataset.v))save();renderParent()});
 P.querySelectorAll('#pwneed button').forEach(b=>b.onclick=()=>{s.wneed=+b.dataset.v;save();renderParent()});
 P.querySelectorAll('#pwopen button').forEach(b=>b.onclick=()=>{const w=b.dataset.w,o=s.wopen||[];s.wopen=o.includes(w)?o.filter(x=>x!==w):[...o,w];save();renderParent()});
   P.querySelectorAll('#pvoice button').forEach(b=>b.onclick=()=>{S.set.voice=b.dataset.u;save();pickVoice();renderParent();loadSprite().then(()=>say('Hallo! Ich lese mit dir.',300,laut('M')||'',laut('A'),300,'Ma'))});
@@ -946,7 +1000,7 @@ P.querySelectorAll('#pwopen button').forEach(b=>b.onclick=()=>{const w=b.dataset
   P.querySelectorAll('.tog button').forEach(b=>b.onclick=()=>{s[b.dataset.t]=!s[b.dataset.t];save();renderParent()});
   P.querySelectorAll('#ptest button').forEach(b=>b.onclick=()=>{const l=b.dataset.l,v=VOW.includes(l);say(...(laut(l)?[laut(l),400]:[]),v?'L'+l.toLowerCase():cap(l+'a'))});
   $('pclear').onclick=()=>{S.grid.forEach((c,i)=>{if(c){S.inv[c]=(S.inv[c]||0)+1;S.grid[i]=null}});save();toast('Baustelle ist leer');renderParent()};
-  $('preset').onclick=()=>{if(!confirmReset){confirmReset=true;renderParent();return}S={set:S.set,inv:{},grid:Array(70).fill(null),stats:{},total:0,rounds:0};save();updCount();confirmReset=false;renderParent()};
+  $('preset').onclick=()=>{if(!confirmReset){confirmReset=true;renderParent();return}S={set:S.set,inv:{},grid:emptyGrid(),gw:S.set.gsize,stats:{},total:0,rounds:0};save();updCount();confirmReset=false;renderParent()};
   $('pclose').onclick=()=>{$('parent').classList.remove('on');greet();if($('sBuild').classList.contains('on'))renderBuild()};
 }
 
