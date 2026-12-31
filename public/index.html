@@ -303,7 +303,11 @@ const WORDS=[
  ['Am|pel','🚦',2],['Mo|tor|rad','🏍️',2],['Pin|sel','🖌️',2],['Ham|mer','🔨',2],['Ker|ze','🕯️',2],['Bril|le','👓',2],['Bett','🛏️',2],['Korb','🧺',2],['Gi|tar|re','🎸',2],['Trom|mel','🥁',2],['Glo|cke','🔔',2],['Ge|schenk','🎁',2],
  ['Schlit|ten','🛷',2],['Helm','⛑️',2],['Ja|cke','🧥',2],['Kleid','👗',2],['Hemd','👔',2],['Schuh','👞',2],['Geld','💰',2],['Brief','✉️',2],['Zei|tung','📰',2],['Bild','🖼️',2],['Kind','🧒',2],['Zau|be|rer','🧙',2],
  ['Pom|mes','🍟',2],['Zi|tro|ne','🍋',2],['Pa|pri|ka','🫑',2],['Gur|ke','🥒',2],['Erd|bee|re','🍓',2],['Trau|be','🍇',2],['Ka|rot|te','🥕',2],['Zwie|bel','🧅',2],['Ma|gnet','🧲',2],
- ['U|hu','🦉',1],['Fo|to','📸',1],['Fee','🧚',2]
+ ['U|hu','🦉',1],['Fo|to','📸',1],['Fee','🧚',2],
+ // Erweiterung 31.12.: mehr Wörter mit 4 und 5 Buchstaben
+ ['Er|de','🌍',2],['El|fe','🧝',2],['Bart','🧔',2],['Kuss','💋',2],['Fass','🛢️',2],['Dorf','🏘️',2],['Ak|ku','🔋',2],['Rind','🐂',2],['Kohl','🥬',2],['Film','🎬',2],['Heft','📓',2],['Jo|jo','🪀',1],
+ ['Tan|ne','🌲',2],['Lol|li','🍭',2],['Ket|te','📿',2],['Ho|tel','🏨',2],['An|ker','⚓',2],['Bi|son','🦬',2],['Ko|a|la','🐨',2],['Ot|ter','🦦',2],['Fah|ne','🚩',2],['Kar|te','🗺️',2],['A|bend','🌆',2],['Boh|ne','🫘',2],['Fluss','🏞️',2],
+ ['Pan|da','🐼',2],['En|gel','👼',2],['Geist','👻',2],['Sei|fe','🧼',2]
 ];
 // Kleine Wörter (Artikel, Pronomen): ohne Bild, nach dem Lesen erscheint ein Stern. Nur mit Schalter "small" (ab Stufe 2).
 const SMALL=[
@@ -311,9 +315,14 @@ const SMALL=[
  ['ich',1],['du',1],['er',1],['sie',1],['es',1],['wir',1],['uns',1],['mir',1],['dir',1],['mich',1],['dich',1],['euch',1],
  ['mein',1],['dein',1],['sein',1],['ihr',2],['ihm',2],['ihn',2],['ih|nen',2]
 ].map(([w,lv])=>[w,'⭐',lv,true]);
-// Weitere häufige Wörter mit 3 Buchstaben, ohne Bild. Nur auf der Stufe "3 Buchstaben", dort zusammen mit SMALL immer dabei.
+// Weitere häufige Wörter mit 3, 4 und 5 Buchstaben, ohne Bild. Auf diesen Stufen immer dabei (bei 3 zusammen mit SMALL).
+// Nicht aufnehmen: Kino, Name, Tube, Made, Kilo, Tore, Bude, Lose, Hefe, Mode (Testwörter, damit misst Timo den Fortschritt).
 const KURZ=['und','ist','hat','bin','bis','nur','rot','alt','mit','man','mal','als','tut','tun','hin','her','nun','los','oft','nah','kam','sah','las','ins','elf',
- 'was','wer','wen','wem','wie','nie','gut','gab','gar','weg','zum','zur','auf','aus','bei','neu','sag','lag'].map(w=>[w,'⭐',1,'kurz']);
+ 'was','wer','wen','wem','wie','nie','gut','gab','gar','weg','zum','zur','auf','aus','bei','neu','sag','lag',
+ 'al|le','a|ber','o|der','al|so','ha|be','o|ben','e|ben','oh|ne','ro|sa','li|la','le|se','ma|le','ru|fe','re|de','le|be','ho|le','he|be','ba|de','hast','sind','kann','soll','muss','darf','bald','dann','denn','dort','mehr','sehr','rund','kalt','hart','fest','klar','nett','toll','leer','nass','satt','malt','holt','ruft','lebt',
+ 'noch','doch','auch','nach','hier','lieb','laut','blau','braun','gern','ganz','wenn','wann','will','wird','warm','wild','weil','weit',
+ 'un|ten','un|ter','un|ser','im|mer','al|les','ha|ben','ba|den','ma|len','le|sen','ho|len','ru|fen','re|den','le|ben','to|ben','ra|ten','la|den','se|hen','es|sen','bit|te','dan|ke','da|mit','da|ran','da|rum','hat|te','ers|te','ba|det','sonst','rennt','kommt','rollt','lernt',
+ 'ge|hen','sa|gen','lan|ge','ger|ne','lie|be','lei|se','heu|te','bau|en','nicht','wa|rum','je|der'].map(w=>[w,'⭐',1,'kurz']);
 // Einzellaute, die eine Sprachausgabe halbwegs dehnen kann
 const LAUT={M:'mmm',N:'nnn',L:'lll',S:'sss',SCH:'schhh',A:'a',O:'o',U:'u',E:'e'};
 
@@ -477,8 +486,8 @@ const lvOf=w=>w[2]===1&&S.set.maxlen&&w[0].replace(/\|/g,'').length>S.set.maxlen
 // Stufen: 1 Silben, 13-16 Wörter mit genau 3/4/5/6 Buchstaben (Sch = 3), 3 schwerere Wörter (alle).
 const LEN={13:3,14:4,15:5,16:6};
 function stageWords(list=WORDS,lv=S.set.level){if(LEN[lv])return words(2,list).filter(w=>w[0].replace(/\|/g,'').length===LEN[lv]);return words(lv===3?2:1,list)}
-// Wörter ohne Bild für die Stufe: bei 3 Buchstaben immer, sonst nur mit Schalter "small"
-function noPic(lv=S.set.level){return lv===13?stageWords([...SMALL,...KURZ],13):S.set.small?stageWords(SMALL,lv):[]}
+// Wörter ohne Bild für die Stufe: bei 3, 4 und 5 Buchstaben immer, sonst nur mit Schalter "small"
+function noPic(lv=S.set.level){return LEN[lv]?stageWords(lv===13||S.set.small?[...SMALL,...KURZ]:KURZ,lv):S.set.small?stageWords(SMALL,lv):[]}
 function words(maxLv,list=WORDS){const k=known();return list.filter(w=>lvOf(w)<=maxLv&&tokens(w[0]).every(t=>k.has(t)))}
 const sylText=([c,v])=>cap(c+v);
 let used=null; // Aufgaben dieser Runde, damit keine doppelt kommt
@@ -517,7 +526,7 @@ const plain=w=>w[0].replace(/\|/g,'');
 const openSyl=p=>{const t=tokens(p);return t.length<=2&&/^[AEIOU]$/.test(t[t.length-1])&&(t.length===1||!VOW.includes(t[0]))};
 const swordWords=()=>words(2).filter(w=>{const p=w[0].split('|');return p.length===2&&p.every(openSyl)});
 // Bilder, die man verwechseln kann, nie zusammen zeigen
-const ALIKE=[['Oma','Mama'],['Opa','Papa'],['Rose','Blume','Tulpe'],['Uhu','Eule','Adler','Rabe','Taube'],['Foto','Kamera'],['Hase','Kaninchen'],['Kanu','Boot','Schiff'],['Limo','Saft','Tee'],['Dino','Echse','Krokodil','Drachen'],['Lama','Kamel']];
+const ALIKE=[['Oma','Mama'],['Opa','Papa'],['Rose','Blume','Tulpe'],['Uhu','Eule','Adler','Rabe','Taube'],['Foto','Kamera'],['Hase','Kaninchen'],['Kanu','Boot','Schiff'],['Limo','Saft','Tee'],['Dino','Echse','Krokodil','Drachen'],['Lama','Kamel'],['Fee','Elfe'],['Tanne','Baum','Palme'],['Rind','Kuh','Bison'],['Foto','Film'],['Heft','Buch','Zeitung'],['Kohl','Salat'],['Otter','Biber','Robbe'],['Dorf','Haus','Hotel'],['Fluss','Meer','Insel'],['Bart','Opa','Papa']];
 function editDist(a,b){
   const d=[...Array(b.length+1).keys()];
   for(let i=1;i<=a.length;i++){let prev=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=t}}
@@ -1112,7 +1121,7 @@ function renderParent(){
   <div class="chips" id="pletters">${ALL.map(l=>`<button data-l="${l}" class="${s.letters.includes(l)?'on':''}">${l.length>1?cap(l):l}</button>`).join('')}</div>
   <p>Tipp an, was er schon kann. Nur daraus werden Silben und Wörter gebaut. C und Ch stehen nie am Silbenanfang.</p>
   <h3>Stufe</h3>
-  <div class="seg" id="plevel">${[[1,'Silben (Ma, Lo)'],[13,'3 Buchstaben'],[14,'4 Buchstaben'],[15,'5 Buchstaben'],[16,'6 Buchstaben'],[3,'Schwerere Wörter (alle)']].map(([v,t])=>`<button data-v="${v}" class="${s.level===v?'on':''}">${t}${LEN[v]?` <small>(${stageWords(WORDS,v).length+(v===13?noPic(13).length:0)})</small>`:''}</button>`).join('')}</div>
+  <div class="seg" id="plevel">${[[1,'Silben (Ma, Lo)'],[13,'3 Buchstaben'],[14,'4 Buchstaben'],[15,'5 Buchstaben'],[16,'6 Buchstaben'],[3,'Schwerere Wörter (alle)']].map(([v,t])=>`<button data-v="${v}" class="${s.level===v?'on':''}">${t}${LEN[v]?` <small>(${stageWords(WORDS,v).length+noPic(v).length})</small>`:''}</button>`).join('')}</div>
   <p>Die Zahl in Klammern: so viele Wörter gibt es mit diesen Buchstaben. Unter 3 kommen stattdessen Silben.</p>
   <p>Wörter verfügbar mit diesen Buchstaben: ${words(1).length} leichte, ${words(2).length-words(1).length} schwerere.${s.small?` Dazu ${words(2,SMALL).length} kleine Wörter (${esc(words(2,SMALL).map(w=>w[0].replace(/\|/g,'')).join(', '))}).`:''}</p>
   <h3>Antwort-Blöcke zur Auswahl</h3>
@@ -1122,7 +1131,7 @@ function renderParent(){
   ${tog('laute','Einzellaute vorsprechen','Spricht "mmm", "sss" usw. beim Zusammenschieben. Klingt je nach Stimme nicht immer gut, dann ausschalten.')}
   ${tog('drag','Zusammenschieben mit dem Finger ziehen','Er zieht den linken Block zum nächsten und spricht dabei gedehnt mit ("mmmaaa"). Aus: Blöcke nur antippen.')}
   ${tog('wish','Wunsch-Block wählen','Vor jeder Runde sucht er aus, welchen Block er sammeln will. Jede gelesene Aufgabe gibt einen davon. Aus: Blöcke kommen zufällig.')}
-  ${tog('small','Kleine Wörter: Artikel und Pronomen','der, die, das, ein, er, sie, es, wir … kommen auf den Wort-Stufen als Lese-Aufgaben dazu, etwa jede dritte Wort-Aufgabe. Auf der Stufe „3 Buchstaben“ sind die kurzen immer dabei, auch ohne diesen Schalter. Nur aus den gewählten Buchstaben. Kein Bild, nach dem Lesen gibt es einen Stern und wie immer einen Block.')}
+  ${tog('small','Kleine Wörter: Artikel und Pronomen','der, die, das, ein, er, sie, es, wir … kommen auf den Wort-Stufen als Lese-Aufgaben dazu, etwa jede dritte Wort-Aufgabe. Auf der Stufe „3 Buchstaben“ sind sie immer dabei, auch ohne diesen Schalter. Nur aus den gewählten Buchstaben. Kein Bild, nach dem Lesen gibt es einen Stern und wie immer einen Block.')}
   <h3>Bauen</h3>
   <p><b>Welche Blöcke er bekommt</b> (mindestens eine Art). Schon gesammelte und verbaute bleiben auch beim Abwählen.</p>
   <div class="bgs" id="pbg">${Object.entries(GROUPS).map(([g,bs])=>`<button data-g="${g}" class="${s.bg.includes(g)?'on':''}" aria-pressed="${s.bg.includes(g)}"><b>${GNAME[g]}</b>${bs.map(b=>`<span class="b b-${b}"></span>`).join('')}</button>`).join('')}</div>
