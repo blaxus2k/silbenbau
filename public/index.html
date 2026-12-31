@@ -277,7 +277,6 @@ const GROUPS={natur:['gras','erde','laub','wasser'],haus:['stein','holz','glas',
 const GNAME={natur:'Natur',haus:'Haus',rakete:'Rakete',weltall:'Weltall',strasse:'Straße'};
 const GWORLD={weltall:'weltall',strasse:'stadt'}; // Art mit eigener Baufläche
 const CARS=['auto','polizei','bus','laster'];
-const packOf=b=>b==='strasse'?3:1; // Straße gibt es gleich im Dreierpack, sonst dauert eine Runde ewig
 const SPACE=GROUPS.weltall;
 const ALL=['A','E','I','O','U','AU','EI','EU','IE','M','N','L','S','SCH','CH','R','F','W','H','D','B','T','K','G','P','Z','J','V','C'];
 const VOW=['A','E','I','O','U','AU','EI','EU','IE'];
@@ -337,7 +336,7 @@ const built=id=>(((S.world||'wiese')===id?S.grid:(S.wgrid||{})[id])||[]).some(Bo
 const grpOpen=id=>{const g=Object.keys(GWORLD).find(g=>GWORLD[g]===id);return !!g&&(hasGrp(g)||built(id))};
 // Ein Feld kann Straße + Auto tragen: 'strasse+auto'. Zurück in den Vorrat immer einzeln.
 const stock=c=>c.split('+').forEach(b=>S.inv[b]=(S.inv[b]||0)+1);
-const gain=b=>{S.inv[b]=(S.inv[b]||0)+packOf(b);S.total++;(S.got||(S.got={}))[b]=S.total};
+const gain=b=>{S.inv[b]=(S.inv[b]||0)+1; /* pro Wort genau ein Teil, egal welche Art (Timo 31.12.) */ S.total++;(S.got||(S.got={}))[b]=S.total};
 const groupBlocks=()=>Object.keys(GROUPS).filter(g=>S.set.bg.includes(g)).flatMap(g=>GROUPS[g]);
 /* Baufläche: quadratisch, S.set.gsize Felder breit. S.gw = Breite, in der S.grid und S.wgrid gerade gespeichert sind
    (alte Stände: 10 breit, 7 hoch). Bauwerke bleiben unten stehen, es wird nie ein Block abgeschnitten. */
@@ -1136,7 +1135,7 @@ function renderParent(){
   <p><b>Welche Blöcke er bekommt</b> (mindestens eine Art). Schon gesammelte und verbaute bleiben auch beim Abwählen.</p>
   <div class="bgs" id="pbg">${Object.entries(GROUPS).map(([g,bs])=>`<button data-g="${g}" class="${s.bg.includes(g)?'on':''}" aria-pressed="${s.bg.includes(g)}"><b>${GNAME[g]}</b>${bs.map(b=>`<span class="b b-${b}"></span>`).join('')}</button>`).join('')}</div>
   ${s.bg.includes('weltall')?'<p><b>Weltall</b> hat eine eigene Baufläche mit Sternenhimmel (🚀).</p>':''}
-  ${s.bg.includes('strasse')?'<p><b>Straße</b> hat eine eigene Baufläche von oben (🚗). Straßenteile verbinden sich von selbst zu Kurven und Kreuzungen, es gibt immer 3 auf einmal. Dazu kommen Autos, Bäume und Häuser.</p>':''}
+  ${s.bg.includes('strasse')?'<p><b>Straße</b> hat eine eigene Baufläche von oben (🚗). Straßenteile verbinden sich von selbst zu Kurven und Kreuzungen. Dazu kommen Autos, Bäume und Häuser.</p>':''}
   ${s.bg.includes('strasse')?tog('drive','Autos fahren lassen','Steht ein Auto auf der Straße, erscheint ▶ Los! Dann fahren die Autos herum, und er kann sie mit dem Finger schieben. Aus: Autos sind normale Blöcke.'):''}
   ${s.shop?(hasGrp('weltall')||hasGrp('strasse')?'<p>Die Raketen-Werkstatt ist an: Jede fertige Rakete bringt 5 Blöcke für Weltall oder Straße mit.</p>':'<p>Die Raketen-Werkstatt ist an: Er bekommt gerade Raketenteile statt Blöcke.</p>'):''}
   <p><b>Größe der Baufläche</b> (gilt für alle Welten, Bauwerke bleiben stehen):</p>
