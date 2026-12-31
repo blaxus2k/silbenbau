@@ -88,7 +88,7 @@ main{flex:1;position:relative;display:flex;flex-direction:column;align-items:cen
 #sBuild{overflow-y:auto;justify-content:flex-start;padding-bottom:24px}
 #buildWrap{display:flex;gap:16px;width:100%;flex:1;align-items:stretch;justify-content:center;flex-wrap:wrap}
 #grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;background:rgba(255,255,255,.25);padding:4px;border-radius:10px 10px 4px 4px;border-bottom:18px solid #4caf3a;box-shadow:0 10px 0 #9a6233;width:min(100%,560px,max(270px,100vh - 340px));align-self:center}
-@media(max-width:600px){#grid{width:min(100%,max(270px,100vh - 410px))}#sBuild{gap:10px;padding-bottom:10px}#sBuild #more{padding:10px 26px;font-size:22px}}
+@media(max-width:600px){#buildHint{min-height:2.8em;display:flex;align-items:center}#grid{width:min(100%,max(270px,100vh - 410px))}#sBuild{gap:10px;padding-bottom:10px}#sBuild #more{padding:10px 26px;font-size:22px}}
 /* Welten */
 .b-spitze{background:linear-gradient(to bottom right,transparent 49%,#d6332f 50%) left/50% 100% no-repeat,linear-gradient(to bottom left,transparent 49%,#d6332f 50%) right/50% 100% no-repeat;box-shadow:none}
 .b-metall{background:linear-gradient(transparent 46%,rgba(0,0,0,.12) 46% 52%,transparent 52%),linear-gradient(90deg,#b9c0c8,#ffffff 50%,#b9c0c8)}
@@ -105,6 +105,26 @@ main{flex:1;position:relative;display:flex;flex-direction:column;align-items:cen
 .bgs{display:grid;gap:8px}.bgs button{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:#eef1f4;color:#1d2a33;font:inherit;text-align:left;box-shadow:inset 0 0 0 2px #d5dbe1}
 .bgs button.on{background:#e2f5dc;box-shadow:inset 0 0 0 3px #3f9a2c}.bgs button b{flex:0 0 96px}.bgs button.on b::before{content:"✓ "}.bgs .b{width:26px;height:26px}
 .cargo{display:flex;gap:10px;justify-content:center}.cargo .b{width:48px;height:48px;animation:bob 1.2s ease-in-out 3}
+.b-strasse{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Cpath d=%22M0 24h48%22 stroke=%22%23d9dde2%22 stroke-width=%2242%22/%3E%3Cpath d=%22M0 24h48%22 stroke=%22%235b6470%22 stroke-width=%2236%22/%3E%3Cpath d=%22M3 24h42%22 stroke=%22%23fff%22 stroke-width=%223%22 stroke-dasharray=%229 7%22/%3E%3C/svg%3E") center/100% no-repeat;box-shadow:none}
+.b-auto{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Cg fill=%22%2320262e%22%3E%3Crect x=%229%22 y=%2210%22 width=%228%22 height=%2228%22 rx=%222%22/%3E%3Crect x=%2231%22 y=%2210%22 width=%228%22 height=%2228%22 rx=%222%22/%3E%3C/g%3E%3Crect x=%223%22 y=%2212%22 width=%2242%22 height=%2224%22 rx=%227%22 fill=%22%23e3352b%22/%3E%3Crect x=%2213%22 y=%2215%22 width=%2222%22 height=%2218%22 rx=%225%22 fill=%22%23a81f18%22/%3E%3Cpath d=%22M30 16q6 8 0 16z%22 fill=%22%23bfe9ff%22/%3E%3Cpath d=%22M15 17q-3 7 0 14z%22 fill=%22%23bfe9ff%22/%3E%3Cg fill=%22%23fff3a8%22%3E%3Crect x=%2242%22 y=%2214%22 width=%223%22 height=%225%22 rx=%221%22/%3E%3Crect x=%2242%22 y=%2229%22 width=%223%22 height=%225%22 rx=%221%22/%3E%3C/g%3E%3C/svg%3E") center/94% no-repeat;box-shadow:none}
+.b-polizei{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Cg fill=%22%2320262e%22%3E%3Crect x=%229%22 y=%2210%22 width=%228%22 height=%2228%22 rx=%222%22/%3E%3Crect x=%2231%22 y=%2210%22 width=%228%22 height=%2228%22 rx=%222%22/%3E%3C/g%3E%3Crect x=%223%22 y=%2212%22 width=%2242%22 height=%2224%22 rx=%227%22 fill=%22%23f4f6fa%22 stroke=%22%238b95a3%22 stroke-width=%222%22/%3E%3Crect x=%223%22 y=%2219%22 width=%2242%22 height=%2210%22 fill=%22%231f63d6%22/%3E%3Cpath d=%22M31 16q6 8 0 16z%22 fill=%22%238fc7ee%22/%3E%3Crect x=%2219%22 y=%2214%22 width=%226%22 height=%2210%22 rx=%222%22 fill=%22%232f8bff%22/%3E%3Crect x=%2219%22 y=%2224%22 width=%226%22 height=%2210%22 rx=%222%22 fill=%22%23ff3b30%22/%3E%3Cg fill=%22%23fff3a8%22%3E%3Crect x=%2242%22 y=%2214%22 width=%223%22 height=%225%22 rx=%221%22/%3E%3Crect x=%2242%22 y=%2229%22 width=%223%22 height=%225%22 rx=%221%22/%3E%3C/g%3E%3C/svg%3E") center/94% no-repeat;box-shadow:none}
+.b-bus{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Cg fill=%22%2320262e%22%3E%3Crect x=%229%22 y=%2210%22 width=%228%22 height=%2228%22 rx=%222%22/%3E%3Crect x=%2231%22 y=%2210%22 width=%228%22 height=%2228%22 rx=%222%22/%3E%3C/g%3E%3Crect x=%221%22 y=%2210%22 width=%2246%22 height=%2228%22 rx=%224%22 fill=%22%23ffc21a%22/%3E%3Crect x=%226%22 y=%2214%22 width=%2230%22 height=%2220%22 rx=%223%22 fill=%22%23ffdc6b%22/%3E%3Crect x=%2238%22 y=%2213%22 width=%225%22 height=%2222%22 rx=%222%22 fill=%22%238fc7ee%22/%3E%3Cpath d=%22M14 14v20M22 14v20M30 14v20%22 stroke=%22%23e0a100%22 stroke-width=%222%22/%3E%3C/svg%3E") center/94% no-repeat;box-shadow:none}
+.b-laster{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Cg fill=%22%2320262e%22%3E%3Crect x=%229%22 y=%2210%22 width=%228%22 height=%2228%22 rx=%222%22/%3E%3Crect x=%2231%22 y=%2210%22 width=%228%22 height=%2228%22 rx=%222%22/%3E%3C/g%3E%3Crect x=%221%22 y=%2210%22 width=%2230%22 height=%2228%22 rx=%222%22 fill=%22%233f9a2c%22/%3E%3Cpath d=%22M6 14v20M12 14v20M18 14v20M24 14v20%22 stroke=%22%232d7a25%22 stroke-width=%222%22/%3E%3Crect x=%2233%22 y=%2212%22 width=%2213%22 height=%2224%22 rx=%224%22 fill=%22%23ff8a00%22/%3E%3Crect x=%2238%22 y=%2215%22 width=%224%22 height=%2218%22 rx=%222%22 fill=%22%23bfe9ff%22/%3E%3C/svg%3E") center/94% no-repeat;box-shadow:none}
+.b-baum{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Crect x=%2220%22 y=%2230%22 width=%228%22 height=%2215%22 rx=%222%22 fill=%22%238a5a2b%22/%3E%3Ccircle cx=%2224%22 cy=%2218%22 r=%2215%22 fill=%22%232f8a27%22/%3E%3Ccircle cx=%2215%22 cy=%2223%22 r=%229%22 fill=%22%233fa534%22/%3E%3Ccircle cx=%2233%22 cy=%2222%22 r=%229%22 fill=%22%233fa534%22/%3E%3Ccircle cx=%2223%22 cy=%2213%22 r=%228%22 fill=%22%2357bf45%22/%3E%3C/svg%3E") center/94% no-repeat;box-shadow:none}
+.b-villa{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Crect x=%228%22 y=%2222%22 width=%2232%22 height=%2223%22 fill=%22%23ffe9c7%22/%3E%3Cpath d=%22M3 24L24 5l21 19z%22 fill=%22%23c0452f%22/%3E%3Crect x=%2220%22 y=%2231%22 width=%229%22 height=%2214%22 fill=%22%238a5a2b%22/%3E%3Cg fill=%22%237cc7f5%22%3E%3Crect x=%2211%22 y=%2228%22 width=%226%22 height=%227%22/%3E%3Crect x=%2232%22 y=%2228%22 width=%226%22 height=%227%22/%3E%3C/g%3E%3C/svg%3E") center/94% no-repeat;box-shadow:none}
+/* Straße: Teile verbinden sich selbst, Autos liegen als eigene Ebene darüber */
+#grid{position:relative}
+#grid.w-stadt{background:#7cc563;border-bottom-color:#5a9c45;box-shadow:0 10px 0 #457a35;gap:0}
+#grid.w-stadt button{border-radius:0}
+#grid.w-stadt button:not(.b){background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+#grid button.b-strasse{background:none;box-shadow:none;border-radius:0;position:relative}
+#grid button.b-strasse svg{position:absolute;inset:-.5px;width:calc(100% + 1px);height:calc(100% + 1px);display:block}
+#grid .car{position:absolute;left:11%;top:11%;width:78%;height:78%}
+#grid>.car::after{content:"";position:absolute;inset:-35%}
+#grid.driving button{pointer-events:none}#grid.driving button .car:not(.lone){display:none}
+#grid>.car{left:0;top:0;touch-action:none;cursor:grab;will-change:transform;z-index:2}
+#grid>.car.held{filter:drop-shadow(0 6px 4px rgba(0,0,0,.4));z-index:3}
+#sBuild .row{gap:12px}#drive{font-size:24px;min-height:60px}
 .b-sand{background:radial-gradient(circle at 25% 30%,#c9a865 7%,transparent 8%),radial-gradient(circle at 70% 60%,#c9a865 7%,transparent 8%),radial-gradient(circle at 45% 80%,#fff3c4 6%,transparent 7%),#e9cf8f}
 .b-lava{background:radial-gradient(circle at 35% 40%,#ffe066 10%,transparent 22%),radial-gradient(circle at 70% 70%,#ffb020 12%,transparent 24%),linear-gradient(135deg,#ff6a00,#c81d11)}
 .b-stern{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Cpath d=%22M24 3l6 14 15 1-11 10 4 15-14-8-14 8 4-15L3 18l15-1z%22 fill=%22%23ffd83d%22 stroke=%22%23f0a500%22 stroke-width=%222%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") center/92% no-repeat;box-shadow:none}
@@ -234,7 +254,7 @@ main{flex:1;position:relative;display:flex;flex-direction:column;align-items:cen
     <div class="row" id="tools"></div>
   </section>
   <section class="screen" id="sBuild">
-    <button class="big" id="more">Weiter lesen</button>
+    <div class="row"><button class="big" id="more">Weiter lesen</button><button class="soft" id="drive" hidden></button></div>
     <p class="hint" id="buildHint">Tipp einen Block an, dann tipp auf die Baufläche.</p>
     <div id="worlds"></div>
     <div id="buildWrap"><div id="grid"></div><div id="inv"></div></div>
@@ -250,8 +270,11 @@ main{flex:1;position:relative;display:flex;flex-direction:column;align-items:cen
 {
 const KEY='silbenbau.v1';
 // Block-Arten: im Eltern-Bereich wählbar (S.set.bg), welche als Belohnung kommen. Gesammeltes bleibt immer.
-const GROUPS={natur:['gras','erde','laub','wasser'],haus:['stein','holz','glas','ziegel'],rakete:['spitze','metall','fenster','flamme'],weltall:['planet','erdball','mond','sonne','komet','astronaut','ufo','stern']};
-const GNAME={natur:'Natur',haus:'Haus',rakete:'Rakete',weltall:'Weltall'};
+const GROUPS={natur:['gras','erde','laub','wasser'],haus:['stein','holz','glas','ziegel'],rakete:['spitze','metall','fenster','flamme'],weltall:['planet','erdball','mond','sonne','komet','astronaut','ufo','stern'],strasse:['strasse','auto','polizei','bus','laster','baum','villa']};
+const GNAME={natur:'Natur',haus:'Haus',rakete:'Rakete',weltall:'Weltall',strasse:'Straße'};
+const GWORLD={weltall:'weltall',strasse:'stadt'}; // Art mit eigener Baufläche
+const CARS=['auto','polizei','bus','laster'];
+const packOf=b=>b==='strasse'?3:1; // Straße gibt es gleich im Dreierpack, sonst dauert eine Runde ewig
 const SPACE=GROUPS.weltall;
 const ALL=['A','E','I','O','U','AU','EI','EU','IE','M','N','L','S','SCH','CH','R','F','W','H','D','B','T','K','G','P','Z','J','V','C'];
 const VOW=['A','E','I','O','U','AU','EI','EU','IE'];
@@ -297,7 +320,14 @@ try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r)S={...S,...r,set:
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};window.__sbSync?.saved()};
 window.claude?.hot?.snapshot?.(()=>S);
 S.set.bg=(S.set.bg||['natur','haus',...(S.set.rocket?['rakete']:[])]).filter(g=>GROUPS[g]);if(!S.set.bg.length)S.set.bg=['natur','haus'];
-const hasSpace=()=>S.set.bg.includes('weltall');
+const hasGrp=g=>S.set.bg.includes(g),hasSpace=()=>hasGrp('weltall');
+// Baufläche einer Art ist offen, solange die Art gewählt ist oder dort noch etwas steht
+const built=id=>(((S.world||'wiese')===id?S.grid:(S.wgrid||{})[id])||[]).some(Boolean);
+const grpOpen=id=>{const g=Object.keys(GWORLD).find(g=>GWORLD[g]===id);return !!g&&(hasGrp(g)||built(id))};
+// Ein Feld kann Straße + Auto tragen: 'strasse+auto'. Zurück in den Vorrat immer einzeln.
+const stock=c=>c.split('+').forEach(b=>S.inv[b]=(S.inv[b]||0)+1);
+Object.keys(S.inv).filter(k=>k.includes('+')).forEach(k=>{for(let n=S.inv[k];n>0;n--)stock(k);delete S.inv[k]});
+const gain=b=>{S.inv[b]=(S.inv[b]||0)+packOf(b);S.total++;(S.got||(S.got={}))[b]=S.total};
 const groupBlocks=()=>Object.keys(GROUPS).filter(g=>S.set.bg.includes(g)).flatMap(g=>GROUPS[g]);
 /* Baufläche: quadratisch, S.set.gsize Felder breit. S.gw = Breite, in der S.grid und S.wgrid gerade gespeichert sind
    (alte Stände: 10 breit, 7 hoch). Bauwerke bleiben unten stehen, es wird nie ein Block abgeschnitten. */
@@ -482,7 +512,7 @@ function taskSword({w}){
 // Zufall mit Gewicht: Blöcke, die im Vorrat fast leer sind oder lange nicht kamen, kommen öfter.
 function needPick(P=pool()){
   const got=S.got||{};
-  const ws=P.map(b=>1+3/(1+(S.inv[b]||0))+Math.min(3,(S.total-(got[b]??0))/8));
+  const ws=P.map(b=>(1+3/(1+(S.inv[b]||0))+Math.min(3,(S.total-(got[b]??0))/8))*(b==='strasse'?3:1));
   let r=Math.random()*ws.reduce((x,y)=>x+y,0);
   for(let i=0;i<P.length;i++){r-=ws[i];if(r<=0)return P[i]}
   return P[P.length-1];
@@ -490,7 +520,7 @@ function needPick(P=pool()){
 function reward(type,fromEl){
   if(shopRound){rk().due=1;save();return} // Werkstatt: Raketenteil statt Block, ausgesucht wird in nextShop
   type=type||want||needPick();
-  S.inv[type]=(S.inv[type]||0)+1;S.total++;(S.got||(S.got={}))[type]=S.total;save();
+  gain(type);save();
   const f=$('fly'),r=(fromEl||$('task')).getBoundingClientRect(),t=$('count').getBoundingClientRect();
   f.className='b b-'+type;f.style.transition='none';f.style.display='block';
   f.style.left=(r.left+r.width/2-32)+'px';f.style.top=(r.top+r.height/2-32)+'px';f.style.transform='scale(1.4) rotate(0)';
@@ -751,14 +781,14 @@ async function launchPad(){
   $('rtools').innerHTML=`${key?`<div class="tile">${html}</div>`:''}<button class="big" id="rok" aria-label="Start">${S.set.thumbs?'👍':'Start'}</button>`;
   await new Promise(res=>$('rok').onclick=res);
   if(key)mark(key,true);
-  const cargo=hasSpace()?RPARTS.map(()=>{const b=needPick(SPACE);S.inv[b]=(S.inv[b]||0)+1;S.total++;(S.got||(S.got={}))[b]=S.total;return b}):[];
+  const load=Object.keys(GWORLD).filter(hasGrp).flatMap(g=>GROUPS[g]),cargo=load.length?RPARTS.map(()=>{const b=needPick(load);gain(b);return b}):[];
   const done=r.cur.join('');r.garage.push(done);r.cur=[];r.due=0;S.rounds++;save(); // erst sichern, dann fliegen
   await fly(done);updCount();openGarage(true,cargo);
 }
 function openGarage(fresh,cargo=[]){
   const r=rk(),n=r.garage.length;screen('sGarage');
   $('gcargo').innerHTML=cargo.map(b=>`<span class="b b-${b}"></span>`).join('');$('gcargo').hidden=!cargo.length;
-  $('gsay').textContent=cargo.length?'Das hat deine Rakete aus dem Weltall mitgebracht!':n?'Tipp eine Rakete an, dann fliegt sie noch mal.':'Hier stehen bald deine Raketen.';
+  $('gsay').textContent=cargo.length?'Das hat deine Rakete mitgebracht!':n?'Tipp eine Rakete an, dann fliegt sie noch mal.':'Hier stehen bald deine Raketen.';
   $('gnew').textContent=r.cur.length||r.due?'Weiter bauen':'Neue Rakete';
   $('garage').innerHTML=r.garage.map((p,i)=>`<button data-i="${i}" class="${fresh&&i===n-1?'fresh':''}" aria-label="Rakete ${i+1}">${rocketSVG([...p].map(Number))}</button>`).reverse().join('');
   $('garage').querySelectorAll('button').forEach(b=>b.onclick=async()=>{await fly(r.garage[+b.dataset.i]);openGarage()});
@@ -840,20 +870,21 @@ const WORLDS=[
  {id:'strand',name:'Strand',ico:'🏖️',cat:'leicht',need:3,b:'sand'},
  {id:'vulkan',name:'Vulkan',ico:'🌋',cat:'schwer',need:3,b:'lava'},
  {id:'weltall',name:'Weltall',ico:'🚀',cat:'klein',need:3,b:'stern'},
+ {id:'stadt',name:'Straße',ico:'🚗',cat:'',need:0},
 ];
 const WB=WORLDS.filter(w=>w.b).map(w=>w.b);
-Object.assign(BNAME,{sand:'Sand',lava:'Lava',stern:'Stern',spitze:'Spitze',metall:'Metall',fenster:'Fenster',flamme:'Flamme',planet:'Planet',erdball:'Erdkugel',mond:'Mond',sonne:'Sonne',komet:'Komet',astronaut:'Astronaut',ufo:'Ufo'});
+Object.assign(BNAME,{sand:'Sand',lava:'Lava',stern:'Stern',spitze:'Spitze',metall:'Metall',fenster:'Fenster',flamme:'Flamme',planet:'Planet',erdball:'Erdkugel',mond:'Mond',sonne:'Sonne',komet:'Komet',astronaut:'Astronaut',ufo:'Ufo',strasse:'Straße',auto:'Auto',polizei:'Polizei',bus:'Bus',laster:'Laster',baum:'Baum',villa:'Haus'});
 let WCAT=null;
 function catOf(k){
   WCAT=WCAT||new Map([...WORDS.map(w=>[w[0].replace(/\|/g,''),w]),...[...SMALL,...KURZ].map(w=>[w[0].replace(/\|/g,''),w])]);
   const w=WCAT.get(k);return !w?'silben':w[3]===true?'klein':lvOf(w)===2?'schwer':'leicht';
 }
 function catCount(){const c={silben:0,leicht:0,schwer:0,klein:0};for(const k in S.stats)if(S.stats[k].ok>0)c[catOf(k)]++;return c}
-// Mit Weltall-Blöcken gibt es das Weltall als Baufläche auch ohne den Welten-Schalter
-const worldsOn=()=>!!S.set.worlds||hasSpace();
+// Weltall und Straße haben ihre Baufläche auch ohne den Welten-Schalter
+const worldsOn=()=>!!S.set.worlds||Object.values(GWORLD).some(grpOpen);
 const wNeed=w=>w.need?(S.set.wneed||3):0;
 // Einmal offen bleibt offen (nichts geht verloren), auch wenn die Schwelle später höher gestellt wird.
-const isOpen=(w,c)=>w.id==='wiese'||(w.id==='weltall'&&hasSpace())||!!S.set.worlds&&(c[w.cat]>=wNeed(w)||(S.set.wopen||[]).includes(w.id)||(S.wseen||[]).includes(w.id));
+const isOpen=(w,c)=>w.id==='wiese'||grpOpen(w.id)||w.id!=='stadt'&&!!S.set.worlds&&(c[w.cat]>=wNeed(w)||(S.set.wopen||[]).includes(w.id)||(S.wseen||[]).includes(w.id));
 const unlocked=()=>{const c=catCount();return WORLDS.filter(w=>isOpen(w,c))};
 let curCat='silben';
 // Blöcke, die gerade kommen können. Spezial-Block nur bei Aufgaben der passenden Art.
@@ -873,10 +904,10 @@ function checkWorlds(){
   if(!worldsOn())return null;
   const open=unlocked(),seen=new Set(S.wseen||['wiese']),fresh=open.filter(w=>!seen.has(w.id));
   if(fresh.length){
-    fresh.forEach(w=>{seen.add(w.id);if(w.id==='weltall'&&hasSpace())SPACE.forEach(b=>{if(b!=='stern')S.inv[b]=(S.inv[b]||0)+1});if(w.b)S.inv[w.b]=(S.inv[w.b]||0)+3});
+    fresh.forEach(w=>{seen.add(w.id);if(w.id==='weltall'&&hasSpace())SPACE.forEach(b=>{if(b!=='stern')S.inv[b]=(S.inv[b]||0)+1});if(w.id==='stadt')Object.entries({strasse:8,auto:1,baum:1}).forEach(([b,n])=>S.inv[b]=(S.inv[b]||0)+n);if(w.b)S.inv[w.b]=(S.inv[w.b]||0)+3});
     S.wseen=[...seen];const top=fresh[fresh.length-1];S.wfresh=top.id;setWorld(top.id);save();updCount();return top;
   }
-  if(!S.set.worlds||(S.world==='weltall'&&hasSpace()))return null; // wer am Weltall baut, bleibt dort
+  if(!S.set.worlds||grpOpen(S.world))return null; // wer am Weltall oder an der Straße baut, bleibt dort
   const lvw=S.set.level===1?'wiese':S.set.level===3?'vulkan':'strand';
   if(open.some(w=>w.id===lvw))setWorld(lvw);
   return null;
@@ -897,11 +928,86 @@ function openBuild(){
   renderBuild();
   if(w)setTimeout(()=>toast(`Neue Welt: ${w.ico} ${w.name}!`,2600),300);
 }
+/* ---------- Straße und Autos ---------- */
+// Richtungen 0 oben, 1 rechts, 2 unten, 3 links
+const DX=[0,1,0,-1],DY=[-1,0,1,0],LANE=.18;
+const isRoad=i=>(S.grid[i]||'').startsWith('strasse');
+const nbr=(i,d)=>{const n=S.set.gsize,x=i%n+DX[d],y=Math.floor(i/n)+DY[d];return x<0||y<0||x>=n||y>=n?-1:y*n+x};
+const roadDirs=i=>[0,1,2,3].filter(d=>{const k=nbr(i,d);return k>=0&&isRoad(k)});
+function roadSVG(ds){
+  const E=['50 0','100 50','50 100','0 50'],n=ds.length,turn=n===2&&(ds[0]+ds[1])%2;
+  const ps=n===0?['M34 50H66']:turn?[`M${E[ds[0]]}Q50 50 ${E[ds[1]]}`]:n===2?[`M${E[ds[0]]}L${E[ds[1]]}`]:ds.map(d=>`M${E[d]}L50 50`);
+  const cap=n<2?'round':'butt',lay=(c,w)=>`<path d="${ps.join('')}" stroke="${c}" stroke-width="${w}" stroke-linecap="${n>2?'square':cap}" fill="none"/>`;
+  const dash=n>2?ds.map(d=>`M${E[d]}L${50+DX[d]*40} ${50+DY[d]*40}`).join(''):ps.join('');
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">${lay('#d9dde2',88)}${lay('#5b6470',76)}<path d="${dash}" stroke="#fff" stroke-width="5" stroke-dasharray="13 12" stroke-dashoffset="-6" fill="none"/></svg>`;
+}
+// Wo ein Auto gerade steht: Einfahrt in Richtung a, Ausfahrt in Richtung b, rechts gefahren. Werte in Feldbreiten ab Feldmitte.
+function lanePos(a,b,t){
+  const R=d=>[-DY[d]*LANE,DX[d]*LANE],ra=R(a),rb=R(b);
+  const P=[-DX[a]*.5+ra[0],-DY[a]*.5+ra[1]],Q=[DX[b]*.5+rb[0],DY[b]*.5+rb[1]],u=1-t;
+  if(a===b)return[P[0]*u+Q[0]*t,P[1]*u+Q[1]*t];
+  if((a+b)%2){const C=[ra[0]+rb[0],ra[1]+rb[1]];return[0,1].map(k=>u*u*P[k]+2*u*t*C[k]+t*t*Q[k])}
+  const c1=[P[0]+DX[a]*.8,P[1]+DY[a]*.8],c2=[Q[0]+DX[a]*.8,Q[1]+DY[a]*.8]; // wenden am Straßenende
+  return[0,1].map(k=>u*u*u*P[k]+3*u*u*t*c1[k]+3*u*t*t*c2[k]+t*t*t*Q[k]);
+}
+const laneRot=(a,b,t)=>{const p=lanePos(a,b,Math.max(0,t-.02)),q=lanePos(a,b,Math.min(1,t+.02));return Math.atan2(q[1]-p[1],q[0]-p[0])};
+// Startstellung auf Feld i, möglichst in Blickrichtung (vx,vy)
+function park(i,vx=1,vy=0){
+  const ds=roadDirs(i);if(!ds.length)return{i,a:1,b:1,t:.5};
+  const b=ds.slice().sort((p,q)=>DX[q]*vx+DY[q]*vy-DX[p]*vx-DY[p]*vy)[0],o=ds.filter(d=>d!==b);
+  const from=o.includes((b+2)%4)?(b+2)%4:o[0]??b;
+  return{i,a:(from+2)%4,b,t:.5};
+}
+let drv=null;
+const canDrive=()=>S.grid.some((c,i)=>c&&c.startsWith('strasse+')&&roadDirs(i).length);
+function driveBtn(){const b=$('drive');b.hidden=!drv&&!canDrive();b.textContent=drv?'⏹ Stopp':'▶ Los!'}
+function stopDrive(){if(!drv)return;cancelAnimationFrame(drv.raf);drv.cars.forEach(c=>c.el.remove());drv=null;$('grid').classList.remove('driving')}
+function startDrive(){
+  sel=null;renderBuild();
+  const g=$('grid'),b0=g.children[0],b1=g.children[1],n=S.set.gsize;
+  const m=()=>({x:b0.offsetLeft,y:b0.offsetTop,w:b0.offsetWidth,p:b1.offsetLeft-b0.offsetLeft});
+  const cars=S.grid.map((c,i)=>c&&c.startsWith('strasse+')&&roadDirs(i).length?{...park(i),type:c.split('+')[1]}:null).filter(Boolean);
+  if(!cars.length)return;
+  cars.forEach(c=>{
+    const el=c.el=document.createElement('span');el.className='car b-'+c.type;g.appendChild(el);
+    // Auto anfassen und selbst schieben, beim Loslassen fährt es auf der nächsten Straße weiter
+    el.onpointerdown=e=>{e.preventDefault();el.setPointerCapture(e.pointerId);c.held=true;el.classList.add('held');c.v=[Math.cos(c.rot),Math.sin(c.rot)]};
+    el.onpointermove=e=>{if(!c.held)return;const r=g.getBoundingClientRect(),x=e.clientX-r.left-g.clientLeft,y=e.clientY-r.top-g.clientTop,q=m();
+      const lim=v=>Math.max(q.p*.3,Math.min(n*q.p-q.p*.3,v)),nx=lim(x-q.x)+q.x,ny=lim(y-q.y)+q.y,dx=nx-c.x,dy=ny-c.y,l=Math.hypot(dx,dy);
+      if(l>3){c.v=[dx/l,dy/l];c.rot=Math.atan2(dy,dx)}c.x=nx;c.y=ny};
+    const drop=()=>{if(!c.held)return;c.held=false;el.classList.remove('held');const q=m();let best=-1,bd=1e9;
+      S.grid.forEach((_,i)=>{if(!isRoad(i)||!roadDirs(i).length)return;const d=Math.hypot(q.x+(i%n+.5)*q.p-c.x,q.y+(Math.floor(i/n)+.5)*q.p-c.y);if(d<bd){bd=d;best=i}});
+      if(best>=0)Object.assign(c,park(best,...c.v))};
+    el.onpointerup=drop;el.onpointercancel=drop;
+  });
+  g.classList.add('driving');drv={cars,raf:0};let last=0;
+  const frame=now=>{
+    if(!drv)return;if(!$('sBuild').classList.contains('on')){stopDrive();return}
+    const dt=last?Math.min(.05,(now-last)/1000):0,q=m();last=now;
+    cars.forEach(c=>{
+      if(!c.held){
+        c.t+=dt*1.5;
+        if(c.t>=1){c.t-=1;c.i=nbr(c.i,c.b);c.a=c.b;const o=roadDirs(c.i).filter(d=>d!==(c.a+2)%4);c.b=o.length?rnd(o):(c.a+2)%4}
+        const p=lanePos(c.a,c.b,c.t);c.x=q.x+(c.i%n+.5+p[0])*q.p;c.y=q.y+(Math.floor(c.i/n)+.5+p[1])*q.p;c.rot=laneRot(c.a,c.b,c.t);
+      }
+      const z=q.p*.78;c.el.style.width=c.el.style.height=z+'px';c.el.style.transform=`translate(${c.x-z/2}px,${c.y-z/2}px) rotate(${c.rot}rad)`;
+    });
+    drv.raf=requestAnimationFrame(frame);
+  };
+  drv.raf=requestAnimationFrame(frame);driveBtn();$('buildHint').textContent='Schieb ein Auto mit dem Finger!';
+}
+function cellHTML(c,i){
+  if(!c)return`<button data-i="${i}" aria-label="leer"></button>`;
+  const [b,car]=c.split('+');if(b!=='strasse')return`<button data-i="${i}" class="b b-${b}" aria-label="${b}"></button>`;
+  let k='';if(car){const p=park(i),o=lanePos(p.a,p.b,.5);k=`<span class="car b-${car} ${roadDirs(i).length?'':'lone'}" style="transform:translate(${o[0]/.78*100}%,${o[1]/.78*100}%) rotate(${laneRot(p.a,p.b,.5)}rad)"></span>`}
+  return`<button data-i="${i}" class="b b-strasse" aria-label="Straße${car?' mit '+BNAME[car]:''}">${roadSVG(roadDirs(i))}${k}</button>`;
+}
 function renderBuild(){
+  stopDrive();
   const g=$('grid');
   renderWorlds();g.className=worldsOn()&&S.world&&S.world!=='wiese'?'w-'+S.world:'';
   g.style.gridTemplateColumns=`repeat(${S.set.gsize},minmax(0,1fr))`;
-  g.innerHTML=S.grid.map((c,i)=>`<button data-i="${i}" class="${c?'b b-'+c:''}" aria-label="${c?c:'leer'}"></button>`).join('');
+  g.innerHTML=S.grid.map(cellHTML).join('');
   const inv=$('inv');
   const on=groupBlocks(),all=[...new Set([...Object.values(GROUPS).flat().filter(b=>on.includes(b)||S.inv[b]>0),...WB.filter(b=>S.inv[b]>0||unlocked().some(w=>w.b===b)),'gold'])];
   // Vorhandene Blöcke zuerst, damit sie auf dem Handy ohne Wischen sichtbar sind
@@ -909,11 +1015,16 @@ function renderBuild(){
   inv.querySelectorAll('button').forEach(b=>b.onclick=()=>{sel=sel===b.dataset.b?null:b.dataset.b;renderBuild()});
   g.querySelectorAll('button').forEach(c=>c.onclick=()=>{
     const i=+c.dataset.i,cur=S.grid[i];
-    if(cur){S.grid[i]=null;S.inv[cur]=(S.inv[cur]||0)+1}
-    else if(sel&&(S.inv[sel]||0)>0){S.grid[i]=sel;S.inv[sel]--;if(!S.inv[sel])sel=null}
+    const put=()=>{S.inv[sel]--;if(!S.inv[sel])sel=null};
+    if(CARS.includes(sel)&&S.inv[sel]>0&&cur==='strasse'){S.grid[i]='strasse+'+sel;put()}
+    else if(CARS.includes(sel)&&!cur){$('buildHint').textContent='Autos gehören auf die Straße.';return}
+    else if(cur&&cur.includes('+')){stock(cur.split('+')[1]);S.grid[i]='strasse'} // erst das Auto, dann die Straße
+    else if(cur){S.grid[i]=null;stock(cur)}
+    else if(sel&&(S.inv[sel]||0)>0){S.grid[i]=sel;put()}
     else{$('buildHint').textContent='Erst unten einen Block antippen.';return}
     save();renderBuild();
   });
+  driveBtn();
   const have=Object.values(S.inv).some(n=>n>0);
   $('buildHint').textContent=have?'Block antippen, dann auf die Baufläche tippen.':(S.grid.some(Boolean)?'Schön gebaut! Lies weiter für neue Blöcke.':'Lies zuerst, dann bekommst du Blöcke.');
 }
@@ -954,7 +1065,9 @@ function renderParent(){
   <h3>Bauen</h3>
   <p><b>Welche Blöcke er bekommt</b> (mindestens eine Art). Schon gesammelte und verbaute bleiben auch beim Abwählen.</p>
   <div class="bgs" id="pbg">${Object.entries(GROUPS).map(([g,bs])=>`<button data-g="${g}" class="${s.bg.includes(g)?'on':''}" aria-pressed="${s.bg.includes(g)}"><b>${GNAME[g]}</b>${bs.map(b=>`<span class="b b-${b}"></span>`).join('')}</button>`).join('')}</div>
-  ${s.bg.includes('weltall')?`<p>Dazu gehört die Baufläche Weltall mit Sternenhimmel. Er wechselt über der Baufläche zwischen 🌳 und 🚀.${s.shop?' Weil die Raketen-Werkstatt an ist, bringt jede fertige Rakete 5 Weltall-Blöcke mit.':''}</p>`:s.shop?'<p>Die Raketen-Werkstatt ist an: Er bekommt gerade Raketenteile statt Blöcke.</p>':''}
+  ${s.bg.includes('weltall')?'<p><b>Weltall</b> hat eine eigene Baufläche mit Sternenhimmel (🚀).</p>':''}
+  ${s.bg.includes('strasse')?'<p><b>Straße</b> hat eine eigene Baufläche von oben (🚗). Straßenteile verbinden sich von selbst zu Kurven und Kreuzungen, es gibt immer 3 auf einmal. Auto auf die Straße setzen, dann ▶ Los! Er kann zuschauen oder die Autos mit dem Finger schieben.</p>':''}
+  ${s.shop?(hasGrp('weltall')||hasGrp('strasse')?'<p>Die Raketen-Werkstatt ist an: Jede fertige Rakete bringt 5 Blöcke für Weltall oder Straße mit.</p>':'<p>Die Raketen-Werkstatt ist an: Er bekommt gerade Raketenteile statt Blöcke.</p>'):''}
   <p><b>Größe der Baufläche</b> (gilt für alle Welten, Bauwerke bleiben stehen):</p>
   <div class="seg" id="pgsize">${GSIZES.map(v=>`<button data-v="${v}" class="${s.gsize===v?'on':''}" ${allGrids(v)?'':'disabled style="opacity:.35"'}>${v} × ${v}</button>`).join('')}</div>
   ${GSIZES.every(allGrids)?'':'<p>Blasse Größen gehen nicht, weil dort ein Bauwerk nicht mehr ganz draufpasst.</p>'}
@@ -964,7 +1077,7 @@ function renderParent(){
   <div class="seg" id="pwneed">${[3,5,10,20].map(v=>`<button data-v="${v}" class="${(s.wneed||3)===v?'on':''}">${v}</button>`).join('')}</div>
   <p><b>Welt sofort freigeben</b> (unabhängig vom Lesen):</p>
   <div class="chips" id="pwopen">${WORLDS.filter(w=>w.need).map(w=>`<button data-w="${w.id}" class="${(s.wopen||[]).includes(w.id)?'on':''}">${w.ico} ${w.name}</button>`).join('')}</div>`:''}
-  ${tog('shop','Raketen-Werkstatt','Jede gelesene Aufgabe bringt ein Raketenteil statt eines Blocks. Mit Weltall-Blöcken bringt jede fertige Rakete 5 davon mit. Er sucht das Teil aus, nach 5 Teilen liest er ein Startwort und sie fliegt. Flügel, Spitze und Antrieb bestimmen, wie sie fliegt. Fertige Raketen stehen in der Garage. Blöcke, Bauwerke und Welten bleiben erhalten.')}
+  ${tog('shop','Raketen-Werkstatt','Jede gelesene Aufgabe bringt ein Raketenteil statt eines Blocks. Sind Weltall oder Straße als Blöcke gewählt, bringt jede fertige Rakete 5 davon mit. Er sucht das Teil aus, nach 5 Teilen liest er ein Startwort und sie fliegt. Flügel, Spitze und Antrieb bestimmen, wie sie fliegt. Fertige Raketen stehen in der Garage. Blöcke, Bauwerke und Welten bleiben erhalten.')}
   ${s.shop?`<p>${(n=>n===1?'1 Rakete':n+' Raketen')(rk().garage.length)} gebaut.</p>`:''}
   ${tog('sword','Aus Silben ein Wort','Zwei von fünf Aufgaben, egal auf welcher Stufe: Er liest zwei Silben (Ho, se), schiebt sie zusammen und sagt das Wort schnell. Nach deinem 👍 kommen 3 Bilder. Sag das Wort nicht vor, genau dieser Schritt wird geübt. Tippt er daneben, passiert nichts.')}
   ${s.sword?`<p>${swordWords().length} passende Wörter mit diesen Buchstaben.${(S.swlog||[]).length?` Zuletzt gleich das richtige Bild: ${S.swlog.reduce((a,b)=>a+b,0)} von ${S.swlog.length}.`:''}</p>`:''}
@@ -990,7 +1103,7 @@ function renderParent(){
   P.querySelectorAll('#popts button').forEach(b=>b.onclick=()=>{s.opts=+b.dataset.v;save();renderParent()});
   P.querySelectorAll('#pbg button').forEach(b=>b.onclick=()=>{const g=b.dataset.g,on=s.bg.includes(g);
     if(on&&s.bg.length===1){toast('Eine Art muss an bleiben');return}
-    s.bg=on?s.bg.filter(x=>x!==g):[...s.bg,g];if(g==='weltall'&&!on)setWorld('weltall');save();renderParent()});
+    s.bg=on?s.bg.filter(x=>x!==g):[...s.bg,g];if(GWORLD[g]&&!on)setWorld(GWORLD[g]);save();renderParent()});
   P.querySelectorAll('#pgsize button').forEach(b=>b.onclick=()=>{if(setGridSize(+b.dataset.v))save();renderParent()});
 P.querySelectorAll('#pwneed button').forEach(b=>b.onclick=()=>{s.wneed=+b.dataset.v;save();renderParent()});
 P.querySelectorAll('#pwopen button').forEach(b=>b.onclick=()=>{const w=b.dataset.w,o=s.wopen||[];s.wopen=o.includes(w)?o.filter(x=>x!==w):[...o,w];save();renderParent()});
@@ -999,7 +1112,7 @@ P.querySelectorAll('#pwopen button').forEach(b=>b.onclick=()=>{const w=b.dataset
   $('prate').onchange=()=>say('Ma',300,'Nase');
   P.querySelectorAll('.tog button').forEach(b=>b.onclick=()=>{s[b.dataset.t]=!s[b.dataset.t];save();renderParent()});
   P.querySelectorAll('#ptest button').forEach(b=>b.onclick=()=>{const l=b.dataset.l,v=VOW.includes(l);say(...(laut(l)?[laut(l),400]:[]),v?'L'+l.toLowerCase():cap(l+'a'))});
-  $('pclear').onclick=()=>{S.grid.forEach((c,i)=>{if(c){S.inv[c]=(S.inv[c]||0)+1;S.grid[i]=null}});save();toast('Baustelle ist leer');renderParent()};
+  $('pclear').onclick=()=>{S.grid.forEach((c,i)=>{if(c){stock(c);S.grid[i]=null}});save();toast('Baustelle ist leer');renderParent()};
   $('preset').onclick=()=>{if(!confirmReset){confirmReset=true;renderParent();return}S={set:S.set,inv:{},grid:emptyGrid(),gw:S.set.gsize,stats:{},total:0,rounds:0};save();updCount();confirmReset=false;renderParent()};
   $('pclose').onclick=()=>{$('parent').classList.remove('on');greet();if($('sBuild').classList.contains('on'))renderBuild()};
 }
@@ -1010,6 +1123,7 @@ $('go').onclick=async()=>{unlock();await Promise.race([loadSprite(),wait(4000)])
 $('goBuild').onclick=$('gbuild').onclick=()=>{say('Baustelle!');openBuild()};
 $('goGarage').onclick=()=>openGarage();
 $('gnew').onclick=()=>chooseWish();
+$('drive').onclick=()=>{if(drv)renderBuild();else startDrive()};
 $('more').onclick=()=>{sel=null;chooseWish()};
 greet();updCount();
 document.addEventListener('gesturestart',e=>e.preventDefault());
