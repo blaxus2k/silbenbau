@@ -65,7 +65,7 @@ main{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;al
 /* Aufgabe */
 #task{display:flex;flex-direction:column;align-items:center;gap:22px;width:100%}
 .row{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;align-items:center}
-.tile{font-size:clamp(48px,11vw,96px);font-weight:700;line-height:1;background:var(--panel);border-radius:18px;padding:18px 26px;min-width:1.6em;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.18);transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .3s,box-shadow .3s}
+.tile{font-size:calc(clamp(48px,min(11vw,17vh),96px)*var(--ts,1));font-weight:700;line-height:1;background:var(--panel);border-radius:18px;padding:18px calc(26px*var(--ts,1));min-width:1.6em;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.18);transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .3s,box-shadow .3s}
 .tile.next{box-shadow:0 8px 0 rgba(0,0,0,.18),0 0 0 6px var(--accent);animation:bob 1.4s ease-in-out infinite}
 .tile.wait{opacity:.55}
 .tile.joined{border-radius:0;box-shadow:0 8px 0 rgba(0,0,0,.18)}
@@ -104,7 +104,7 @@ main{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;al
 .b-astronaut{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Crect x=%2210%22 y=%2226%22 width=%2228%22 height=%2213%22 rx=%225%22 fill=%22%239aa5b5%22/%3E%3Cpath d=%22M14 27h20v14a4 4 0 0 1-4 4h-3v-5h-6v5h-3a4 4 0 0 1-4-4z%22 fill=%22%23f4f6fa%22/%3E%3Ccircle cx=%2224%22 cy=%2216%22 r=%2214%22 fill=%22%23f4f6fa%22/%3E%3Crect x=%2214%22 y=%229%22 width=%2220%22 height=%2214%22 rx=%227%22 fill=%22%2322355c%22/%3E%3Cpath d=%22M18 13h6%22 stroke=%22%238fd0ff%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Crect x=%2220%22 y=%2232%22 width=%228%22 height=%225%22 rx=%221%22 fill=%22%23e3401a%22/%3E%3C/svg%3E") center/92% no-repeat;box-shadow:none}
 .b-ufo{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Cpath d=%22M17 33h14l7 14H10z%22 fill=%22%23d6ff6b%22 opacity=%22.55%22/%3E%3Cpath d=%22M12 24a12 13 0 0 1 24 0z%22 fill=%22%239fe3ff%22/%3E%3Ccircle cx=%2224%22 cy=%2219%22 r=%226%22 fill=%22%235ed34a%22/%3E%3Ccircle cx=%2221.500%22 cy=%2218%22 r=%221.600%22 fill=%22%23123%22/%3E%3Ccircle cx=%2226.500%22 cy=%2218%22 r=%221.600%22 fill=%22%23123%22/%3E%3Cellipse cx=%2224%22 cy=%2228%22 rx=%2222%22 ry=%228%22 fill=%22%238b6cf0%22/%3E%3Cg fill=%22%23ffe066%22%3E%3Ccircle cx=%2210%22 cy=%2228%22 r=%222.300%22/%3E%3Ccircle cx=%2219%22 cy=%2231%22 r=%222.300%22/%3E%3Ccircle cx=%2229%22 cy=%2231%22 r=%222.300%22/%3E%3Ccircle cx=%2238%22 cy=%2228%22 r=%222.300%22/%3E%3C/g%3E%3C/svg%3E") center/92% no-repeat;box-shadow:none}
 #wishList{flex:0 1 auto;min-height:0;max-width:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 8px 34px;-webkit-mask-image:linear-gradient(#000 calc(100% - 34px),transparent);mask-image:linear-gradient(#000 calc(100% - 34px),transparent)}
-@media(max-height:480px){header{padding:4px 16px}.screen{gap:12px}#sStart>.row:first-child{display:none}}
+@media(max-height:480px){.pic{font-size:64px;height:0;margin-top:-10px}.pic.show{height:66px}#task .pics{margin-top:0}#task .pics button{width:88px;font-size:54px}#task{gap:12px}#sPlay .big{padding:8px 34px;min-height:54px}#sPlay .hint{font-size:19px}header{padding:4px 16px}.screen{gap:12px}#sStart>.row:first-child{display:none}}
 .bgs{display:grid;gap:8px}.bgs button{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:#eef1f4;color:#1d2a33;font:inherit;text-align:left;box-shadow:inset 0 0 0 2px #d5dbe1}
 .bgs button.on{background:#e2f5dc;box-shadow:inset 0 0 0 3px #3f9a2c}.bgs button b{flex:0 0 96px}.bgs button.on b::before{content:"✓ "}.bgs .b{width:26px;height:26px}
 .cargo{display:flex;gap:10px;justify-content:center}.cargo .b{width:48px;height:48px;animation:bob 1.2s ease-in-out 3}
@@ -203,13 +203,13 @@ main{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;al
 #toast{position:fixed;left:50%;top:20%;transform:translate(-50%,0) scale(.6);opacity:0;background:#fff;border-radius:20px;padding:18px 28px;font-size:30px;font-weight:700;box-shadow:0 8px 0 rgba(0,0,0,.15);transition:.3s;pointer-events:none;z-index:40;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0) scale(1)}
 .slide{position:relative;display:flex;align-items:center;touch-action:none;padding:10px 0}
-.slide .gap{flex:none;width:var(--gap,clamp(70px,18vw,220px));height:10px;border-bottom:6px dotted rgba(255,255,255,.75);margin:0 6px}
+.slide .gap{flex:none;width:calc(var(--gap,clamp(70px,18vw,220px))*var(--ts,1));height:10px;border-bottom:6px dotted rgba(255,255,255,.75);margin:0 calc(6px*var(--ts,1))}
 .grp{display:flex;position:relative;z-index:2;cursor:grab;touch-action:none;will-change:transform}
 .grp.go{transition:transform .35s ease-out}
 .grp::before{content:"";position:absolute;inset:-30px -24px}
 .grp.pop{animation:popS .45s}
 .grp .tile{margin:0}
-.grp .tile.joined{min-width:0;padding-left:2px;padding-right:2px}.grp .tile.joined.first{padding-left:26px}.grp .tile.joined.last{padding-right:26px}
+.grp .tile.joined{min-width:0;padding-left:2px;padding-right:2px}.grp .tile.joined.first{padding-left:calc(26px*var(--ts,1))}.grp .tile.joined.last{padding-right:calc(26px*var(--ts,1))}
 .slide>.tile{margin:0}
 .trail{position:absolute;z-index:1;top:50%;transform:translateY(-50%);white-space:nowrap;overflow:hidden;font-size:clamp(28px,6vw,56px);font-weight:700;opacity:.55;color:var(--blue);letter-spacing:.12em;pointer-events:none;will-change:clip-path}
 .hand{position:absolute;z-index:3;font-size:44px;pointer-events:none;animation:nudge 1.6s ease-in-out infinite}
@@ -322,14 +322,12 @@ let S={set:{...DEF},inv:{},grid:Array(100).fill(null),gw:10,stats:{},total:0,rou
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r)S={...S,...r,set:{...DEF,...(r.set||{})}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};window.__sbSync?.saved()};
 window.claude?.hot?.snapshot?.(()=>S);
-S.set.bg=(S.set.bg||['natur','haus',...(S.set.rocket?['rakete']:[])]).filter(g=>GROUPS[g]);if(!S.set.bg.length)S.set.bg=['natur','haus'];
 const hasGrp=g=>S.set.bg.includes(g),hasSpace=()=>hasGrp('weltall');
 // Baufläche einer Art ist offen, solange die Art gewählt ist oder dort noch etwas steht
 const built=id=>(((S.world||'wiese')===id?S.grid:(S.wgrid||{})[id])||[]).some(Boolean);
 const grpOpen=id=>{const g=Object.keys(GWORLD).find(g=>GWORLD[g]===id);return !!g&&(hasGrp(g)||built(id))};
 // Ein Feld kann Straße + Auto tragen: 'strasse+auto'. Zurück in den Vorrat immer einzeln.
 const stock=c=>c.split('+').forEach(b=>S.inv[b]=(S.inv[b]||0)+1);
-Object.keys(S.inv).filter(k=>k.includes('+')).forEach(k=>{for(let n=S.inv[k];n>0;n--)stock(k);delete S.inv[k]});
 const gain=b=>{S.inv[b]=(S.inv[b]||0)+packOf(b);S.total++;(S.got||(S.got={}))[b]=S.total};
 const groupBlocks=()=>Object.keys(GROUPS).filter(g=>S.set.bg.includes(g)).flatMap(g=>GROUPS[g]);
 /* Baufläche: quadratisch, S.set.gsize Felder breit. S.gw = Breite, in der S.grid und S.wgrid gerade gespeichert sind
@@ -351,7 +349,39 @@ function setGridSize(n){
   S.grid=a[0];Object.keys(S.wgrid||{}).forEach((k,i)=>S.wgrid[k]=a[i+1]);S.gw=S.set.gsize=n;return true;
 }
 // Beim Start nur im Speicher umstellen, nicht sichern: sonst gälte der alte Stand als neu und überschriebe beim Abgleich das andere Gerät.
-for(let n=S.set.gsize;!setGridSize(n);n++);
+function fixState(){
+  S.set.bg=(S.set.bg||['natur','haus',...(S.set.rocket?['rakete']:[])]).filter(g=>GROUPS[g]);if(!S.set.bg.length)S.set.bg=['natur','haus'];
+  Object.keys(S.inv).filter(k=>k.includes('+')).forEach(k=>{for(let n=S.inv[k];n>0;n--)stock(k);delete S.inv[k]}); // von einer alten App-Version: einzeln einsortieren
+  for(let n=S.set.gsize;!setGridSize(n);n++);
+}
+fixState();
+/* Abgleich (sync.js): fremden Stand übernehmen oder zwei Stände zusammenführen, damit auf keinem Gerät etwas verloren geht. */
+window.__sbApply=d=>{
+  S={inv:{},grid:Array(100).fill(null),gw:10,stats:{},total:0,rounds:0,...d,set:{...DEF,...(d.set||{})}};fixState();
+  updCount();greet();if($('parent').classList.contains('on'))renderParent();
+  if($('sBuild').classList.contains('on')){sel=null;renderBuild()}else if($('sGarage').classList.contains('on'))openGarage();
+};
+// b = letzter gemeinsamer Stand, l = dieses Gerät, r = anderes Gerät
+window.__sbMerge=(b,l,r)=>{
+  if(!b)return(l.total||0)>=(r.total||0)?l:r;
+  const same=(x,y)=>JSON.stringify(x??null)===JSON.stringify(y??null),keys=(...o)=>[...new Set(o.flatMap(x=>Object.keys(x||{})))];
+  const add=(x,y,z)=>Math.max(0,(z||0)+(y||0)-(x||0)); // Zuwachs beider Geräte zählt
+  const sum=(x={},y={},z={})=>Object.fromEntries(keys(x,y,z).map(k=>[k,add(x[k],y[k],z[k])]));
+  const pick=(x,y,z)=>Object.fromEntries(keys(x,y,z).map(k=>[k,same((x||{})[k],(y||{})[k])?(z||{})[k]:(y||{})[k]]));
+  const o={...pick(b,l,r),set:pick(b.set,l.set,r.set),inv:sum(b.inv,l.inv,r.inv),total:add(b.total,l.total,r.total),rounds:add(b.rounds,l.rounds,r.rounds)};
+  o.got={...(l.got||{})};for(const k in r.got||{})o.got[k]=Math.max(o.got[k]||0,r.got[k]);
+  o.stats=Object.fromEntries(keys(b.stats,l.stats,r.stats).map(k=>[k,sum((b.stats||{})[k],(l.stats||{})[k],(r.stats||{})[k])]));
+  o.wseen=[...new Set([...(l.wseen||['wiese']),...(r.wseen||[])])];
+  if(l.rk||r.rk){const B=(b.rk||{}).garage||[],L=l.rk||{cur:[],due:0,garage:[]},R=r.rk||{cur:[],due:0,garage:[]},lc=same([(b.rk||{}).cur,(b.rk||{}).due],[L.cur,L.due]);
+    o.rk={cur:lc?R.cur:L.cur,due:lc?R.due:L.due,garage:[...R.garage,...L.garage.slice(B.length)]}}
+  // Bauflächen Feld für Feld. Haben beide dasselbe Feld geändert, bleibt das andere Gerät, der eigene Block geht zurück in den Vorrat.
+  const n=Math.max(b.gw||10,l.gw||10,r.gw||10),all=x=>{const m={...(x.wgrid||{}),[x.world||'wiese']:x.grid};return Object.fromEntries(Object.entries(m).map(([k,g])=>[k,resizeGrid(g,x.gw||10,n)]))};
+  const gb=all(b),gl=all(l),gr=all(r),e=Array(n*n).fill(null),g={};
+  keys(gl,gr).forEach(k=>{const x=gb[k]||e,y=gl[k]||e,z=gr[k]||e;
+    g[k]=y.map((c,i)=>{if(c===x[i])return z[i];if(z[i]===x[i]||z[i]===c)return c;if(c)c.split('+').forEach(q=>o.inv[q]=(o.inv[q]||0)+1);return z[i]})});
+  o.world=l.world||'wiese';o.grid=g[o.world]||e;delete g[o.world];o.wgrid=g;o.gw=n;o.set.gsize=n;
+  return o;
+};
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -449,8 +479,10 @@ function stageWords(list=WORDS,lv=S.set.level){if(LEN[lv])return words(2,list).f
 function noPic(lv=S.set.level){return lv===13?stageWords([...SMALL,...KURZ],13):S.set.small?stageWords(SMALL,lv):[]}
 function words(maxLv,list=WORDS){const k=known();return list.filter(w=>lvOf(w)<=maxLv&&tokens(w[0]).every(t=>k.has(t)))}
 const sylText=([c,v])=>cap(c+v);
+let used=null; // Aufgaben dieser Runde, damit keine doppelt kommt
 function weightPick(list,keyf,avoid){
   let best=null,bs=-1;
+  if(used){const f=list.filter(it=>!used.has(keyf(it).replace(/\|/g,'')));if(f.length)list=f}
   for(const it of list){const k=keyf(it);if(k===avoid&&list.length>1)continue;const st=S.stats[k]||{ok:0};const s=Math.random()/(1+st.ok*.6);if(s>bs){bs=s;best=it}}
   return best;
 }
@@ -460,14 +492,16 @@ function makeRound(){
   const kinds=lv===1||ws.length+fw.length<3?['blend','find','blend','find','find']:LEN[lv]?['wblend','wfind','sfind','wblend','read']:['wblend','wfind','read','wfind','read'];
   if(!sy.length)return [];
   const ks=mute()?kinds.map(k=>k==='find'?'blend':k==='sfind'?'blend':k==='wfind'?'wblend':k):kinds;
-  return ks.map(k=>{
-    if(k==='blend'||k==='find'||k==='sfind'){const s=weightPick(sy,sylText,last);last=sylText(s);return{k:k==='sfind'?'find':k,s}}
+  used=new Set();const take=k=>used.add(k.replace(/\|/g,''));
+  const out=ks.map(k=>{
+    if(k==='blend'||k==='find'||k==='sfind'){const s=weightPick(sy,sylText,last);last=sylText(s);take(last);return{k:k==='sfind'?'find':k,s}}
     const pool=fw.length&&(!ws.length||Math.random()<(lv===13?.5:.35))?fw:ws;
-    const w=weightPick(pool,x=>x[0],last);last=w[0];return{k:w[3]&&k==='wfind'?'read':k,w};
+    const w=weightPick(pool,x=>x[0],last);last=w[0];take(last);return{k:w[3]&&k==='wfind'?'read':k,w};
   }).map((t,i)=>{
     if(!sw.length||(i!==1&&i!==3))return t;
-    const w=weightPick(sw,plain,swLast);swLast=plain(w);return{k:'sword',w};
+    const w=weightPick(sw,plain,swLast);swLast=plain(w);take(swLast);return{k:'sword',w};
   });
+  used=null;return out;
 }
 /* ---------- Aus Silben ein Wort ----------
    Silben lesen, zusammenschieben, das Wort schnell sagen, 👍. Erst danach kommen 3 Bilder.
@@ -596,6 +630,8 @@ function blendUI(parts,spoken,whole,key,pic){
 // Zusammenschieben mit dem Finger: linken Block zum nächsten ziehen und dabei laut mitsprechen.
 // Klinger (m, n, l, s, sch, Vokale) hinterlassen eine Spur "m m m" als Zeichen fürs Dehnen.
 // Kein Fehler möglich: loslassen = zurückgleiten, antippen = rutscht von allein.
+// Schmale Bildschirme: Kacheln und Lücken verkleinern, bis das ganze Wort hineinpasst
+function fitRow(el){let k=1;const room=el.parentElement.clientWidth;while(k>.4&&el.scrollWidth>room+1||k>.4&&el.getBoundingClientRect().width>room+1){k-=.07;el.style.setProperty('--ts',k)}}
 const STRETCH=new Set(['M','N','L','S','SCH','A','E','O','U']);
 function slideUI(parts,spoken,whole,key,pic,after){
   $('say').textContent='Zieh den Block rüber und sprich laut mit!';
@@ -605,6 +641,7 @@ function slideUI(parts,spoken,whole,key,pic,after){
     const n=parts.length;
     T.innerHTML=`<div class="slide" id="sl" style="--gap:${n>3?'clamp(22px,5vw,90px)':n>2?'clamp(44px,10vw,140px)':'clamp(80px,20vw,240px)'}"><div class="trail" id="tr"></div><div class="grp" id="grp">${parts.slice(0,j).map((p,i)=>tileH(p,i)).join('')}</div>${parts.slice(j).map((p,i)=>`<span class="gap"></span>`+tileH(p,i+j)).join('')}${!helped&&j===1?'<span class="hand" id="hand">👆</span>':''}</div>${pic?`<div class="pic" id="pic">${pic}</div>`:''}`;
     const sl=$('sl'),g=$('grp'),tr=$('tr'),tiles=[...sl.querySelectorAll('.tile')];
+    fitRow(sl);
     const G=g.querySelectorAll('.tile');[...G].forEach((e,i)=>{if(G.length>1){e.classList.add('joined');e.classList.toggle('first',i===0);e.classList.toggle('last',i===G.length-1)}});
     if(j>=n)return;
     const nextEl=tiles[j];
@@ -621,12 +658,13 @@ function slideUI(parts,spoken,whole,key,pic,after){
     const join=async()=>{busy=true;g.classList.remove('go');set(dist);await wait(120);j++;helped=true;render();$('grp').classList.add('pop');
       if(j<n){busy=false;return}
       if(after){after();return}
-      $('pic')?.classList.add('show');
-      await wait(900); // Zeit, es selbst zu sagen
-      if(mute()&&S.set.thumbs){ // Elternteil bestätigt still, dass er es laut gesagt hat
+      const ask=mute()&&S.set.thumbs;
+      if(!ask){$('pic')?.classList.add('show');await wait(900)} // Zeit, es selbst zu sagen
+      else{ // Elternteil bestätigt still, dass er es laut gesagt hat
         $('say').textContent='Jetzt laut lesen!';
         $('tools').innerHTML='<button class="big" id="ok" aria-label="Laut gelesen">👍</button>';
         await new Promise(r=>$('ok').onclick=r);$('tools').innerHTML='';
+        $('pic')?.classList.add('show'); // Bild erst nach dem Lesen, sonst wird geraten
       }
       await say(whole);
       mark(key,true);toast(praise());reward(null,T);await wait(900);nextTask()};
@@ -705,9 +743,10 @@ function taskRead({w}){
   $('say').textContent=`Lies vor, ${S.set.name}!`;
   $('task').innerHTML=`<div class="tile">${sylHTML(w[0])}</div><div class="pic" id="pic">${w[1]}</div>`;
   let given=false;
-  const finish=async(gold,el)=>{if(given)return;given=true;$('pic').classList.add('show');mark(whole,true);await say(...parts.flatMap(p=>[p,250]),300,whole);toast(praise());reward(gold?'gold':null,el);await wait(800);nextTask()};
-  $('tools').innerHTML=`<button class="soft" id="listen">${mute()?'Weiter':speaker+'Anhören'}</button>`+(S.set.thumbs?`<button class="soft" id="thumb" aria-label="Richtig gelesen">👍 Gelesen!</button>`:'');
-  $('listen').onclick=e=>finish(false,e.currentTarget);
+  const finish=async(gold,el)=>{if(given)return;given=true;$('pic').classList.add('show');mark(whole,true);await say(...parts.flatMap(p=>[p,250]),300,whole);toast(praise());reward(gold&&!mute()?'gold':null,el);await wait(800);nextTask()};
+  const only=mute()&&S.set.thumbs; // stumm: nur der Daumen, sonst gäbe es Blöcke ohne Lesen
+  $('tools').innerHTML=(only?'':`<button class="soft" id="listen">${mute()?'Weiter':speaker+'Anhören'}</button>`)+(S.set.thumbs?`<button class="${only?'big':'soft'}" id="thumb" aria-label="Richtig gelesen">👍${only?'':' Gelesen!'}</button>`:'');
+  if(!only)$('listen').onclick=e=>finish(false,e.currentTarget);
   if(S.set.thumbs)$('thumb').onclick=e=>finish(true,e.currentTarget);
   say('Lies vor!');
 }
