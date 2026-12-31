@@ -24,13 +24,13 @@ async function sync(){
       const sent=rd(SENT),b=sent&&hist.includes(sent.id)?sent.d:rd(BASE),l=rd(KEY); // erst jetzt lesen: während des Ladens kann er weitergespielt haben
       if(m.adopt||!m.dirty){if(JSON.stringify(data)!==JSON.stringify(l))apply(data);m.dirty=false}
       else apply(window.__sbMerge?window.__sbMerge(b,l,data):l);
-      wr(BASE,data);m.remote=row.updated_at;
+      wr(BASE,data);wr(SENT,null);m.remote=row.updated_at; // SENT gilt nur, solange die Antwort fehlt
     }
     m.adopt=false;wr(META,m);
     if(m.dirty||!row){
       const d=rd(KEY),t=JSON.stringify(d),id=Math.random().toString(36).slice(2,10);wr(SENT,{id,d});
       const ts=await rpc('put_state',{p_code:m.code,p_data:{...d,hist:[...hist,id].slice(-12)},p_base:row?m.remote:''});
-      wr(BASE,d);m.remote=ts;m.dirty=JSON.stringify(rd(KEY))!==t;wr(META,m);if(m.dirty)again=true;
+      wr(BASE,d);wr(SENT,null);m.remote=ts;m.dirty=JSON.stringify(rd(KEY))!==t;wr(META,m);if(m.dirty)again=true;
     }
   }catch(e){if(e.message==='409')again=true} // anderes Gerät war schneller: gleich noch mal, dann mit Zusammenführen
   busy=false;if(again){again=false;clearTimeout(timer);timer=setTimeout(sync,1500)}
