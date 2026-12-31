@@ -314,7 +314,7 @@ const KURZ=['und','ist','hat','bin','bis','nur','rot','alt','mit','man','mal','a
 // Einzellaute, die eine Sprachausgabe halbwegs dehnen kann
 const LAUT={M:'mmm',N:'nnn',L:'lll',S:'sss',SCH:'schhh',A:'a',O:'o',U:'u',E:'e'};
 
-const DEF={name:'Mateo',letters:['A','S','D','F','H','K','L','B','N','M','E','R','T','U','I','O'],level:1,opts:2,rate:.75,laute:true,caps:false,thumbs:true,drag:true,voice:'',wish:false,small:false,worlds:false,rocket:false,wneed:3,wopen:[],maxlen:6,sword:false,shop:false,gsize:10};
+const DEF={name:'Mateo',letters:['A','S','D','F','H','K','L','B','N','M','E','R','T','U','I','O'],level:1,opts:2,rate:.75,laute:true,caps:false,thumbs:true,drag:true,voice:'',wish:false,small:false,worlds:false,rocket:false,wneed:3,wopen:[],maxlen:6,sword:false,shop:false,drive:false,gsize:10};
 let S={set:{...DEF},inv:{},grid:Array(100).fill(null),gw:10,stats:{},total:0,rounds:0};
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r)S={...S,...r,set:{...DEF,...(r.set||{})}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};window.__sbSync?.saved()};
@@ -959,7 +959,7 @@ function park(i,vx=1,vy=0){
   return{i,a:(from+2)%4,b,t:.5};
 }
 let drv=null;
-const canDrive=()=>S.grid.some((c,i)=>c&&c.startsWith('strasse+')&&roadDirs(i).length);
+const canDrive=()=>S.set.drive&&S.grid.some((c,i)=>c&&c.startsWith('strasse+')&&roadDirs(i).length);
 function driveBtn(){const b=$('drive');b.hidden=!drv&&!canDrive();b.textContent=drv?'⏹ Stopp':'▶ Los!'}
 function stopDrive(){if(!drv)return;cancelAnimationFrame(drv.raf);drv.cars.forEach(c=>c.el.remove());drv=null;$('grid').classList.remove('driving')}
 function startDrive(){
@@ -1017,7 +1017,6 @@ function renderBuild(){
     const i=+c.dataset.i,cur=S.grid[i];
     const put=()=>{S.inv[sel]--;if(!S.inv[sel])sel=null};
     if(CARS.includes(sel)&&S.inv[sel]>0&&cur==='strasse'){S.grid[i]='strasse+'+sel;put()}
-    else if(CARS.includes(sel)&&!cur){$('buildHint').textContent='Autos gehören auf die Straße.';return}
     else if(cur&&cur.includes('+')){stock(cur.split('+')[1]);S.grid[i]='strasse'} // erst das Auto, dann die Straße
     else if(cur){S.grid[i]=null;stock(cur)}
     else if(sel&&(S.inv[sel]||0)>0){S.grid[i]=sel;put()}
@@ -1066,7 +1065,8 @@ function renderParent(){
   <p><b>Welche Blöcke er bekommt</b> (mindestens eine Art). Schon gesammelte und verbaute bleiben auch beim Abwählen.</p>
   <div class="bgs" id="pbg">${Object.entries(GROUPS).map(([g,bs])=>`<button data-g="${g}" class="${s.bg.includes(g)?'on':''}" aria-pressed="${s.bg.includes(g)}"><b>${GNAME[g]}</b>${bs.map(b=>`<span class="b b-${b}"></span>`).join('')}</button>`).join('')}</div>
   ${s.bg.includes('weltall')?'<p><b>Weltall</b> hat eine eigene Baufläche mit Sternenhimmel (🚀).</p>':''}
-  ${s.bg.includes('strasse')?'<p><b>Straße</b> hat eine eigene Baufläche von oben (🚗). Straßenteile verbinden sich von selbst zu Kurven und Kreuzungen, es gibt immer 3 auf einmal. Auto auf die Straße setzen, dann ▶ Los! Er kann zuschauen oder die Autos mit dem Finger schieben.</p>':''}
+  ${s.bg.includes('strasse')?'<p><b>Straße</b> hat eine eigene Baufläche von oben (🚗). Straßenteile verbinden sich von selbst zu Kurven und Kreuzungen, es gibt immer 3 auf einmal. Dazu kommen Autos, Bäume und Häuser.</p>':''}
+  ${s.bg.includes('strasse')?tog('drive','Autos fahren lassen','Steht ein Auto auf der Straße, erscheint ▶ Los! Dann fahren die Autos herum, und er kann sie mit dem Finger schieben. Aus: Autos sind normale Blöcke.'):''}
   ${s.shop?(hasGrp('weltall')||hasGrp('strasse')?'<p>Die Raketen-Werkstatt ist an: Jede fertige Rakete bringt 5 Blöcke für Weltall oder Straße mit.</p>':'<p>Die Raketen-Werkstatt ist an: Er bekommt gerade Raketenteile statt Blöcke.</p>'):''}
   <p><b>Größe der Baufläche</b> (gilt für alle Welten, Bauwerke bleiben stehen):</p>
   <div class="seg" id="pgsize">${GSIZES.map(v=>`<button data-v="${v}" class="${s.gsize===v?'on':''}" ${allGrids(v)?'':'disabled style="opacity:.35"'}>${v} × ${v}</button>`).join('')}</div>
