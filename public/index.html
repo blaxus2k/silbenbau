@@ -989,15 +989,13 @@ function setWorld(id){
   if(!S.wgrid)S.wgrid={};const cur=S.world||'wiese';if(cur===id)return;
   S.wgrid[cur]=S.grid;S.grid=S.wgrid[id]||emptyGrid();delete S.wgrid[id];S.world=id;save();
 }
-// Nach einer Runde: neue Welt feiern, 3 Spezial-Blöcke schenken, hinwechseln.
+// Nach einer Runde: neue Welt feiern und hinwechseln.
 // Sonst: zur Welt der eingestellten Stufe wechseln, wenn sie offen ist.
 function checkWorlds(){
   if(!worldsOn())return null;
-  // Startgeschenk Vulkan: reicht für einen kleinen. Eigener Merker, weil die Fläche auch über die Lesestufen aufgehen kann.
-  if(hasGrp('vulkan')&&!S.giftV){S.giftV=1;Object.entries({fels:3,hang:4,krater:1,ausbruch:1,rauch:1}).forEach(([b,n])=>S.inv[b]=(S.inv[b]||0)+n);save()}
   const open=unlocked(),seen=new Set(S.wseen||['wiese']),fresh=open.filter(w=>!seen.has(w.id));
   if(fresh.length){
-    fresh.forEach(w=>{seen.add(w.id);if(w.id==='weltall'&&hasSpace())SPACE.forEach(b=>{if(b!=='stern')S.inv[b]=(S.inv[b]||0)+1});if(w.id==='stadt')Object.entries({strasse:8,auto:1,baum:1}).forEach(([b,n])=>S.inv[b]=(S.inv[b]||0)+n);if(w.b)S.inv[w.b]=(S.inv[w.b]||0)+3});
+    fresh.forEach(w=>seen.add(w.id)); // keine Teile dazu: Teile entstehen nur durch Lesen
     // Baut er gerade am Weltall, an der Straße oder am Vulkan, bleibt er dort. Die neue Fläche hüpft dann nur im Wähler.
     S.wseen=[...seen];const top=fresh.find(w=>w.id===S.world)||fresh[fresh.length-1];S.wfresh=top.id;if(!grpOpen(S.world))setWorld(top.id);save();updCount();return top;
   }
@@ -1170,7 +1168,7 @@ function renderParent(){
   <div class="bgs" id="pbg">${Object.entries(GROUPS).map(([g,bs])=>`<button data-g="${g}" class="${s.bg.includes(g)?'on':''}" aria-pressed="${s.bg.includes(g)}"><b>${GNAME[g]}</b>${bs.map(b=>`<span class="b b-${b}"></span>`).join('')}</button>`).join('')}</div>
   ${s.bg.includes('weltall')?'<p><b>Weltall</b> hat eine eigene Baufläche mit Sternenhimmel (🚀).</p>':''}
   ${s.bg.includes('strasse')?'<p><b>Straße</b> hat eine eigene Baufläche von oben (🚗). Straßenteile verbinden sich von selbst zu Kurven und Kreuzungen, pro Wort gibt es 2 davon. Dazu kommen Autos, Bäume und Häuser.</p>':''}
-  ${s.bg.includes('vulkan')?'<p><b>Vulkan</b> hat eine eigene Baufläche (🌋). Der Hang dreht sich von selbst zum Berg. Zum Start gibt es genug Teile für einen kleinen Vulkan.</p>':''}
+  ${s.bg.includes('vulkan')?'<p><b>Vulkan</b> hat eine eigene Baufläche (🌋). Der Hang dreht sich von selbst zum Berg.</p>':''}
   ${s.bg.includes('strasse')?tog('drive','Autos fahren lassen','Steht ein Auto auf der Straße, erscheint ▶ Los! Dann fahren die Autos herum, und er kann sie mit dem Finger schieben. Aus: Autos sind normale Blöcke.'):''}
   ${s.shop?(Object.keys(GWORLD).some(hasGrp)?'<p>Die Raketen-Werkstatt ist an: Jede fertige Rakete bringt 5 Blöcke für Weltall, Straße oder Vulkan mit.</p>':'<p>Die Raketen-Werkstatt ist an: Er bekommt gerade Raketenteile statt Blöcke.</p>'):''}
   <p><b>Größe der Baufläche</b> (gilt für alle Welten, Bauwerke bleiben stehen):</p>
