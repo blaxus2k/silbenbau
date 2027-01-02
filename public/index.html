@@ -317,12 +317,15 @@ const WORDS=[
  ['Tan|ne','🌲',2],['Lol|li','🍭',2],['Ket|te','📿',2],['Ho|tel','🏨',2],['An|ker','⚓',2],['Bi|son','🦬',2],['Ko|a|la','🐨',2],['Ot|ter','🦦',2],['Fah|ne','🚩',2],['Kar|te','🗺️',2],['A|bend','🌆',2],['Boh|ne','🫘',2],['Fluss','🏞️',2],
  ['Pan|da','🐼',2],['En|gel','👼',2],['Geist','👻',2],['Sei|fe','🧼',2]
 ];
-// Kleine Wörter (Artikel, Pronomen): ohne Bild, nach dem Lesen erscheint ein Stern. Nur mit Schalter "small" (ab Stufe 2).
+// Bilder für Wörter ohne Ding dahinter, nur wo das Bild die Bedeutung trifft. Alle anderen (oder, habe …) behalten den Stern.
+const KPIC={};`🔴 rot|🔵 blau|🟤 braun|🩷 rosa|🟣 lila|➕ und|🚫 nicht|👌 gut|🏁 los|👀 sah sehen|📖 las lese lesen|🗣️ sag sagen|💬 rede reden|📣 rufe rufen ruft|🙋 ich|🫵 du|👦 er|👧 sie|🧑‍🤝‍🧑 wir|❓ was wer wen wem wie wann warum|⬆️ oben|⬇️ unten|📍 hier|👉 dort|⭕ rund|🎨 male malen malt|🏋️ hebe|🛀 bade baden badet|🪨 hart|🥶 kalt|🔥 warm|🪫 leer|💦 nass|🤩 toll|😊 nett|🥰 lieb liebe|🔊 laut|🤫 leise|🤸 toben|🤔 raten|😋 essen|🙏 danke|🥇 erste|🏃 rennt|🛼 rollt|📚 lernt|🚶 gehen|🧱 bauen|📅 heute|1️⃣1️⃣ elf`.split('|').forEach(z=>{const [b,...ws]=z.split(' ');ws.forEach(w=>KPIC[w]=b)});
+const kpic=w=>KPIC[w.replace(/\|/g,'')]||'⭐';
+// Kleine Wörter (Artikel, Pronomen): nach dem Lesen erscheint ein Bild aus KPIC oder ein Stern. Nur mit Schalter "small" (ab Stufe 2).
 const SMALL=[
  ['der',1],['die',1],['das',1],['den',1],['dem',1],['ein',1],['ei|ne',1],['ei|nen',1],
  ['ich',1],['du',1],['er',1],['sie',1],['es',1],['wir',1],['uns',1],['mir',1],['dir',1],['mich',1],['dich',1],['euch',1],
  ['mein',1],['dein',1],['sein',1],['ihr',2],['ihm',2],['ihn',2],['ih|nen',2]
-].map(([w,lv])=>[w,'⭐',lv,true]);
+].map(([w,lv])=>[w,kpic(w),lv,true]);
 // Weitere häufige Wörter mit 3, 4 und 5 Buchstaben, ohne Bild. Auf diesen Stufen immer dabei (bei 3 zusammen mit SMALL).
 // Nicht aufnehmen: Kino, Name, Tube, Made, Kilo, Tore, Bude, Lose, Hefe, Mode,
 // Halm, Rost, Samt, Torf, Kante, Falte, Hirte, Ernte, Balken, Kruste (Testwörter, damit misst Timo den Fortschritt).
@@ -331,7 +334,7 @@ const KURZ=['und','ist','hat','bin','bis','nur','rot','alt','mit','man','mal','a
  'al|le','a|ber','o|der','al|so','ha|be','o|ben','e|ben','oh|ne','ro|sa','li|la','le|se','ma|le','ru|fe','re|de','le|be','ho|le','he|be','ba|de','hast','sind','kann','soll','muss','darf','bald','dann','denn','dort','mehr','sehr','rund','kalt','hart','fest','klar','nett','toll','leer','nass','satt','malt','holt','ruft','lebt',
  'noch','doch','auch','nach','hier','lieb','laut','blau','braun','gern','ganz','wenn','wann','will','wird','warm','wild','weil','weit',
  'un|ten','un|ter','un|ser','im|mer','al|les','ha|ben','ba|den','ma|len','le|sen','ho|len','ru|fen','re|den','le|ben','to|ben','ra|ten','la|den','se|hen','es|sen','bit|te','dan|ke','da|mit','da|ran','da|rum','hat|te','ers|te','ba|det','sonst','rennt','kommt','rollt','lernt',
- 'ge|hen','sa|gen','lan|ge','ger|ne','lie|be','lei|se','heu|te','bau|en','nicht','wa|rum','je|der'].map(w=>[w,'⭐',1,'kurz']);
+ 'ge|hen','sa|gen','lan|ge','ger|ne','lie|be','lei|se','heu|te','bau|en','nicht','wa|rum','je|der'].map(w=>[w,kpic(w),1,'kurz']);
 // Einzellaute, die eine Sprachausgabe halbwegs dehnen kann
 const LAUT={M:'mmm',N:'nnn',L:'lll',S:'sss',SCH:'schhh',A:'a',O:'o',U:'u',E:'e'};
 
@@ -392,6 +395,7 @@ window.__sbMerge=(b,l,r)=>{
   const o={...pick(b,l,r),set:pick(b.set,l.set,r.set),inv:sum(b.inv,l.inv,r.inv),total:add(b.total,l.total,r.total),rounds:add(b.rounds,l.rounds,r.rounds)};
   o.got={...(l.got||{})};for(const k in r.got||{})o.got[k]=Math.max(o.got[k]||0,r.got[k]);
   o.stats=Object.fromEntries(keys(b.stats,l.stats,r.stats).map(k=>[k,sum((b.stats||{})[k],(l.stats||{})[k],(r.stats||{})[k])]));
+  if(l.at||r.at)o.at=Object.fromEntries(keys(l.at,r.at).map(k=>[k,Math.max((l.at||{})[k]||0,(r.at||{})[k]||0)]));
   if(l.weak||r.weak)o.weak=pick(b.weak,l.weak,r.weak);
   o.wseen=[...new Set([...(l.wseen||['wiese']),...(r.wseen||[])])];
   if(l.rk||r.rk){const B=(b.rk||{}).garage||[],L=l.rk||{cur:[],due:0,garage:[]},R=r.rk||{cur:[],due:0,garage:[]},lc=same([(b.rk||{}).cur,(b.rk||{}).due],[L.cur,L.due]);
@@ -502,10 +506,15 @@ function noPic(lv=S.set.level){return LEN[lv]?stageWords(lv===13||S.set.small?[.
 function words(maxLv,list=WORDS){const k=known();return list.filter(w=>lvOf(w)<=maxLv&&tokens(w[0]).every(t=>k.has(t)))}
 const sylText=([c,v])=>cap(c+v);
 let used=null; // Aufgaben dieser Runde, damit keine doppelt kommt
+// Reihum statt würfeln: Es kommt immer, was am längsten nicht dran war, neue Wörter zuerst. So wiederholt sich erst etwas,
+// wenn alle anderen passenden dran waren, auch nach einem Neustart und auf dem zweiten Gerät. S.at = {Wort ohne Strich: Zeit zuletzt}.
+// Was vor dieser Änderung geübt wurde, hat keine Zeit: dort zählt, wie oft es schon kam.
+const bareKey=k=>k.replace(/\|/g,'');
 function weightPick(list,keyf,avoid){
-  let best=null,bs=-1;
-  if(used){const f=list.filter(it=>!used.has(keyf(it).replace(/\|/g,'')));if(f.length)list=f}
-  for(const it of list){const k=keyf(it);if(k===avoid&&list.length>1)continue;const st=S.stats[k]||{ok:0};const s=Math.random()/(1+st.ok*.6);if(s>bs){bs=s;best=it}}
+  if(used){const f=list.filter(it=>!used.has(bareKey(keyf(it))));if(f.length)list=f}
+  const old={},at=S.at||{};for(const k in S.stats){const b=bareKey(k);old[b]=(old[b]||0)+(S.stats[k].seen||0)}
+  let best=null,bs=Infinity;
+  for(const it of shuffle(list)){const k=keyf(it),b=bareKey(k);if(k===avoid&&list.length>1)continue;const t=at[b]||old[b]||0;if(t<bs){bs=t;best=it}}
   return best;
 }
 let last=null;
@@ -521,8 +530,8 @@ function makeRound(){
   const swSlot=i=>sw.length&&(i===1||i===3);
   const out=ks.map((k,i)=>{
     if(k==='blend'||k==='find'||k==='sfind'){const s=!swSlot(i)&&again(sy,sylText,i)||weightPick(sy,sylText,last);last=sylText(s);take(last);return{k:k==='sfind'?'find':k,s}}
-    const pool=fw.length&&(!ws.length||Math.random()<(lv===13?.5:.35))?fw:ws;
-    const w=!swSlot(i)&&again([...ws,...fw],x=>x[0],i)||weightPick(pool,x=>x[0],last);last=w[0];take(last);return{k:w[3]&&k==='wfind'?'read':k,w};
+    // Wörter mit und ohne Bild in einem Topf, sonst wäre der kleinere Topf schneller durch und käme öfter wieder
+    const w=!swSlot(i)&&again([...ws,...fw],x=>x[0],i)||weightPick([...ws,...fw],x=>x[0],last);last=w[0];take(last);return{k:w[3]&&k==='wfind'?'read':k,w};
   }).map((t,i)=>{
     if(!sw.length||(i!==1&&i!==3))return t;
     const w=again(sw,plain,i)||weightPick(sw,plain,swLast);swLast=plain(w);take(swLast);return{k:'sword',w};
@@ -606,7 +615,7 @@ function learned(key,alone){
   save();
 }
 const dueWeak=()=>Object.entries(S.weak||{}).filter(([,v])=>v.at<=S.rounds).sort((a,b)=>a[1].at-b[1].at).map(e=>e[0]);
-function mark(key,ok){const s=S.stats[key]||(S.stats[key]={ok:0,seen:0,miss:0});s.seen++;if(ok)s.ok++;else s.miss++;save()}
+function mark(key,ok){const s=S.stats[key]||(S.stats[key]={ok:0,seen:0,miss:0});s.seen++;if(ok)s.ok++;else s.miss++;(S.at||(S.at={}))[bareKey(key)]=Date.now();save()}
 
 /* ---------- Spielablauf ---------- */
 let round=[],idx=0,want=null;
@@ -1155,7 +1164,7 @@ function renderParent(){
   ${tog('laute','Einzellaute vorsprechen','Spricht "mmm", "sss" usw. beim Zusammenschieben. Klingt je nach Stimme nicht immer gut, dann ausschalten.')}
   ${tog('drag','Zusammenschieben mit dem Finger ziehen','Er zieht den linken Block zum nächsten und spricht dabei gedehnt mit ("mmmaaa"). Aus: Blöcke nur antippen.')}
   ${tog('wish','Wunsch-Block wählen','Vor jeder Runde sucht er aus, welchen Block er sammeln will. Jede gelesene Aufgabe gibt einen davon. Aus: Blöcke kommen zufällig.')}
-  ${tog('small','Kleine Wörter: Artikel und Pronomen','der, die, das, ein, er, sie, es, wir … kommen auf den Wort-Stufen als Lese-Aufgaben dazu, etwa jede dritte Wort-Aufgabe. Auf der Stufe „3 Buchstaben“ sind sie immer dabei, auch ohne diesen Schalter. Nur aus den gewählten Buchstaben. Kein Bild, nach dem Lesen gibt es einen Stern und wie immer einen Block.')}
+  ${tog('small','Kleine Wörter: Artikel und Pronomen','der, die, das, ein, er, sie, es, wir … kommen auf den Wort-Stufen als Lese-Aufgaben dazu. Auf der Stufe „3 Buchstaben“ sind sie immer dabei, auch ohne diesen Schalter. Nur aus den gewählten Buchstaben. Nach dem Lesen erscheint ein Bild, wo eins passt, sonst ein Stern, und wie immer ein Block.')}
   <h3>Bauen</h3>
   <p><b>Welche Blöcke er bekommt</b> (mindestens eine Art). Schon gesammelte und verbaute bleiben auch beim Abwählen.</p>
   <div class="bgs" id="pbg">${Object.entries(GROUPS).map(([g,bs])=>`<button data-g="${g}" class="${s.bg.includes(g)?'on':''}" aria-pressed="${s.bg.includes(g)}"><b>${GNAME[g]}</b>${bs.map(b=>`<span class="b b-${b}"></span>`).join('')}</button>`).join('')}</div>
